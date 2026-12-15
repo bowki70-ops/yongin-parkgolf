@@ -270,8 +270,8 @@
         <div class="relative flex items-center shrink-0">
           <label for="m-font-scale-select" class="sr-only">모바일 글자 크기 조절</label>
           <select id="m-font-scale-select" onchange="setFontScale(this.value)" class="bg-amber-400 text-slate-950 font-black px-1.5 py-1 rounded-md text-[11px] border border-amber-300 shadow-xs cursor-pointer appearance-none pr-3.5 active:scale-95 focus:outline-none min-h-[32px]">
-            <option value="100">글자크기 100%</option>
-            <option value="130" selected>글자크기 130%⭐</option>
+            <option value="100" selected>글자크기 100%</option>
+            <option value="130">글자크기 130%⭐</option>
             <option value="160">글자크기 160%🔍</option>
           </select>
           <span class="pointer-events-none absolute right-0.5 text-[8px] text-slate-950 font-black">▼</span>
@@ -699,8 +699,8 @@
         <div class="relative flex items-center shrink-0">
           <label for="font-scale-select" class="sr-only">글자 크기 조절</label>
           <select id="font-scale-select" onchange="setFontScale(this.value)" class="bg-amber-400 text-slate-950 font-black px-1 py-1 sm:px-2.5 sm:py-1.5 rounded-lg text-[11px] sm:text-xs md:text-sm border border-amber-300 shadow-xs cursor-pointer appearance-none pr-3.5 sm:pr-6 active:scale-95 focus:outline-none min-h-[30px] sm:min-h-[32px]">
-            <option value="100">글자크기 100%</option>
-            <option value="130" selected>글자크기 130% ⭐</option>
+            <option value="100" selected>글자크기 100%</option>
+            <option value="130">글자크기 130% ⭐</option>
             <option value="160">글자크기 160% 🔍</option>
           </select>
           <span class="pointer-events-none absolute right-1 sm:right-2 text-[8px] sm:text-[9px] text-slate-950 font-black">▼</span>
@@ -3600,9 +3600,9 @@
       // 🌟 카카오 & 네이버 소셜 실명 인증 세션 초기화 및 콜백 처리
       initSocialAuth();
 
-      // 🌟 돋보기 3단계 글자 크기 복원 (동일 탭 설정 우선, 기본 130%)
+      // 🌟 돋보기 3단계 글자 크기 복원 (동일 탭 설정 우선, 기본 100%)
       try {
-        let savedScale = '130';
+        let savedScale = '100';
         if (window.name && window.name.indexOf('__YPG_PREFS__=') === 0) {
           const prefs = JSON.parse(window.name.slice('__YPG_PREFS__='.length)) || {};
           if (prefs.scale === '100' || prefs.scale === '130' || prefs.scale === '160') savedScale = prefs.scale;
