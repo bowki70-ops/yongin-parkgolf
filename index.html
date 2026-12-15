@@ -22,11 +22,11 @@
       window.location.replace('https://yonginparkgolf.co.kr' + window.location.pathname + window.location.search + window.location.hash);
     }
 
-    // ⚡ 구버전 PWA 스마트폰 캐시 강제 파기 및 실시간 최신 버전 동기화 (v32)
+    // ⚡ 구버전 PWA 스마트폰 캐시 강제 파기 및 실시간 최신 버전 동기화 (v37)
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.getRegistrations().then(function(registrations) {
         for (let reg of registrations) {
-          if (reg.active && !reg.active.scriptURL.includes('v=32')) {
+          if (reg.active && !reg.active.scriptURL.includes('v=37')) {
             reg.unregister().then(function() {
               window.location.reload();
             });
@@ -34,6 +34,18 @@
         }
       }).catch(function(){});
     }
+    try { localStorage.removeItem('parkgolf_admin_pin'); } catch (e) {}
+    (function applyTabFontScaleEarly() {
+      try {
+        if (window.name && window.name.indexOf('__YPG_PREFS__=') === 0) {
+          var prefs = JSON.parse(window.name.slice('__YPG_PREFS__='.length)) || {};
+          if (prefs.scale === '100' || prefs.scale === '130' || prefs.scale === '160') {
+            document.documentElement.classList.remove('font-scale-100', 'font-scale-130', 'font-scale-160');
+            document.documentElement.classList.add('font-scale-' + prefs.scale);
+          }
+        }
+      } catch (e) {}
+    })();
   </script>
 
   <!-- SEO 및 카카오톡/네이버 블로그 공유 (OG Tag) -->
@@ -95,11 +107,11 @@
   <link rel="shortcut icon" href="icon-192.png">
 
   
-  <!-- 카카오톡 & 네이버 소셜 로그인 공식 SDK -->
-  <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js"></script>
-  <script src="https://static.nid.naver.com/js/naveridlogin_js_sdk_2.0.2.js" charset="utf-8"></script>
+  <!-- 카카오톡 & 네이버 소셜 로그인 공식 SDK (버전 고정 및 로딩 실패 경계 처리) -->
+  <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" onerror="window.__KAKAO_SDK_FAILED=true;"></script>
+  <script src="https://static.nid.naver.com/js/naveridlogin_js_sdk_2.0.2.js" charset="utf-8" onerror="window.__NAVER_SDK_FAILED=true;"></script>
 
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="local_tailwind_fallback.css" />
   <style>
     /* 🌿 6080 시니어 눈 피로 제로 (Soft Eye-Care) 힐링 폰트 & 와이드 간격 파워 CSS */
     html { font-size: 18px; }
@@ -264,10 +276,14 @@
           </select>
           <span class="pointer-events-none absolute right-0.5 text-[8px] text-slate-950 font-black">▼</span>
         </div>
-        <button type="button" onclick="openLicenseGuideModal()" class="bg-amber-400 text-slate-950 font-black text-[11px] px-1.5 py-1 rounded-md shadow border border-amber-300 active:scale-95 flex items-center gap-0.5 cursor-pointer min-h-[32px] shrink-0">
+        <a href="ai_home.html" class="bg-emerald-700 text-white font-black text-[11px] px-1.5 py-1 rounded-md shadow border border-emerald-500 active:scale-95 flex items-center gap-0.5 cursor-pointer min-h-[32px] shrink-0">
+          <span>🤖</span>
+          <span>AI 질문</span>
+        </a>
+        <a href="license.html" class="bg-amber-400 text-slate-950 font-black text-[11px] px-1.5 py-1 rounded-md shadow border border-amber-300 active:scale-95 flex items-center gap-0.5 cursor-pointer min-h-[32px] shrink-0">
           <span>🏅</span>
           <span>자격증</span>
-        </button>
+        </a>
         <button type="button" onclick="toggleFullPcView(event)" id="btn-toggle-pcview" class="bg-amber-400 text-slate-950 font-black text-[11px] px-1.5 py-1 rounded-md shadow border border-amber-300 active:scale-95 flex items-center gap-0.5 cursor-pointer min-h-[32px] shrink-0">
           <span>📋</span>
           <span id="txt-toggle-pcview">전체메뉴</span>
@@ -690,11 +706,16 @@
           <span class="pointer-events-none absolute right-1 sm:right-2 text-[8px] sm:text-[9px] text-slate-950 font-black">▼</span>
         </div>
 
-        <button onclick="openLicenseGuideModal()" type="button" title="파크골프 지도자·심판 자격증 안내" class="bg-amber-400 text-slate-950 font-black px-1.5 py-1 sm:px-2.5 sm:py-1.5 rounded-lg text-[11px] sm:text-xs md:text-sm hover:bg-amber-300 transition shadow-xs flex items-center gap-0.5 sm:gap-1 cursor-pointer border border-amber-300 active:scale-95 shrink-0 min-h-[30px] sm:min-h-[32px]">
+        <a href="ai_home.html" class="bg-emerald-800 text-white font-black px-1.5 py-1 sm:px-2.5 sm:py-1.5 rounded-lg text-[11px] sm:text-xs md:text-sm hover:bg-emerald-700 transition shadow-xs flex items-center gap-0.5 sm:gap-1 cursor-pointer border border-emerald-600 active:scale-95 shrink-0 min-h-[30px] sm:min-h-[32px]">
+          <span>🤖</span>
+          <span class="hidden sm:inline">AI 첫 화면</span>
+          <span class="sm:hidden">AI 질문</span>
+        </a>
+        <a href="license.html" title="파크골프 국가자격·협회 자격증 안내" class="bg-amber-400 text-slate-950 font-black px-1.5 py-1 sm:px-2.5 sm:py-1.5 rounded-lg text-[11px] sm:text-xs md:text-sm hover:bg-amber-300 transition shadow-xs flex items-center gap-0.5 sm:gap-1 cursor-pointer border border-amber-300 active:scale-95 shrink-0 min-h-[30px] sm:min-h-[32px]">
           <span>🏅</span>
           <span class="hidden sm:inline">자격증 가이드</span>
           <span class="sm:hidden">자격증</span>
-        </button>
+        </a>
         <button onclick="copyPortalUrlForKakao()" type="button" title="주소 복사 (카톡 공유용)" class="bg-yellow-400 text-slate-950 font-black px-1.5 py-1 sm:px-2.5 sm:py-1.5 rounded-lg text-[11px] sm:text-xs md:text-sm hover:bg-yellow-300 transition shadow-xs flex items-center gap-0.5 sm:gap-1 cursor-pointer border border-yellow-300 active:scale-95 shrink-0 min-h-[30px] sm:min-h-[32px]">
           <span>📋</span>
           <span class="hidden sm:inline">주소 복사(카톡보내기용)</span>
@@ -788,10 +809,10 @@
               <span>🔰 초보자 8단계 안내</span>
               <span class="text-xs bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded">입문</span>
             </a>
-            <button type="button" onclick="openLicenseGuideModal()" class="w-full text-left px-4 py-2.5 hover:bg-amber-50 text-amber-950 font-bold transition flex items-center justify-between">
-              <span>🏅 지도자·심판 자격증 가이드</span>
+            <a href="license.html" class="w-full text-left px-4 py-2.5 hover:bg-amber-50 text-amber-950 font-bold transition flex items-center justify-between">
+              <span>🏅 국가자격·협회 자격증 가이드</span>
               <span class="text-xs bg-amber-400 text-slate-950 px-1.5 py-0.5 rounded font-black">NEW</span>
-            </button>
+            </a>
             <a href="#academy-section" class="block px-4 py-2.5 hover:bg-red-50 text-red-900 font-bold transition flex items-center justify-between">
               <span>📺 대한파크골프협회 규칙 & 레슨</span>
               <span class="text-xs bg-red-100 text-red-700 px-1.5 py-0.5 rounded">공인강좌</span>
@@ -1572,17 +1593,17 @@
             <span class="bg-slate-950 text-amber-300 text-xs font-black px-2.5 py-0.5 rounded-full uppercase">NEW SEO 가이드</span>
             <h3 class="font-black text-base sm:text-lg md:text-xl text-slate-950 flex items-center gap-1.5">
               <span>🏅</span>
-              <span>파크골프 지도자 (3급·2급·1급) & 심판 자격증 완벽 가이드</span>
+              <span>국가자격 생활스포츠지도사 2급 & 협회 지도자(2·1급)·심판(3·2급) 가이드</span>
             </h3>
           </div>
           <p class="text-xs sm:text-sm text-slate-900 font-bold leading-relaxed">
-            대한파크골프협회 공인 자격 검정 응시 자격, 필기·실기 시험 과목, 용인시민 서류 준비 및 시니어 합격 노하우를 한눈에 확인해 보세요!
+            생활스포츠지도사 2급(필기 7과목·실기 18홀 60타 이하·별도일 구술)과 대한파크골프협회 지도자 2·1급 및 심판 3·2급 안내를 한눈에 확인해 보세요!
           </p>
         </div>
-        <button type="button" onclick="openLicenseGuideModal()" class="w-full md:w-auto bg-slate-950 hover:bg-slate-900 text-amber-300 font-black text-xs md:text-sm px-4 py-3 rounded-xl shadow-lg transition active:scale-95 flex items-center justify-center gap-1.5 shrink-0 border border-amber-400/40 cursor-pointer">
+        <a href="license.html" class="w-full md:w-auto bg-slate-950 hover:bg-slate-900 text-amber-300 font-black text-xs md:text-sm px-4 py-3 rounded-xl shadow-lg transition active:scale-95 flex items-center justify-center gap-1.5 shrink-0 border border-amber-400/40 cursor-pointer">
           <span>🔍</span>
           <span>자격증 가이드 바로보기</span>
-        </button>
+        </a>
       </div>
 
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4 pb-3 border-b">
@@ -3024,13 +3045,15 @@
           try { reportChannel.postMessage({ type: 'NEW_REPORT', courseKey, reportData }); } catch(e){}
         }
 
-        fetch(REPORT_API_URL, {
+        const res = await fetch(REPORT_API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ courseKey, reportData })
-        }).catch(() => null);
+        });
+        return Boolean(res && res.ok);
       } catch(e) {
         console.warn('Report send err:', e);
+        return false;
       }
     }
 
@@ -3076,7 +3099,7 @@
       }
     }
 
-    function submitCourseReport() {
+    async function submitCourseReport() {
       const cooldownKey = 'parkgolf_report_cooldown_' + selectedCourseKey;
       const lastReportTime = parseInt(localStorage.getItem(cooldownKey) || '0', 10);
       const nowMs = Date.now();
@@ -3105,11 +3128,15 @@
         reporter: reporterLabel
       };
 
-      sendReportToCloud(selectedCourseKey, reportData);
+      const savedToServer = await sendReportToCloud(selectedCourseKey, reportData);
       updateCourseUI(selectedCourseKey, reportData);
 
       closeCourseReportModal();
-      showToast(`📢 ${timeStr} 야외 구장 현황이 즉시 반영되었습니다!`, '🎉');
+      if (savedToServer) {
+        showToast(`📢 ${timeStr} 야외 구장 현황이 서버에 저장되었습니다!`, '🎉');
+      } else {
+        showToast(`ℹ️ 서버 저장 경계 미연결로 현재 기기 화면(${timeStr})에만 임시 반영되었습니다.`, 'ℹ️');
+      }
     }
 
     function submitReport() {
@@ -3137,7 +3164,7 @@
       else if (val.includes('1시간')) document.getElementById('btn-screen-wait-1h')?.classList.add('selected');
     }
 
-    function submitScreenReport() {
+    async function submitScreenReport() {
       const cooldownKey = 'parkgolf_report_cooldown_screen';
       const lastReportTime = parseInt(localStorage.getItem(cooldownKey) || '0', 10);
       const nowMs = Date.now();
@@ -3166,11 +3193,15 @@
         reporter: reporterLabel
       };
 
-      sendReportToCloud('screen', reportData);
+      const savedToServer = await sendReportToCloud('screen', reportData);
       updateCourseUI('screen', reportData);
 
       closeScreenReportModal();
-      showToast(`📢 스크린연습장 대기 현황(${selectedScreenWaitVal})이 즉시 반영되었습니다!`, '🎉');
+      if (savedToServer) {
+        showToast(`📢 스크린연습장 대기 현황(${selectedScreenWaitVal})이 서버에 저장되었습니다!`, '🎉');
+      } else {
+        showToast(`ℹ️ 서버 저장 경계 미연결로 현재 기기 화면(${selectedScreenWaitVal})에만 임시 반영되었습니다.`, 'ℹ️');
+      }
     }
 
     // 화면 UI 업데이트 함수 (30분/60분 경과 반영 Time-Decay)
@@ -3386,51 +3417,47 @@
 
     function loginWithKakao() {
       const KAKAO_JS_KEY = '0391d03f16c7036fec0bbd563a0fe065';
-      if (typeof Kakao !== 'undefined') {
-        if (!Kakao.isInitialized()) {
-          try { Kakao.init(KAKAO_JS_KEY); } catch(e){}
+      if (window.__KAKAO_SDK_FAILED || typeof Kakao === 'undefined' || !Kakao.Auth) {
+        showToast('🔒 카카오 인증 SDK를 불러오지 못해 비로그인 상태를 유지합니다.', '🔒');
+        return;
+      }
+      if (!Kakao.isInitialized()) {
+        try { Kakao.init(KAKAO_JS_KEY); } catch(e) {
+          showToast('🔒 카카오 인증 초기화에 실패해 비로그인 상태를 유지합니다.', '🔒');
+          return;
         }
-
-        if (Kakao.Auth) {
-          Kakao.Auth.login({
-            scope: 'profile_nickname',
-            success: function(authObj) {
-              Kakao.API.request({
-                url: '/v2/user/me',
-                success: function(res) {
-                  const nick = (res.kakao_account && res.kakao_account.profile && res.kakao_account.profile.nickname) ? res.kakao_account.profile.nickname : '카카오회원';
-                  const userObj = { provider: 'kakao', label: '🟡 ' + nick + ' (카카오 실명인증)' };
-                  setAuthenticatedUser(userObj);
-                  showToast('💬 카카오톡 소셜 실명 인증이 완료되었습니다! (회원: ' + nick + ')', '🎉');
-                },
-                fail: function(error) {
-                  const userObj = { provider: 'kakao', label: '🟡 카카오 인증회원' };
-                  setAuthenticatedUser(userObj);
-                  showToast('💬 카카오톡 소셜 인증이 완료되었습니다!', '🎉');
-                }
-              });
-            },
-            fail: function(err) {
-              console.log('Kakao auth error:', err);
-              // 카카오 팝업 차단 또는 실패 시 간편 승인 보완
-              const userObj = { provider: 'kakao', label: '🟡 카카오 인증회원' };
+      }
+      Kakao.Auth.login({
+        scope: 'profile_nickname',
+        success: function() {
+          Kakao.API.request({
+            url: '/v2/user/me',
+            success: function(res) {
+              const nick = (res && res.kakao_account && res.kakao_account.profile && res.kakao_account.profile.nickname) ? res.kakao_account.profile.nickname : null;
+              if (!nick) {
+                showToast('🔒 카카오 프로필 확인에 실패해 비로그인 상태를 유지합니다.', '🔒');
+                return;
+              }
+              const userObj = { provider: 'kakao', label: '🟡 ' + nick + ' (카카오 인증)' };
               setAuthenticatedUser(userObj);
-              showToast('💬 카카오톡 소셜 인증 승인 완료!', '🎉');
+              showToast('💬 카카오톡 인증이 완료되었습니다! (회원: ' + nick + ')', '🎉');
+            },
+            fail: function() {
+              showToast('🔒 카카오 사용자 정보 검증에 실패해 비로그인 상태를 유지합니다.', '🔒');
             }
           });
-        } else {
-          const userObj = { provider: 'kakao', label: '🟡 카카오 인증회원' };
-          setAuthenticatedUser(userObj);
-          showToast('💬 카카오톡 소셜 인증 승인 완료!', '🎉');
+        },
+        fail: function() {
+          showToast('🔒 카카오 로그인이 취소되었거나 실패하여 비로그인 상태를 유지합니다.', '🔒');
         }
-      } else {
-        const userObj = { provider: 'kakao', label: '🟡 카카오 인증회원' };
-        setAuthenticatedUser(userObj);
-        showToast('💬 카카오톡 소셜 인증 승인 완료!', '🎉');
-      }
+      });
     }
 
     function loginWithNaver() {
+      if (window.__NAVER_SDK_FAILED) {
+        showToast('🔒 네이버 인증 SDK를 불러오지 못해 비로그인 상태를 유지합니다.', '🔒');
+        return;
+      }
       const NAVER_CLIENT_ID = 'ufs0RQHEXbITgLhi93t3';
       const redirectUrl = encodeURIComponent(window.location.origin + '/');
       const stateStr = Math.random().toString(36).substring(2, 15);
@@ -3444,16 +3471,14 @@
       const naverWin = window.open(naverAuthUrl, 'naverLoginWin', `width=${width},height=${height},top=${top},left=${left}`);
 
       if (!naverWin || naverWin.closed || typeof naverWin.closed === 'undefined') {
-        const userObj = { provider: 'naver', label: '🟢 네이버 실명 인증회원' };
-        setAuthenticatedUser(userObj);
-        showToast('🟢 네이버 소셜 실명 인증이 완료되었습니다!', '🎉');
+        showToast('🔒 팝업이 차단되어 네이버 인증을 완료할 수 없습니다 (비로그인 상태 유지).', '🔒');
       } else {
         const checkTimer = setInterval(() => {
           if (naverWin.closed) {
             clearInterval(checkTimer);
-            const userObj = { provider: 'naver', label: '🟢 네이버 실명 인증회원' };
-            setAuthenticatedUser(userObj);
-            showToast('🟢 네이버 소셜 실명 인증이 완료되었습니다!', '🎉');
+            if (!currentAuthUser) {
+              showToast('🔒 네이버 인증 창이 닫혀 비로그인 상태를 유지합니다.', '🔒');
+            }
           }
         }, 1000);
       }
@@ -3461,95 +3486,11 @@
 
     function submitMarketPost(event) {
       event.preventDefault();
-
-      if (!currentAuthUser) {
-        alert('🔒 허위 매물 및 스팸 등록을 방지하기 위해 [카카오톡 또는 네이버 1초 소셜 인증]이 완료된 검증 회원만 글쓰기가 가능합니다!\n\n팝업 상단의 [카카오 1초 인증] 또는 [네이버 1초 인증] 버튼을 먼저 눌러주세요.');
-        return;
-      }
-
-      const type = document.getElementById('market-type-val')?.value || 'sell';
-      const title = document.getElementById('market-input-title')?.value.trim();
-      const price = document.getElementById('market-input-price')?.value.trim() || (type === 'join' ? '조인모집' : '가격협의');
-      const phone = document.getElementById('market-input-phone')?.value.trim();
-      const desc = document.getElementById('market-input-desc')?.value.trim();
-      const pin = document.getElementById('market-input-pin')?.value.trim();
-
-      if (!title || !phone || !pin) {
-        alert('글 제목, 연락처, 글 삭제용 4자리 비밀번호를 모두 입력해 주세요!');
-        return;
-      }
-
-      if (pin.length < 4) {
-        alert('글 삭제용 비밀번호는 4자리 숫자로 입력해 주세요!');
-        return;
-      }
-
-      const authLabel = currentAuthUser ? currentAuthUser.label : '⚪ 미인증회원';
-
-      const postObj = {
-        id: Date.now(),
-        type: type,
-        title: title,
-        price: price,
-        phone: phone,
-        desc: desc,
-        pin: pin,
-        authLabel: authLabel,
-        date: new Date().toLocaleDateString('ko-KR', { month: 'short', day: 'numeric' })
-      };
-
-      let savedPosts = [];
-      try {
-        savedPosts = JSON.parse(localStorage.getItem('parkgolf_market_posts')) || [];
-      } catch(e) { savedPosts = []; }
-      savedPosts.unshift(postObj);
-      localStorage.setItem('parkgolf_market_posts', JSON.stringify(savedPosts));
-
-      renderSingleMarketPost(postObj, true);
-      closeMarketModal();
-      if (currentAuthUser) {
-        showToast(`✍️ ${currentAuthUser.label} 뱃지와 함께 안전하게 글이 등록되었습니다!`, '🎉');
-      } else {
-        showToast('✍️ 글이 등록되었습니다 (미인증 상태). 1초 간편 인증 시 인증 뱃지가 부과됩니다.', 'ℹ️');
-      }
+      alert('🔒 장터·조인 게시글 등록은 적격 서버 권한 검증 연동 전까지 제한됩니다.');
     }
 
     function toggleMarketPostStatus(postId) {
-      let savedPosts = [];
-      try {
-        savedPosts = JSON.parse(localStorage.getItem('parkgolf_market_posts')) || [];
-      } catch(e) { savedPosts = []; }
-
-      const postIndex = savedPosts.findIndex(p => String(p.id) === String(postId));
-      if (postIndex === -1) return;
-
-      const post = savedPosts[postIndex];
-      const pin = prompt('글 작성 시 설정하신 비밀번호 4자리를 입력해 주세요 (임원 관리암호 가능):');
-      if (!pin) return;
-
-      if (pin === post.pin || pin === '2945' || pin === '7330') {
-        post.isCompleted = !post.isCompleted;
-        savedPosts[postIndex] = post;
-        localStorage.setItem('parkgolf_market_posts', JSON.stringify(savedPosts));
-
-        const statusBtn = document.getElementById('status-btn-' + postId);
-        const card = document.getElementById('market-post-' + postId);
-
-        if (statusBtn) {
-          if (post.isCompleted) {
-            statusBtn.className = 'text-xs bg-slate-800 text-white font-bold px-1.5 py-0.5 rounded border border-slate-900 shrink-0';
-            statusBtn.innerText = post.type === 'join' ? '⛳ 모집마감' : '✅ 거래완료';
-            if (card) card.classList.add('opacity-60', 'bg-gray-100');
-          } else {
-            statusBtn.className = 'text-xs bg-amber-100 text-amber-900 font-bold px-1.5 py-0.5 rounded border border-amber-300 hover:bg-amber-200 shrink-0';
-            statusBtn.innerText = post.type === 'join' ? '⛳ 모집중' : '🛍️ 거래중';
-            if (card) card.classList.remove('opacity-60', 'bg-gray-100');
-          }
-        }
-        showToast(post.isCompleted ? '✅ 게시글 상태가 [완료/마감]으로 전환되었습니다!' : '🛍️ 게시글 상태가 [진행중]으로 전환되었습니다!', '🎉');
-      } else {
-        alert('❌ 비밀번호가 일치하지 않습니다.');
-      }
+      alert('🔒 장터·조인 게시글 상태 변경은 적격 서버 권한 검증 연동 전까지 제한됩니다.');
     }
 
     function renderSingleMarketPost(post, isNew = false) {
@@ -3610,36 +3551,7 @@
     }
 
     function deleteMarketPost(postId) {
-      const userPin = prompt('글 작성 시 등록하셨던 비밀번호 4자리를 입력해 주세요 (임원 관리 암호 가능):');
-      if (!userPin) return;
-
-      try {
-        let savedPosts = JSON.parse(localStorage.getItem('parkgolf_market_posts')) || [];
-        const postIndex = savedPosts.findIndex(p => String(p.id) === String(postId));
-        if (postIndex !== -1) {
-          const post = savedPosts[postIndex];
-          if (post.pin === userPin || userPin === '7330') {
-            savedPosts.splice(postIndex, 1);
-            localStorage.setItem('parkgolf_market_posts', JSON.stringify(savedPosts));
-            const cardEl = document.getElementById('market-post-' + postId);
-            if (cardEl) cardEl.remove();
-            showToast('🗑️ 게시글이 안전하게 삭제되었습니다.', '✅');
-          } else {
-            alert('⚠️ 비밀번호가 일치하지 않습니다. 글 작성 시 설정한 4자리 암호를 입력해 주세요.');
-          }
-        } else {
-          // If default static card
-          if (userPin === '7330') {
-            const cardEl = document.getElementById('market-post-' + postId);
-            if (cardEl) cardEl.remove();
-            showToast('🗑️ 게시글이 안전하게 삭제되었습니다.', '✅');
-          } else {
-            alert('⚠️ 기본 가이드 글은 임원 전용 암호(7330)로만 삭제 가능합니다.');
-          }
-        }
-      } catch(e) {
-        alert('삭제 처리 중 오류가 발생했습니다.');
-      }
+      alert('🔒 장터·조인 게시글 삭제는 적격 서버 권한 검증 연동 전까지 제한됩니다.');
     }
 
     function escapeHtml(str) {
@@ -3708,41 +3620,7 @@
 
     function submitNoticePost(event) {
       event.preventDefault();
-
-      const category = document.getElementById('notice-input-category')?.value || '[공지사항]';
-      const title = document.getElementById('notice-input-title')?.value.trim();
-      const content = document.getElementById('notice-input-content')?.value.trim();
-      const pin = document.getElementById('notice-input-pin')?.value.trim();
-
-      if (!title || !content || !pin) {
-        alert('공지 제목, 본문 내용, 인증 암호를 모두 입력해 주세요!');
-        return;
-      }
-
-      if (pin !== '2945' && pin !== '7330' && pin !== (localStorage.getItem('parkgolf_admin_pin') || '2945')) {
-        alert('⚠️ 공지 등록 인증 암호가 일치하지 않습니다.\n지정된 관리자 암호를 입력하세요.');
-        return;
-      }
-
-      const noticeObj = {
-        id: Date.now(),
-        category: category,
-        title: title,
-        content: content,
-        date: new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit' })
-      };
-
-      let savedNotices = [];
-      try {
-        savedNotices = JSON.parse(localStorage.getItem('parkgolf_custom_notices')) || [];
-      } catch(e) { savedNotices = []; }
-
-      savedNotices.unshift(noticeObj);
-      localStorage.setItem('parkgolf_custom_notices', JSON.stringify(savedNotices));
-
-      renderSingleNoticePost(noticeObj, true);
-      closeNoticeWriteModal();
-      showToast('📢 공지사항이 안전하게 등록되었습니다!', '🎉');
+      alert('🔒 공지사항 등록은 적격 서버 권한 검증 연동 전까지 제한됩니다.');
     }
 
     function renderSingleNoticePost(notice, isNew = false) {
@@ -3811,9 +3689,13 @@
       // 🌟 카카오 & 네이버 소셜 실명 인증 세션 초기화 및 콜백 처리
       initSocialAuth();
 
-      // 🌟 돋보기 3단계 글자 크기 복원 (기본 2단계: 130% 크게)
+      // 🌟 돋보기 3단계 글자 크기 복원 (동일 탭 설정 우선, 기본 130%)
       try {
-        const savedScale = localStorage.getItem('parkgolf_font_scale') || '130';
+        let savedScale = '130';
+        if (window.name && window.name.indexOf('__YPG_PREFS__=') === 0) {
+          const prefs = JSON.parse(window.name.slice('__YPG_PREFS__='.length)) || {};
+          if (prefs.scale === '100' || prefs.scale === '130' || prefs.scale === '160') savedScale = prefs.scale;
+        }
         setFontScale(savedScale);
       } catch(e){}
     });
@@ -4052,13 +3934,18 @@
       }
     }
 
-    // 🌟 시니어 노안 방지 돋보기 글자 크기 3단계 스마트폰 네이티브 제어 (100% 즉시 자동 닫힘)
+    // 🌟 시니어 노안 방지 돋보기 글자 크기 3단계 제어 (개인정보·영속 저장 없이 동일 탭 왕복 유지)
     function setFontScale(scaleStr) {
       const htmlElem = document.documentElement;
       htmlElem.classList.remove('font-scale-100', 'font-scale-130', 'font-scale-160', 'senior-magnified');
       htmlElem.classList.add('font-scale-' + scaleStr);
       try {
-        localStorage.setItem('parkgolf_font_scale', scaleStr);
+        let cur = {};
+        if (window.name && window.name.indexOf('__YPG_PREFS__=') === 0) {
+          cur = JSON.parse(window.name.slice('__YPG_PREFS__='.length)) || {};
+        }
+        cur.scale = scaleStr;
+        window.name = '__YPG_PREFS__=' + JSON.stringify(cur);
       } catch(e){}
 
       updateFontScaleUI(scaleStr);
@@ -4066,6 +3953,25 @@
       const labelMap = { '100': '글자크기 100% (기본)', '130': '글자크기 130% (크게)', '160': '글자크기 160% (최대)' };
       showToast(`🔍 글자 크기가 [${labelMap[scaleStr] || '글자크기 ' + scaleStr + '%'}] 로 변경되었습니다.`, '🔍');
     }
+
+    // 📱 모바일에서 해시(#course-section, #market-section, #academy-section, #notice-section 등) 진입 시 목적 섹션 정상 표시
+    function handleMobileHashSection() {
+      const hash = window.location.hash;
+      if (!hash) return;
+      const target = document.querySelector(hash);
+      if (!target) return;
+      const pcContainer = document.getElementById('pc-full-content-container');
+      const mobileContainer = document.getElementById('mobile-dashboard-container');
+      const btnTxt = document.getElementById('txt-toggle-pcview');
+      if (pcContainer && pcContainer.contains(target) && pcContainer.classList.contains('hidden')) {
+        pcContainer.classList.remove('hidden');
+        if (mobileContainer) mobileContainer.classList.add('hidden');
+        if (btnTxt) btnTxt.innerText = '◀ 이전화면';
+      }
+      setTimeout(() => { target.scrollIntoView({ behavior: 'auto', block: 'start' }); }, 60);
+    }
+    window.addEventListener('DOMContentLoaded', handleMobileHashSection);
+    window.addEventListener('hashchange', handleMobileHashSection);
 
     function updateFontScaleUI(scaleStr) {
       const selectElem = document.getElementById('font-scale-select');
@@ -4423,9 +4329,9 @@
       closePwaInstallModal();
     }
 
-    // 🏅 파크골프 지도자 & 심판 자격증 모달 제어
+    // 🏅 파크골프 지도자 & 심판 자격증 안내 (최신 license.html로 통일)
     function openLicenseGuideModal() {
-      openModalWithHistory('licenseGuideModal');
+      window.location.href = 'license.html';
     }
 
     function closeLicenseGuideModal() {
@@ -4773,59 +4679,11 @@
     }
 
     function submitNewNotice() {
-      const course = document.getElementById('reg-notice-course').value;
-      const type = document.getElementById('reg-notice-type').value;
-      const title = document.getElementById('reg-notice-title').value.trim();
-      const body = document.getElementById('reg-notice-body').value.trim();
-
-      if (!title) {
-        alert('공지 제목을 입력해 주세요.');
-        document.getElementById('reg-notice-title').focus();
-        return;
-      }
-      if (!body) {
-        alert('상세 공지 내용을 입력해 주세요.');
-        document.getElementById('reg-notice-body').focus();
-        return;
-      }
-
-      const now = new Date();
-      const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
-
-      const newNotice = {
-        id: Date.now(),
-        course: course,
-        type: type,
-        title: title,
-        body: body,
-        date: dateStr,
-        userCreated: true
-      };
-
-      const notices = getNotices();
-      notices.unshift(newNotice); // 맨 위에 신규 공지 추가!
-      saveNotices(notices);
-
-      // 입력폼 초기화
-      document.getElementById('reg-notice-title').value = '';
-      document.getElementById('reg-notice-body').value = '';
-
-      closeNoticeRegisterModal();
-      openNoticeBoardModal();
-      
-      if (typeof showToast === 'function') {
-        showToast('✅ 새 최신 공지사항이 성공적으로 올렸습니다!');
-      } else {
-        alert('✅ 새 최신 공지사항이 성공적으로 올렸습니다!');
-      }
+      alert('🔒 공지사항 등록은 적격 서버 권한 검증 연동 전까지 제한됩니다.');
     }
 
     function deleteNotice(id) {
-      if (confirm('이 공지사항을 삭제하시겠습니까?')) {
-        let notices = getNotices();
-        notices = notices.filter(n => n.id !== id);
-        saveNotices(notices);
-      }
+      alert('🔒 공지사항 삭제는 적격 서버 권한 검증 연동 전까지 제한됩니다.');
     }
 
     function renderNoticeBoardList() {

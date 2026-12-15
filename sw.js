@@ -1,4 +1,4 @@
-const CACHE_NAME = 'yongin-parkgolf-score-v36';
+const CACHE_NAME = 'yongin-parkgolf-score-v37';
 
 // 핵심 오프라인 캐시 대상 리소스
 const PRECACHE_URLS = [
