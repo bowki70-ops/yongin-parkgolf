@@ -450,3 +450,16 @@ img { max-width: 100%; height: auto; }
 .bg-slate-950\/80 { background-color: rgba(2, 6, 23, 0.88); }
 .bg-black\/70 { background-color: rgba(0, 0, 0, 0.7); }
 .bg-white\/20 { background-color: rgba(255, 255, 255, 0.2); }
+
+.top-0 { top: 0px; }
+.bottom-0 { bottom: 0px; }
+.bottom-3 { bottom: 0.75rem; }
+.bottom-4 { bottom: 1rem; }
+.bottom-20 { bottom: 5rem; }
+.left-0 { left: 0px; }
+.left-3 { left: 0.75rem; }
+.right-0 { right: 0px; }
+.right-3 { right: 0.75rem; }
+.right-3\.5 { right: 0.875rem; }
+.right-4 { right: 1rem; }
+@media (min-width: 1024px) { .lg\:flex { display: flex !important; } }

@@ -100,9 +100,9 @@
   <!-- 📱 상단 헤더 바 -->
   <header class="bg-emerald-900 text-white p-2.5 sm:p-3 shadow-md sticky top-0 z-40 border-b-2 border-emerald-600">
     <div class="max-w-2xl mx-auto flex justify-between items-center gap-1">
-      <a href="index.html" class="bg-emerald-800 hover:bg-emerald-700 text-amber-300 font-bold text-xs px-2 py-1.5 rounded-lg border border-emerald-600 flex items-center gap-1 active:scale-95 transition shrink-0">
+      <a href="portal.html" class="bg-emerald-800 hover:bg-emerald-700 text-amber-300 font-bold text-xs px-2 py-1.5 rounded-lg border border-emerald-600 flex items-center gap-1 active:scale-95 transition shrink-0">
         <span>🏠</span>
-        <span>메인 홈</span>
+        <span>전체 홈</span>
       </a>
       <h1 class="font-black text-xs sm:text-base text-amber-300 flex items-center gap-1 truncate min-w-0">
         <span>📱</span>
@@ -375,10 +375,18 @@
 
   <!-- 🎯 [신규] 화면 좌측 하단 고정 [📊 1~9홀 표로 보기] 플로팅 버튼 -->
   <div class="fixed bottom-3 left-3 z-50">
-    <button type="button" onclick="openTableViewModal()" class="bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-slate-950 font-black px-3.5 py-2.5 rounded-full shadow-2xl border-2 border-amber-300 flex items-center gap-1.5 active:scale-95 transition cursor-pointer text-xs sm:text-sm">
+    <button type="button" onclick="openTableViewModal()" class="bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-slate-950 font-black px-3.5 py-2.5 min-h-[44px] rounded-full shadow-2xl border-2 border-amber-300 flex items-center gap-1.5 active:scale-95 transition cursor-pointer text-xs sm:text-sm whitespace-nowrap">
       <span class="text-base animate-bounce">📊</span>
       <span id="floating-btn-text">1~9홀 표로 보기</span>
     </button>
+  </div>
+
+  <!-- 🎯 우측 하단 고정 [🤖 AI 첫 화면] 복귀 버튼 -->
+  <div class="fixed bottom-3 right-3 z-50">
+    <a href="index.html" class="flex items-center gap-1.5 bg-gradient-to-r from-emerald-800 to-teal-900 hover:from-emerald-700 hover:to-teal-800 text-white font-black text-xs sm:text-sm px-3.5 py-2.5 min-h-[44px] rounded-full shadow-2xl border-2 border-amber-400 active:scale-95 transition whitespace-nowrap">
+      <span class="text-base" aria-hidden="true">🤖</span>
+      <span>AI 첫 화면</span>
+    </a>
   </div>
 
   <!-- 🎯 [신규] 1~9홀 한눈에 보기 표 모달 팝업 -->

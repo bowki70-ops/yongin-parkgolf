@@ -51,14 +51,14 @@
 
   <header class="bg-emerald-900 text-white sticky top-0 z-50 shadow-md">
     <div class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-2">
-      <a href="ai_home.html" class="bg-amber-400 text-slate-950 font-black px-3 py-1.5 rounded-lg text-sm hover:bg-amber-300 transition">
+      <a href="index.html" class="bg-amber-400 text-slate-950 font-black px-3 py-1.5 rounded-lg text-sm hover:bg-amber-300 transition">
         ← AI 첫 화면으로
       </a>
-      <a href="index.html" class="flex items-center gap-2 text-amber-300 font-black text-base md:text-lg">
+      <a href="portal.html" class="flex items-center gap-2 text-amber-300 font-black text-base md:text-lg">
         <span>⛳</span>
         <span>용인 파크골프 포털</span>
       </a>
-      <a href="index.html" class="bg-emerald-800 text-white font-bold px-3 py-1.5 rounded-lg text-sm border border-emerald-600 hover:bg-emerald-700 transition">
+      <a href="portal.html" class="bg-emerald-800 text-white font-bold px-3 py-1.5 rounded-lg text-sm border border-emerald-600 hover:bg-emerald-700 transition">
         🏠 기존 홈
       </a>
     </div>
@@ -67,8 +67,8 @@
   <main class="max-w-4xl mx-auto px-4 py-8">
 
     <nav class="text-xs md:text-sm text-slate-500 mb-4">
-      <a href="ai_home.html" class="hover:underline">AI 첫 화면</a> &gt;
-      <a href="index.html" class="hover:underline">홈</a> &gt;
+      <a href="index.html" class="hover:underline">AI 첫 화면</a> &gt;
+      <a href="portal.html" class="hover:underline">홈</a> &gt;
       <span class="text-slate-800 font-bold">파크골프 자격증 가이드</span>
     </nav>
 
@@ -299,7 +299,7 @@
         <button type="button" onclick="return showModuHoldNotice();" class="bg-emerald-700 hover:bg-emerald-800 text-white font-black text-sm px-5 py-2.5 rounded-xl transition cursor-pointer">
           📘 모두의 학습관 (연결 준비 중 안내) →
         </button>
-        <a href="ai_home.html" class="bg-white hover:bg-slate-100 text-slate-900 font-bold text-sm px-4 py-2.5 rounded-xl border border-slate-300 transition">
+        <a href="index.html" class="bg-white hover:bg-slate-100 text-slate-900 font-bold text-sm px-4 py-2.5 rounded-xl border border-slate-300 transition">
           ← AI 첫 화면으로 돌아가기
         </a>
       </div>
@@ -311,6 +311,14 @@
   <footer class="bg-slate-900 text-slate-400 text-center py-6 text-xs mt-12 border-t border-slate-800">
     <p>© 2026 용인 파크골프 정보 포털 | yonginparkgolf.co.kr (공익 안내용 · 공식 일정/기준은 해당 연도 시행공고 확인)</p>
   </footer>
+
+  <!-- 우측 하단 고정 AI 첫 화면 복귀 버튼 -->
+  <div class="fixed bottom-4 right-4 z-50">
+    <a href="index.html" class="flex items-center gap-1.5 bg-gradient-to-r from-emerald-800 to-teal-900 hover:from-emerald-700 hover:to-teal-800 text-white font-black text-xs sm:text-sm px-4 py-3 min-h-[44px] rounded-full shadow-2xl border-2 border-amber-400 active:scale-95 transition whitespace-nowrap">
+      <span class="text-base" aria-hidden="true">🤖</span>
+      <span>AI 첫 화면</span>
+    </a>
+  </div>
 
 </body>
 </html>
