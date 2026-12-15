@@ -1444,7 +1444,7 @@
     // 서비스 워커 등록 (Network-First 캐싱 및 오프라인 지원)
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js?v=35').then((reg) => {
+        navigator.serviceWorker.register('/sw.js?v=37').then((reg) => {
           console.log('PWA ServiceWorker registered successfully:', reg.scope);
         }).catch((err) => {
           console.warn('PWA ServiceWorker registration failed:', err);

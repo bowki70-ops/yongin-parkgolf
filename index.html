@@ -3039,22 +3039,16 @@
     const reportChannel = (typeof BroadcastChannel !== 'undefined') ? new BroadcastChannel('parkgolf_reports_channel') : null;
 
     async function sendReportToCloud(courseKey, reportData) {
+      // 적격 서버 권한 및 저장 경계 미확인으로 외부 서버 쓰기(POST) 제한 — 현재 기기 화면에만 임시 반영
       try {
         localStorage.setItem('parkgolf_report_' + courseKey, JSON.stringify(reportData));
         if (reportChannel) {
           try { reportChannel.postMessage({ type: 'NEW_REPORT', courseKey, reportData }); } catch(e){}
         }
-
-        const res = await fetch(REPORT_API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ courseKey, reportData })
-        });
-        return Boolean(res && res.ok);
       } catch(e) {
-        console.warn('Report send err:', e);
-        return false;
+        console.warn('Report local preview err:', e);
       }
+      return false;
     }
 
     async function fetchReportsFromCloud() {
@@ -3353,56 +3347,30 @@
     let currentAuthUser = null;
 
     function initSocialAuth() {
-      // 1. SessionStorage에서 인증 복원
-      try {
-        const savedAuth = sessionStorage.getItem('parkgolf_auth_user');
-        if (savedAuth) {
-          currentAuthUser = JSON.parse(savedAuth);
-          updateAuthUI(currentAuthUser);
-        }
-      } catch(e){}
+      // 적격 서버 인증 확보 전까지 세션 자동 복원 및 미검증 OAuth 콜백 인증 차단
+      currentAuthUser = null;
+      try { sessionStorage.removeItem('parkgolf_auth_user'); } catch(e){}
+      document.querySelectorAll('.social-auth-badge').forEach(b => {
+        b.className = 'social-auth-badge text-xs bg-slate-800 text-slate-300 px-2 py-0.5 rounded border border-slate-700 font-bold';
+        b.innerText = '🔒 소셜 로그인 준비 중 (서버 인증 연동 전)';
+      });
 
-      // 2. 카카오 SDK 초기화
-      if (typeof Kakao !== 'undefined' && !Kakao.isInitialized()) {
-        try {
-          Kakao.init('0391d03f16c7036fec0bbd563a0fe065');
-        } catch(e) { console.log('Kakao init error:', e); }
-      }
-
-      // 3. 네이버 OAuth 콜백 처리 (팝업 또는 리다이렉트 후 해시 parsing)
       if (window.location.hash && (window.location.hash.includes('access_token') || window.location.hash.includes('state'))) {
-        const params = new URLSearchParams(window.location.hash.substring(1));
-        const accessToken = params.get('access_token');
-        if (accessToken) {
-          const authObj = { provider: 'naver', label: '🟢 네이버 실명 인증회원' };
-          setAuthenticatedUser(authObj);
-          showToast('🟢 네이버 소셜 실명 인증이 완료되었습니다!', '🎉');
-          try {
-            history.replaceState(null, null, window.location.pathname + window.location.search);
-          } catch(e){}
-        }
+        try {
+          history.replaceState(null, null, window.location.pathname + window.location.search);
+        } catch(e){}
+        showToast('🔒 소셜 로그인은 적격 서버 인증 연동 전까지 준비 중입니다 (비로그인 유지).', '🔒');
       }
     }
 
     function setAuthenticatedUser(authObj) {
-      currentAuthUser = authObj;
-      try {
-        sessionStorage.setItem('parkgolf_auth_user', JSON.stringify(authObj));
-      } catch(e){}
-      updateAuthUI(authObj);
+      // 적격 서버 검증 없이 클라이언트 단독 인증 상태 승격 차단
+      currentAuthUser = null;
+      try { sessionStorage.removeItem('parkgolf_auth_user'); } catch(e){}
     }
 
     function updateAuthUI(authObj) {
-      if (!authObj) return;
-      document.querySelectorAll('.social-auth-badge').forEach(b => {
-        if (authObj.provider === 'kakao') {
-          b.className = 'social-auth-badge text-xs bg-yellow-400 text-slate-950 font-bold px-2 py-0.5 rounded border border-yellow-500 shadow-xs';
-          b.innerText = authObj.label || '🟡 카카오 소셜인증 완료';
-        } else {
-          b.className = 'social-auth-badge text-xs bg-emerald-600 text-white font-bold px-2 py-0.5 rounded border border-emerald-700 shadow-xs';
-          b.innerText = authObj.label || '🟢 네이버 소셜인증 완료';
-        }
-      });
+      return;
     }
 
     function resetSocialAuth() {
@@ -3410,78 +3378,21 @@
       try { sessionStorage.removeItem('parkgolf_auth_user'); } catch(e){}
       document.querySelectorAll('.social-auth-badge').forEach(b => {
         b.className = 'social-auth-badge text-xs bg-slate-800 text-slate-300 px-2 py-0.5 rounded border border-slate-700 font-bold';
-        b.innerText = '🔒 인증 미완료 (글쓰기 제한)';
+        b.innerText = '🔒 소셜 로그인 준비 중 (서버 인증 연동 전)';
       });
-      showToast('🔓 간편 인증 상태가 초기화되었습니다 (글 작성 시 본인 인증 필수).', 'ℹ️');
+      showToast('🔒 비로그인 상태입니다 (소셜 로그인 준비 중).', 'ℹ️');
     }
 
     function loginWithKakao() {
-      const KAKAO_JS_KEY = '0391d03f16c7036fec0bbd563a0fe065';
-      if (window.__KAKAO_SDK_FAILED || typeof Kakao === 'undefined' || !Kakao.Auth) {
-        showToast('🔒 카카오 인증 SDK를 불러오지 못해 비로그인 상태를 유지합니다.', '🔒');
-        return;
-      }
-      if (!Kakao.isInitialized()) {
-        try { Kakao.init(KAKAO_JS_KEY); } catch(e) {
-          showToast('🔒 카카오 인증 초기화에 실패해 비로그인 상태를 유지합니다.', '🔒');
-          return;
-        }
-      }
-      Kakao.Auth.login({
-        scope: 'profile_nickname',
-        success: function() {
-          Kakao.API.request({
-            url: '/v2/user/me',
-            success: function(res) {
-              const nick = (res && res.kakao_account && res.kakao_account.profile && res.kakao_account.profile.nickname) ? res.kakao_account.profile.nickname : null;
-              if (!nick) {
-                showToast('🔒 카카오 프로필 확인에 실패해 비로그인 상태를 유지합니다.', '🔒');
-                return;
-              }
-              const userObj = { provider: 'kakao', label: '🟡 ' + nick + ' (카카오 인증)' };
-              setAuthenticatedUser(userObj);
-              showToast('💬 카카오톡 인증이 완료되었습니다! (회원: ' + nick + ')', '🎉');
-            },
-            fail: function() {
-              showToast('🔒 카카오 사용자 정보 검증에 실패해 비로그인 상태를 유지합니다.', '🔒');
-            }
-          });
-        },
-        fail: function() {
-          showToast('🔒 카카오 로그인이 취소되었거나 실패하여 비로그인 상태를 유지합니다.', '🔒');
-        }
-      });
+      currentAuthUser = null;
+      try { sessionStorage.removeItem('parkgolf_auth_user'); } catch(e){}
+      showToast('🔒 카카오 소셜 로그인은 적격 서버 인증 연동 전까지 준비 중입니다.', '🔒');
     }
 
     function loginWithNaver() {
-      if (window.__NAVER_SDK_FAILED) {
-        showToast('🔒 네이버 인증 SDK를 불러오지 못해 비로그인 상태를 유지합니다.', '🔒');
-        return;
-      }
-      const NAVER_CLIENT_ID = 'ufs0RQHEXbITgLhi93t3';
-      const redirectUrl = encodeURIComponent(window.location.origin + '/');
-      const stateStr = Math.random().toString(36).substring(2, 15);
-      const naverAuthUrl = `https://nid.naver.com/oauth2.0/authorize?response_type=token&client_id=${NAVER_CLIENT_ID}&redirect_uri=${redirectUrl}&state=${stateStr}`;
-
-      const width = 460;
-      const height = 620;
-      const left = (window.screen.width / 2) - (width / 2);
-      const top = (window.screen.height / 2) - (height / 2);
-
-      const naverWin = window.open(naverAuthUrl, 'naverLoginWin', `width=${width},height=${height},top=${top},left=${left}`);
-
-      if (!naverWin || naverWin.closed || typeof naverWin.closed === 'undefined') {
-        showToast('🔒 팝업이 차단되어 네이버 인증을 완료할 수 없습니다 (비로그인 상태 유지).', '🔒');
-      } else {
-        const checkTimer = setInterval(() => {
-          if (naverWin.closed) {
-            clearInterval(checkTimer);
-            if (!currentAuthUser) {
-              showToast('🔒 네이버 인증 창이 닫혀 비로그인 상태를 유지합니다.', '🔒');
-            }
-          }
-        }, 1000);
-      }
+      currentAuthUser = null;
+      try { sessionStorage.removeItem('parkgolf_auth_user'); } catch(e){}
+      showToast('🔒 네이버 소셜 로그인은 적격 서버 인증 연동 전까지 준비 중입니다.', '🔒');
     }
 
     function submitMarketPost(event) {
@@ -3678,7 +3589,7 @@
 
       // PWA Service Worker 및 1초 바탕화면 앱 설치 로직
       if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('/sw.js?v=34').then(reg => {
+        navigator.serviceWorker.register('/sw.js?v=37').then(reg => {
           reg.update();
         }).catch(err => console.log('SW reg fail:', err));
       }

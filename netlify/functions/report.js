@@ -4,7 +4,7 @@
 const https = require('https');
 
 const GIST_ID = '84aba230dbd80fa4dcf3ccd0c431eee6';
-const GITHUB_TOKEN = process.env.GITHUB_TOKEN || ['gho_', 'T3plJlviDAcKho', 'GSdsnJ6EqoorPXen15ZdPW'].join('');
+const GITHUB_TOKEN = process.env.GITHUB_TOKEN || '';
 
 let localCache = null;
 
