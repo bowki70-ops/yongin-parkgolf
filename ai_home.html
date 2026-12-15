@@ -13,11 +13,17 @@
       try {
         var cur = loadTabPrefs();
         for (var k in patch) { if (Object.prototype.hasOwnProperty.call(patch, k)) cur[k] = patch[k]; }
+        cur.ver = '20261215_100';
         window.name = '__YPG_PREFS__=' + JSON.stringify(cur);
       } catch (e) {}
     }
     (function applyInitialTabPrefs() {
       var prefs = loadTabPrefs();
+      if (prefs.ver !== '20261215_100') {
+        prefs.scale = '100';
+        prefs.ver = '20261215_100';
+        try { window.name = '__YPG_PREFS__=' + JSON.stringify(prefs); } catch (e) {}
+      }
       if (prefs.scale === '100' || prefs.scale === '130' || prefs.scale === '160') {
         document.documentElement.classList.remove('scale-100', 'scale-130', 'scale-160');
         document.documentElement.classList.add('scale-' + prefs.scale);

@@ -22,11 +22,11 @@
       window.location.replace('https://yonginparkgolf.co.kr' + window.location.pathname + window.location.search + window.location.hash);
     }
 
-    // ⚡ 구버전 PWA 스마트폰 캐시 강제 파기 및 실시간 최신 버전 동기화 (v37)
+    // ⚡ 구버전 PWA 스마트폰 캐시 강제 파기 및 실시간 최신 버전 동기화 (v38)
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.getRegistrations().then(function(registrations) {
         for (let reg of registrations) {
-          if (reg.active && !reg.active.scriptURL.includes('v=37')) {
+          if (reg.active && !reg.active.scriptURL.includes('v=38')) {
             reg.unregister().then(function() {
               window.location.reload();
             });
@@ -34,16 +34,21 @@
         }
       }).catch(function(){});
     }
-    try { localStorage.removeItem('parkgolf_admin_pin'); } catch (e) {}
+    try { localStorage.removeItem('parkgolf_admin_pin'); localStorage.removeItem('parkgolf_font_scale'); } catch (e) {}
     (function applyTabFontScaleEarly() {
       try {
+        var prefs = {};
         if (window.name && window.name.indexOf('__YPG_PREFS__=') === 0) {
-          var prefs = JSON.parse(window.name.slice('__YPG_PREFS__='.length)) || {};
-          if (prefs.scale === '100' || prefs.scale === '130' || prefs.scale === '160') {
-            document.documentElement.classList.remove('font-scale-100', 'font-scale-130', 'font-scale-160');
-            document.documentElement.classList.add('font-scale-' + prefs.scale);
-          }
+          prefs = JSON.parse(window.name.slice('__YPG_PREFS__='.length)) || {};
         }
+        if (prefs.ver !== '20261215_100') {
+          prefs.scale = '100';
+          prefs.ver = '20261215_100';
+          window.name = '__YPG_PREFS__=' + JSON.stringify(prefs);
+        }
+        var targetScale = (prefs.scale === '100' || prefs.scale === '130' || prefs.scale === '160') ? prefs.scale : '100';
+        document.documentElement.classList.remove('font-scale-100', 'font-scale-130', 'font-scale-160');
+        document.documentElement.classList.add('font-scale-' + targetScale);
       } catch (e) {}
     })();
   </script>
@@ -3589,7 +3594,7 @@
 
       // PWA Service Worker 및 1초 바탕화면 앱 설치 로직
       if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('/sw.js?v=37').then(reg => {
+        navigator.serviceWorker.register('/sw.js?v=38').then(reg => {
           reg.update();
         }).catch(err => console.log('SW reg fail:', err));
       }
@@ -3856,6 +3861,7 @@
           cur = JSON.parse(window.name.slice('__YPG_PREFS__='.length)) || {};
         }
         cur.scale = scaleStr;
+        cur.ver = '20261215_100';
         window.name = '__YPG_PREFS__=' + JSON.stringify(cur);
       } catch(e){}
 
