@@ -1,4 +1,4 @@
-const CACHE_NAME = 'yongin-parkgolf-score-v38';
+const CACHE_NAME = 'yongin-parkgolf-score-v39';
 
 // 핵심 오프라인 캐시 대상 리소스
 const PRECACHE_URLS = [
@@ -42,7 +42,7 @@ self.addEventListener('fetch', (event) => {
   // 페이지 이동(HTML 문서) 요청 처리
   if (event.request.mode === 'navigate' || event.request.destination === 'document') {
     event.respondWith(
-      fetch(event.request)
+      fetch(event.request, { cache: 'no-store' })
         .then((response) => {
           if (response && response.status === 200) {
             const copy = response.clone();

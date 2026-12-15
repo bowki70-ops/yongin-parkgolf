@@ -13,9 +13,27 @@
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.getRegistrations().then(function(registrations) {
         for (let reg of registrations) {
-          if (reg.active && !reg.active.scriptURL.includes('v=38')) {
+          if (reg.active && !reg.active.scriptURL.includes('v=39')) {
             reg.unregister().then(function() {
-              window.location.reload();
+              if (window.caches && caches.keys) {
+                caches.keys().then(function(keys) {
+                  return Promise.all(keys.map(function(k) { return caches.delete(k); }));
+                }).finally(function() {
+                  try {
+                    if (!sessionStorage.getItem('ypg_sw_reloaded_v39')) {
+                      sessionStorage.setItem('ypg_sw_reloaded_v39', '1');
+                      window.location.reload();
+                    }
+                  } catch (e) {}
+                });
+              } else {
+                try {
+                  if (!sessionStorage.getItem('ypg_sw_reloaded_v39')) {
+                    sessionStorage.setItem('ypg_sw_reloaded_v39', '1');
+                    window.location.reload();
+                  }
+                } catch (e) {}
+              }
             });
           }
         }

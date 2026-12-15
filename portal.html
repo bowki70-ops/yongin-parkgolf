@@ -23,13 +23,18 @@
       window.location.replace('https://yonginparkgolf.co.kr' + window.location.pathname + window.location.search + window.location.hash);
     }
 
-    // ⚡ 구버전 PWA 스마트폰 캐시 강제 파기 및 실시간 최신 버전 동기화 (v38)
+    // ⚡ 구버전 PWA 스마트폰 캐시 강제 파기 및 실시간 최신 버전 동기화 (v39)
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.getRegistrations().then(function(registrations) {
         for (let reg of registrations) {
-          if (reg.active && !reg.active.scriptURL.includes('v=38')) {
+          if (reg.active && !reg.active.scriptURL.includes('v=39')) {
             reg.unregister().then(function() {
-              window.location.reload();
+              try {
+                if (!sessionStorage.getItem('ypg_sw_reloaded_v39')) {
+                  sessionStorage.setItem('ypg_sw_reloaded_v39', '1');
+                  window.location.reload();
+                }
+              } catch (e) {}
             });
           }
         }
@@ -3609,7 +3614,7 @@
 
       // PWA Service Worker 및 1초 바탕화면 앱 설치 로직
       if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('/sw.js?v=38').then(reg => {
+        navigator.serviceWorker.register('/sw.js?v=39').then(reg => {
           reg.update();
         }).catch(err => console.log('SW reg fail:', err));
       }
