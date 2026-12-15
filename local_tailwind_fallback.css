@@ -463,3 +463,11 @@ img { max-width: 100%; height: auto; }
 .right-3\.5 { right: 0.875rem; }
 .right-4 { right: 1rem; }
 @media (min-width: 1024px) { .lg\:flex { display: flex !important; } }
+.flex-row { flex-direction: row; }
+.pb-24 { padding-bottom: 6rem; }
+.pb-40 { padding-bottom: 10rem; }
+.min-h-\[36px\] { min-height: 36px; }
+.min-h-\[38px\] { min-height: 38px; }
+.min-h-\[40px\] { min-height: 40px; }
+.min-h-\[42px\] { min-height: 42px; }
+.min-h-\[44px\] { min-height: 44px; }

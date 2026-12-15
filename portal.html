@@ -253,7 +253,7 @@
     }
   </style>
 </head>
-<body class="bg-[#faf7f2] text-slate-800 pb-20 md:pb-16">
+<body class="bg-[#faf7f2] text-slate-800 pb-24">
 
   <!-- 복사 / 제보 완료 알림 토스트 (Toast) -->
   <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-2xl text-xs md:text-sm font-bold z-[100] opacity-0 pointer-events-none transform -translate-y-4 border border-emerald-500 flex items-center gap-2">
@@ -261,7 +261,7 @@
   </div>
 
   <!-- 📱 모바일 전용 6080 시니어 3초 대시보드 (block lg:hidden) -->
-  <div id="mobile-dashboard-container" class="block lg:hidden bg-[#faf7f2] min-h-screen pb-20">
+  <div id="mobile-dashboard-container" class="block lg:hidden bg-[#faf7f2] min-h-screen pb-40">
     
     <!-- 1. 모바일 전용 상단 헤더 (375px 모바일 화면 완벽 밀착 맞춤) -->
     <header class="bg-emerald-900 text-white px-2 py-2 sticky top-0 z-[100] shadow-md flex flex-wrap justify-between items-center border-b-2 border-emerald-950 gap-1">
@@ -272,42 +272,42 @@
         </div>
       </div>
       <div class="flex items-center gap-1 min-w-0 flex-wrap justify-end max-w-full">
-        <!-- 🔍 모바일 글자 크기 조절 셀렉트 (컴팩트) -->
+        <!-- 🔍 모바일 글자 크기 조절 셀렉트 (컴팩트 통일 규격) -->
         <div class="relative flex items-center min-w-0 max-w-full">
           <label for="m-font-scale-select" class="sr-only">모바일 글자 크기 조절</label>
-          <select id="m-font-scale-select" onchange="setFontScale(this.value)" style="font-size:12px;max-width:130px;" class="bg-amber-400 text-slate-950 font-black px-1.5 py-1 rounded-md border border-amber-300 shadow-xs cursor-pointer appearance-none pr-4 active:scale-95 focus:outline-none min-h-[32px]">
+          <select id="m-font-scale-select" onchange="setFontScale(this.value)" style="font-size:12px;max-width:126px;" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-2.5 py-1.5 rounded-lg border border-amber-300 shadow-xs cursor-pointer appearance-none pr-5 active:scale-95 focus:outline-none min-h-[36px]">
             <option value="100" selected>글자 100%</option>
             <option value="130">글자 130%⭐</option>
             <option value="160">글자 160%🔍</option>
           </select>
-          <span class="pointer-events-none absolute right-1 text-slate-950 font-black" style="font-size:9px;">▼</span>
+          <span class="pointer-events-none absolute right-1.5 text-slate-950 font-black" style="font-size:9px;">▼</span>
         </div>
-        <a href="index.html" style="font-size:12px;" class="bg-emerald-700 text-white font-black px-2 py-1 rounded-md shadow border border-emerald-500 active:scale-95 flex items-center gap-0.5 cursor-pointer min-h-[32px] whitespace-nowrap">
+        <a href="index.html" style="font-size:12px;" class="bg-emerald-700 hover:bg-emerald-600 text-white font-black px-2.5 py-1.5 rounded-lg shadow-xs border border-emerald-500 active:scale-95 flex items-center gap-1 cursor-pointer min-h-[36px] whitespace-nowrap">
           <span>🤖</span>
           <span>AI 질문</span>
         </a>
-        <a href="license.html" style="font-size:12px;" class="bg-amber-400 text-slate-950 font-black px-2 py-1 rounded-md shadow border border-amber-300 active:scale-95 flex items-center gap-0.5 cursor-pointer min-h-[32px] whitespace-nowrap">
+        <a href="license.html" style="font-size:12px;" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-2.5 py-1.5 rounded-lg shadow-xs border border-amber-300 active:scale-95 flex items-center gap-1 cursor-pointer min-h-[36px] whitespace-nowrap">
           <span>🏅</span>
           <span>자격증</span>
         </a>
-        <button type="button" onclick="toggleFullPcView(event)" id="btn-toggle-pcview" style="font-size:12px;" class="bg-amber-400 text-slate-950 font-black px-2 py-1 rounded-md shadow border border-amber-300 active:scale-95 flex items-center gap-0.5 cursor-pointer min-h-[32px] whitespace-nowrap">
+        <button type="button" onclick="toggleFullPcView(event)" id="btn-toggle-pcview" style="font-size:12px;" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-2.5 py-1.5 rounded-lg shadow-xs border border-amber-300 active:scale-95 flex items-center gap-1 cursor-pointer min-h-[36px] whitespace-nowrap">
           <span>📋</span>
           <span id="txt-toggle-pcview">전체메뉴</span>
         </button>
       </div>
     </header>
 
-    <!-- 📱 화면 우측 하단 고정 [🤖 AI 첫 화면] + [📱 스코어카드 이용 ➔] 플로팅 스택 (하단 바 위 겹침 방지 배치) -->
-    <div style="bottom: calc(6.25rem + env(safe-area-inset-bottom, 0px));" class="fixed right-3.5 z-40 pointer-events-auto flex flex-col items-end gap-2">
-      <a href="index.html" class="flex items-center gap-1.5 bg-gradient-to-r from-emerald-800 to-teal-900 hover:from-emerald-700 hover:to-teal-800 text-white font-black text-xs px-3.5 py-2.5 min-h-[44px] rounded-full shadow-2xl border-2 border-amber-400 active:scale-95 transition whitespace-nowrap">
-        <span class="text-base" aria-hidden="true">🤖</span>
+    <!-- 📱 화면 우측 하단 고정 [🤖 AI 첫 화면] + [📱 스코어카드 이용 ➔] 플로팅 스택 (본문·하단 바 가림 최소화) -->
+    <div style="bottom: calc(6.25rem + env(safe-area-inset-bottom, 0px));" class="fixed right-3 z-40 pointer-events-auto flex flex-col items-end gap-1.5">
+      <a href="index.html" class="flex items-center gap-1.5 bg-gradient-to-r from-emerald-800 to-teal-900 hover:from-emerald-700 hover:to-teal-800 text-white font-black text-xs px-3 py-2 min-h-[40px] rounded-full shadow-xl border-2 border-amber-400 active:scale-95 transition whitespace-nowrap">
+        <span class="text-sm" aria-hidden="true">🤖</span>
         <span>AI 첫 화면</span>
       </a>
-      <a href="score.html?v=15" class="bg-gradient-to-r from-emerald-800 via-teal-900 to-slate-950 hover:from-emerald-900 hover:to-slate-900 text-white font-black px-3 py-3 rounded-2xl shadow-2xl border-2 border-amber-400 flex items-center gap-1.5 active:scale-95 transition cursor-pointer hover:shadow-emerald-900/60">
-        <span class="text-base animate-bounce">📱</span>
+      <a href="score.html?v=15" class="bg-gradient-to-r from-emerald-800 via-teal-900 to-slate-950 hover:from-emerald-700 hover:to-slate-900 text-white font-black px-3 py-2 min-h-[40px] rounded-xl shadow-xl border-2 border-amber-400 flex items-center gap-1.5 active:scale-95 transition cursor-pointer">
+        <span class="text-sm">📱</span>
         <span class="flex flex-col text-left">
           <span class="text-[9px] text-amber-300 font-bold leading-none">모바일 전용</span>
-          <span class="text-xs font-black text-white leading-tight mt-0.5">스코어카드 이용 <strong class="text-amber-300 text-xs">➔</strong></span>
+          <span class="text-xs font-black text-white leading-tight mt-0.5">스코어카드 <strong class="text-amber-300 text-xs">➔</strong></span>
         </span>
       </a>
     </div>
@@ -334,11 +334,11 @@
             <h3 class="font-black text-slate-900 text-xs sm:text-sm font-bold truncate">구장 임시 휴장 & 공사 안내</h3>
           </div>
           <div class="flex items-center gap-1.5 shrink-0 ml-auto">
-            <button type="button" onclick="openNoticeRegisterModal()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs px-2 py-1 rounded-lg border border-emerald-600 shadow-2xs flex items-center gap-1 transition active:scale-95 cursor-pointer whitespace-nowrap">
+            <button type="button" onclick="openNoticeRegisterModal()" class="bg-emerald-800 hover:bg-emerald-700 text-white font-black text-xs px-2.5 py-1.5 min-h-[36px] rounded-lg border border-emerald-600 shadow-xs flex items-center gap-1 transition active:scale-95 cursor-pointer whitespace-nowrap">
               <span>✏️</span>
               <span>공지 등록</span>
             </button>
-            <button type="button" onclick="openNoticeBoardModal()" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-black text-xs px-2.5 py-1 rounded-lg border border-amber-300 shadow-2xs flex items-center gap-1 transition active:scale-95 cursor-pointer whitespace-nowrap">
+            <button type="button" onclick="openNoticeBoardModal()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs px-2.5 py-1.5 min-h-[36px] rounded-lg border border-amber-300 shadow-xs flex items-center gap-1 transition active:scale-95 cursor-pointer whitespace-nowrap">
               <span>📢</span>
               <span>공지사항보기 ➔</span>
             </button>
@@ -698,43 +698,43 @@
           <p class="text-[9px] sm:text-xs md:text-xs text-emerald-800 font-bold truncate">용인 파크골프 동호인을 위한 정보 포털 (실시간 정보 🏠)</p>
         </div>
       </div>
-      <div class="flex items-center gap-1 sm:gap-2 min-w-0 flex-wrap max-w-full">
+      <div class="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-wrap max-w-full">
         <!-- 📱 모바일 사용자가 PC 모드 시 대시보드 복귀용 원터치 이전화면 버튼 (모바일 전용 flex lg:hidden, PC 전용화면에서 완전히 숨김) -->
-        <button onclick="handleMainHomeClick(event)" type="button" title="이전 화면 / 모바일 대시보드로 돌아가기" class="flex lg:hidden bg-amber-400 text-slate-950 font-black px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg text-[11px] sm:text-xs md:text-sm hover:bg-amber-300 transition shadow-md items-center gap-0.5 sm:gap-1 cursor-pointer border-2 border-amber-300 active:scale-95 shrink-0 min-h-[30px] sm:min-h-[32px]">
+        <button onclick="handleMainHomeClick(event)" type="button" title="이전 화면 / 모바일 대시보드로 돌아가기" class="flex lg:hidden bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-3 py-1.5 rounded-xl text-xs transition shadow-xs items-center gap-1 cursor-pointer border border-amber-300 active:scale-95 shrink-0 min-h-[38px] whitespace-nowrap">
           <span>📱</span>
           <span>이전화면</span>
         </button>
 
-        <!-- 🔍 시니어 돋보기 글자 크기 3단계 스마트폰 전용 네이티브 셀렉트 -->
+        <!-- 🔍 시니어 돋보기 글자 크기 3단계 네이티브 셀렉트 -->
         <div class="relative flex items-center shrink-0">
           <label for="font-scale-select" class="sr-only">글자 크기 조절</label>
-          <select id="font-scale-select" onchange="setFontScale(this.value)" class="bg-amber-400 text-slate-950 font-black px-1 py-1 sm:px-2.5 sm:py-1.5 rounded-lg text-[11px] sm:text-xs md:text-sm border border-amber-300 shadow-xs cursor-pointer appearance-none pr-3.5 sm:pr-6 active:scale-95 focus:outline-none min-h-[30px] sm:min-h-[32px]">
+          <select id="font-scale-select" onchange="setFontScale(this.value)" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-3 py-1.5 rounded-xl text-xs border border-amber-300 shadow-xs cursor-pointer appearance-none pr-6 active:scale-95 focus:outline-none min-h-[38px]">
             <option value="100" selected>글자크기 100%</option>
             <option value="130">글자크기 130% ⭐</option>
             <option value="160">글자크기 160% 🔍</option>
           </select>
-          <span class="pointer-events-none absolute right-1 sm:right-2 text-[8px] sm:text-[9px] text-slate-950 font-black">▼</span>
+          <span class="pointer-events-none absolute right-2 text-[9px] text-slate-950 font-black">▼</span>
         </div>
 
-        <a href="index.html" class="bg-emerald-800 text-white font-black px-1.5 py-1 sm:px-2.5 sm:py-1.5 rounded-lg text-[11px] sm:text-xs md:text-sm hover:bg-emerald-700 transition shadow-xs flex items-center gap-0.5 sm:gap-1 cursor-pointer border border-emerald-600 active:scale-95 shrink-0 min-h-[30px] sm:min-h-[32px]">
+        <a href="index.html" class="bg-emerald-800 hover:bg-emerald-700 text-white font-black px-3 py-1.5 rounded-xl text-xs transition shadow-xs flex items-center gap-1 cursor-pointer border border-emerald-600 active:scale-95 shrink-0 min-h-[38px] whitespace-nowrap">
           <span>🤖</span>
           <span class="hidden sm:inline">AI 첫 화면</span>
           <span class="sm:hidden">AI 질문</span>
         </a>
-        <a href="license.html" title="파크골프 국가자격·협회 자격증 안내" class="bg-amber-400 text-slate-950 font-black px-1.5 py-1 sm:px-2.5 sm:py-1.5 rounded-lg text-[11px] sm:text-xs md:text-sm hover:bg-amber-300 transition shadow-xs flex items-center gap-0.5 sm:gap-1 cursor-pointer border border-amber-300 active:scale-95 shrink-0 min-h-[30px] sm:min-h-[32px]">
+        <a href="license.html" title="파크골프 국가자격·협회 자격증 안내" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-3 py-1.5 rounded-xl text-xs transition shadow-xs flex items-center gap-1 cursor-pointer border border-amber-300 active:scale-95 shrink-0 min-h-[38px] whitespace-nowrap">
           <span>🏅</span>
           <span class="hidden sm:inline">자격증 가이드</span>
           <span class="sm:hidden">자격증</span>
         </a>
-        <button onclick="copyPortalUrlForKakao()" type="button" title="주소 복사 (카톡 공유용)" class="bg-yellow-400 text-slate-950 font-black px-1.5 py-1 sm:px-2.5 sm:py-1.5 rounded-lg text-[11px] sm:text-xs md:text-sm hover:bg-yellow-300 transition shadow-xs flex items-center gap-0.5 sm:gap-1 cursor-pointer border border-yellow-300 active:scale-95 shrink-0 min-h-[30px] sm:min-h-[32px]">
+        <button onclick="copyPortalUrlForKakao()" type="button" title="주소 복사 (카톡 공유용)" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-3 py-1.5 rounded-xl text-xs transition shadow-xs flex items-center gap-1 cursor-pointer border border-amber-300 active:scale-95 shrink-0 min-h-[38px] whitespace-nowrap">
           <span>📋</span>
-          <span class="hidden sm:inline">주소 복사(카톡보내기용)</span>
+          <span class="hidden sm:inline">주소 복사</span>
           <span class="sm:hidden">주소복사</span>
         </button>
-        <button onclick="downloadDesktopShortcut()" type="button" title="바탕화면에 바로가기 만들기" class="bg-gradient-to-r from-emerald-800 to-teal-900 text-white font-black px-1.5 py-1 sm:px-2.5 sm:py-1.5 rounded-lg text-[11px] sm:text-xs md:text-sm hover:from-emerald-700 hover:to-teal-800 transition shadow-xs flex items-center gap-0.5 sm:gap-1 cursor-pointer border border-emerald-600 active:scale-95 shrink-0 min-h-[30px] sm:min-h-[32px]">
+        <button onclick="downloadDesktopShortcut()" type="button" title="바탕화면에 바로가기 만들기" class="bg-emerald-800 hover:bg-emerald-700 text-white font-black px-3 py-1.5 rounded-xl text-xs transition shadow-xs flex items-center gap-1 cursor-pointer border border-emerald-600 active:scale-95 shrink-0 min-h-[38px] whitespace-nowrap">
           <span>📱</span>
-          <span class="hidden sm:inline">바탕화면에 바로가기 만들기</span>
-          <span class="sm:hidden">바로가기 만들기</span>
+          <span class="hidden sm:inline">바로가기 만들기</span>
+          <span class="sm:hidden">바로가기</span>
         </button>
       </div>
     </div>
@@ -946,7 +946,7 @@
           </div>
           <p class="text-xs text-gray-500 mt-1">📌 출처: 용인특례시 체육진흥과 · 용인도시공사 공고 (확인일: 2026.09.01) | ※ 본 포털은 공식 예약 시스템으로 연결을 도와드립니다.</p>
         </div>
-        <a href="https://publicsports.yongin.go.kr" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3 py-2 rounded-xl transition shadow-xs self-start sm:self-auto flex items-center gap-1.5 border border-blue-700">
+        <a href="https://publicsports.yongin.go.kr" target="_blank" rel="noopener noreferrer" class="bg-emerald-800 hover:bg-emerald-700 text-white text-xs sm:text-sm font-black px-4 py-2 min-h-[42px] rounded-xl transition shadow-xs self-start sm:self-auto flex items-center gap-1.5 border border-emerald-600 whitespace-nowrap">
           <span>📅</span>
           <span>용인시 공식 통합예약 시스템 ↗</span>
         </a>
@@ -1231,7 +1231,7 @@
             <p class="text-xs text-gray-500 mt-0.5">용인시민의 구장 이용 방법은 구장별 운영기준에 따라 다를 수 있습니다.</p>
           </div>
         </div>
-        <a href="https://publicsports.yongin.go.kr" target="_blank" rel="noopener noreferrer" class="self-start md:self-auto bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold text-xs px-3.5 py-2 rounded-lg transition shadow-xs flex items-center gap-1.5 border border-slate-700">
+        <a href="https://publicsports.yongin.go.kr" target="_blank" rel="noopener noreferrer" class="self-start md:self-auto bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm px-4 py-2 min-h-[42px] rounded-xl transition shadow-xs flex items-center gap-1.5 border border-amber-300 whitespace-nowrap">
           <span>🏛️</span>
           <span>용인시 공공체육시설 통합포털 ↗</span>
         </a>
@@ -1949,14 +1949,14 @@
 
   </main>
 
-  <!-- 🌟 [버튼 2] 데스크톱/전체메뉴 우측 하단 고정 퀵버튼 스택 (AI 첫 화면 + 구장 현황 제보) -->
-  <div id="pc-floating-actions" class="fixed bottom-4 right-4 z-40 hidden lg:flex flex-col gap-2.5 items-end">
-    <a href="index.html" class="flex items-center gap-1.5 bg-gradient-to-r from-emerald-800 to-teal-900 hover:from-emerald-700 hover:to-teal-800 text-white font-black text-xs md:text-sm px-4 py-3 min-h-[44px] rounded-full shadow-2xl border-2 border-amber-400 active:scale-95 transition whitespace-nowrap">
-      <span class="text-base" aria-hidden="true">🤖</span>
+  <!-- 🌟 [버튼 2] 데스크톱/전체메뉴 우측 하단 고정 퀵버튼 가로 바 (본문·통합예약 버튼 가림 최소화) -->
+  <div id="pc-floating-actions" class="fixed bottom-3 right-3 z-40 hidden lg:flex flex-row gap-2 items-center">
+    <a href="index.html" class="flex items-center gap-1.5 bg-gradient-to-r from-emerald-800 to-teal-900 hover:from-emerald-700 hover:to-teal-800 text-white font-black text-xs px-3.5 py-2 min-h-[40px] rounded-full shadow-xl border-2 border-amber-400 active:scale-95 transition whitespace-nowrap">
+      <span class="text-sm" aria-hidden="true">🤖</span>
       <span>AI 첫 화면</span>
     </a>
-    <button onclick="openCourseReportModal()" class="flex items-center gap-2 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-black text-xs md:text-sm px-4 py-3 min-h-[44px] rounded-full shadow-2xl border-2 border-amber-300 hover:from-amber-300 hover:to-amber-400 active:scale-95 transition whitespace-nowrap">
-      <span class="text-base animate-pulse">📢</span>
+    <button onclick="openCourseReportModal()" class="flex items-center gap-1.5 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-black text-xs px-3.5 py-2 min-h-[40px] rounded-full shadow-xl border-2 border-amber-300 hover:from-amber-300 hover:to-amber-400 active:scale-95 transition whitespace-nowrap cursor-pointer">
+      <span class="text-sm">📢</span>
       <span>구장 현황 제보</span>
     </button>
   </div>
@@ -2006,7 +2006,7 @@
   </section>
 
   <!-- 5. 푸터 (민간 독립 정보 포털 고지 반영) -->
-  <footer class="bg-slate-900 text-slate-400 py-8 px-4 text-center text-xs">
+  <footer class="bg-slate-900 text-slate-400 py-8 pb-20 px-4 text-center text-xs">
     <div class="max-w-6xl mx-auto space-y-3">
       <div class="flex flex-wrap justify-center items-center gap-4 text-slate-300 font-bold text-xs pb-2 border-b border-slate-800">
         <a href="#contact-section" class="hover:text-amber-300 transition">💬 불편사항 제보 / 구장정보수정 / 제휴문의</a>
