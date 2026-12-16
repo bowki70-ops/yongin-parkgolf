@@ -151,6 +151,70 @@
     html.font-scale-160 .text-base { font-size: 1.45rem !important; line-height: 1.85 !important; font-weight: 800 !important; }
     html.font-scale-160 button, html.font-scale-160 a { min-height: 52px !important; font-size: 1.05rem !important; }
 
+    /* 고정 내비게이션·플로팅 UI·토스트는 글자 확대(130%/160%) 시에도 px 단위 유지하여 중첩·잘림 방지 */
+    html.font-scale-130 #mobile-header, html.font-scale-160 #mobile-header,
+    html.font-scale-130 #mobile-bottom-bar, html.font-scale-160 #mobile-bottom-bar,
+    html.font-scale-130 #mobile-floating-stack, html.font-scale-160 #mobile-floating-stack,
+    html.font-scale-130 #pc-floating-actions, html.font-scale-160 #pc-floating-actions,
+    html.font-scale-130 #pc-full-content-container > header, html.font-scale-160 #pc-full-content-container > header {
+      font-size: 13px !important;
+      line-height: 1.3 !important;
+    }
+    html.font-scale-130 #mobile-header button, html.font-scale-130 #mobile-header a, html.font-scale-130 #mobile-header select,
+    html.font-scale-160 #mobile-header button, html.font-scale-160 #mobile-header a, html.font-scale-160 #mobile-header select {
+      font-size: 12px !important;
+      line-height: 1.2 !important;
+      min-height: 36px !important;
+      padding: 6px 9px !important;
+    }
+    html.font-scale-130 #mobile-bottom-bar button, html.font-scale-160 #mobile-bottom-bar button {
+      font-size: 13px !important;
+      line-height: 1.2 !important;
+      min-height: 40px !important;
+      height: 42px !important;
+      padding: 8px 10px !important;
+    }
+    html.font-scale-130 #mobile-header span, html.font-scale-160 #mobile-header span,
+    html.font-scale-130 #mobile-bottom-bar span, html.font-scale-160 #mobile-bottom-bar span,
+    html.font-scale-130 #mobile-floating-stack span, html.font-scale-160 #mobile-floating-stack span,
+    html.font-scale-130 #pc-floating-actions span, html.font-scale-160 #pc-floating-actions span {
+      font-size: inherit !important;
+      line-height: inherit !important;
+    }
+    html.font-scale-130 #mobile-floating-stack a, html.font-scale-160 #mobile-floating-stack a,
+    html.font-scale-130 #pc-floating-actions a, html.font-scale-160 #pc-floating-actions a,
+    html.font-scale-130 #pc-floating-actions button, html.font-scale-160 #pc-floating-actions button {
+      font-size: 12px !important;
+      line-height: 1.2 !important;
+      min-height: 38px !important;
+      padding: 7px 12px !important;
+    }
+    html.font-scale-130 #pc-full-content-container > header button, html.font-scale-130 #pc-full-content-container > header a, html.font-scale-130 #pc-full-content-container > header select,
+    html.font-scale-160 #pc-full-content-container > header button, html.font-scale-160 #pc-full-content-container > header a, html.font-scale-160 #pc-full-content-container > header select {
+      font-size: 12px !important;
+      line-height: 1.2 !important;
+      min-height: 38px !important;
+      padding: 6px 11px !important;
+    }
+    #toast {
+      top: auto !important;
+      bottom: 68px !important;
+      left: 10px !important;
+      transform: none !important;
+      max-width: calc(100vw - 200px) !important;
+      font-size: 12px !important;
+      line-height: 1.35 !important;
+      padding: 8px 12px !important;
+    }
+    @media (min-width: 1024px) {
+      #toast {
+        bottom: 16px !important;
+        left: 16px !important;
+        max-width: calc(100vw - 360px) !important;
+        font-size: 13px !important;
+      }
+    }
+
     /* 🌟 모바일 6080 시니어 전용 1단(1 Column) 완벽 세로 배치 및 첫 화면 구장 현황 노출 (@media max-width: 768px) */
     @media (max-width: 768px) {
       html { font-size: 16px !important; }
@@ -269,7 +333,7 @@
   <div id="mobile-dashboard-container" class="block lg:hidden bg-[#faf7f2] min-h-screen pb-40">
     
     <!-- 1. 모바일 전용 상단 헤더 (375px 모바일 화면 완벽 밀착 맞춤) -->
-    <header class="bg-emerald-900 text-white px-2 py-2 sticky top-0 z-[100] shadow-md flex flex-wrap justify-between items-center border-b-2 border-emerald-950 gap-1">
+    <header id="mobile-header" class="bg-emerald-900 text-white px-2 py-2 sticky top-0 z-[100] shadow-md flex flex-wrap justify-between items-center border-b-2 border-emerald-950 gap-1">
       <div onclick="handleMainHomeClick(event)" class="flex items-center gap-1 min-w-0 shrink cursor-pointer active:scale-95 transition">
         <span class="text-base sm:text-lg shrink-0">⛳</span>
         <div class="min-w-0">
@@ -303,7 +367,7 @@
     </header>
 
     <!-- 📱 화면 우측 하단 고정 [🤖 AI 첫 화면] + [📱 스코어카드 이용 ➔] 플로팅 스택 (본문·하단 바 가림 최소화) -->
-    <div style="bottom: calc(6.25rem + env(safe-area-inset-bottom, 0px));" class="fixed right-3 z-40 pointer-events-auto flex flex-col items-end gap-1.5">
+    <div id="mobile-floating-stack" style="bottom: calc(68px + env(safe-area-inset-bottom, 0px));" class="fixed right-3 z-40 pointer-events-auto flex flex-col items-end gap-1.5">
       <a href="index.html" class="flex items-center gap-1.5 bg-gradient-to-r from-emerald-800 to-teal-900 hover:from-emerald-700 hover:to-teal-800 text-white font-black text-xs px-3 py-2 min-h-[40px] rounded-full shadow-xl border-2 border-amber-400 active:scale-95 transition whitespace-nowrap">
         <span class="text-sm" aria-hidden="true">🤖</span>
         <span>AI 첫 화면</span>
@@ -653,7 +717,7 @@
     </main>
 
     <!-- 4. 모바일 전용 하단 고정 플로팅 바 (fixed bottom-0) -->
-    <div class="fixed bottom-0 left-0 right-0 z-50 p-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] bg-slate-900/95 backdrop-blur-md border-t-2 border-emerald-500 shadow-2xl flex gap-2">
+    <div id="mobile-bottom-bar" style="padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)); gap: 8px;" class="fixed bottom-0 left-0 right-0 z-50 bg-slate-900/95 backdrop-blur-md border-t-2 border-emerald-500 shadow-2xl flex">
       <button onclick="openCourseReportModal()" type="button" class="w-1/2 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-black py-2.5 rounded-xl text-xs md:text-sm shadow-lg border border-amber-300 flex items-center justify-center gap-1 active:scale-95 transition cursor-pointer whitespace-nowrap">
         <span class="text-base animate-pulse">📢</span>
         <span>야외구장 제보</span>
@@ -3058,8 +3122,9 @@
       else if (val.includes('휴장')) document.getElementById('btn-crowd-closed')?.classList.add('selected');
     }
 
-    // 🌐 실시간 클라우드 현장 제보 동기화 엔진 (스마트폰 ↔ PC 모바일/데스크톱 실시간 연동)
+    // 🌐 실시간 클라우드 현장 제보 동기화 엔진 (정적 호스팅에서는 Netlify 함수 자동 GET 조회 생략)
     const REPORT_API_URL = '/.netlify/functions/report';
+    const IS_NETLIFY_HOST = /(^|\.)netlify\.app$/i.test(window.location.hostname);
     const RAW_GIST_FALLBACK_URL = 'https://gist.githubusercontent.com/bowki70-ops/84aba230dbd80fa4dcf3ccd0c431eee6/raw/initial_reports.json';
     const reportChannel = (typeof BroadcastChannel !== 'undefined') ? new BroadcastChannel('parkgolf_reports_channel') : null;
 
@@ -3079,13 +3144,15 @@
     async function fetchReportsFromCloud() {
       try {
         let reportsData = null;
-        try {
-          const res = await fetch(REPORT_API_URL + '?t=' + Date.now());
-          if (res.ok) {
-            const json = await res.json();
-            if (json && json.data) reportsData = json.data;
-          }
-        } catch(e){}
+        if (IS_NETLIFY_HOST) {
+          try {
+            const res = await fetch(REPORT_API_URL + '?t=' + Date.now());
+            if (res.ok) {
+              const json = await res.json();
+              if (json && json.data) reportsData = json.data;
+            }
+          } catch(e){}
+        }
 
         if (!reportsData) {
           try {
