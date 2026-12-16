@@ -269,6 +269,8 @@ img { max-width: 100%; height: auto; }
 .from-amber-200 { --tw-gradient-from: #fde68a; }
 .to-amber-200 { --tw-gradient-to: #fde68a; }
 .bg-amber-300 { background-color: #fcd34d; }
+.bg-\[\#FEE500\] { background-color: #FEE500; }
+.hover\:bg-yellow-300:hover { background-color: #fde047; }
 .text-amber-300 { color: #fcd34d; }
 .border-amber-300 { border-color: #fcd34d; }
 .from-amber-300 { --tw-gradient-from: #fcd34d; }
