@@ -571,6 +571,13 @@
       ]
     };
 
+    const COURSE_HOLE_COUNTS = {
+      '수지 아르피아': 9,
+      '포곡 유운리': 9,
+      '기흥 호수공원': 14,
+      'custom': 18
+    };
+
     // 스코어카드 기본 상태 구조
     let state = {
       coursePreset: 'custom',
@@ -593,11 +600,23 @@
     // 페이지 로드 초기화
     window.addEventListener('DOMContentLoaded', () => {
       loadSavedState();
+      syncPlayerCountButtons(state.playerCount);
       renderPlayerInputs();
       renderHoleCards();
       renderSummaryTable();
+      updateLeaderAndSummary();
       renderHistoryList();
     });
+
+    function syncPlayerCountButtons(cnt) {
+      document.querySelectorAll('.p-btn-cnt').forEach((btn, idx) => {
+        if (idx + 1 === cnt) {
+          btn.className = 'p-btn-cnt px-2 py-0.5 text-xs font-bold rounded-lg border border-emerald-500 bg-emerald-100 text-emerald-900';
+        } else {
+          btn.className = 'p-btn-cnt px-2 py-0.5 text-xs font-bold rounded-lg border border-slate-300 bg-white';
+        }
+      });
+    }
 
     // 1. 상태 저장 & 로드 (LocalStorage)
     function saveCurrentState() {
@@ -637,6 +656,9 @@
             });
           }
 
+          if (state.coursePreset && state.coursePreset !== 'custom' && !state.courseName) {
+            state.courseName = state.coursePreset + ' 파크골프장';
+          }
           document.getElementById('course-preset-select').value = state.coursePreset || 'custom';
           document.getElementById('custom-course-name').value = state.courseName || '';
           if (state.coursePreset && state.coursePreset !== 'custom') {
@@ -978,9 +1000,10 @@
         }
       }
 
+      const roundHoles = COURSE_HOLE_COUNTS[state.coursePreset] || 18;
       const courseTitle = maxPlayedCount > 0 
-        ? `${nameShow} • ${maxPlayedCount}홀 진행 중` 
-        : `${nameShow} • 18홀 라운딩`;
+        ? `${nameShow} • ${maxPlayedCount}/${roundHoles}홀 진행 중` 
+        : `${nameShow} • ${roundHoles}홀 라운딩`;
       document.getElementById('summary-course-title').textContent = courseTitle;
 
       const activePlayers = pTotals.filter(p => p.playedCount > 0);

@@ -308,6 +308,102 @@
       font-weight: 700;
     }
 
+    .hero-subtitle {
+      margin: 0;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      max-width: 620px;
+    }
+
+    .primary-cta-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .primary-cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      min-height: 54px;
+      padding: 0.85rem 1.25rem;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #022c22;
+      font-size: 1.08rem;
+      font-weight: 900;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.28);
+      border: 2px solid #34d399;
+      transition: transform 0.12s ease;
+    }
+
+    .primary-cta-btn:hover { transform: translateY(-1px); }
+
+    .secondary-cta-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+
+    .secondary-cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-height: 46px;
+      padding: 0.6rem 0.75rem;
+      border-radius: 12px;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-soft);
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .secondary-cta-btn:hover { border-color: var(--emerald-accent); }
+
+    .notice-strip {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--quote-bg);
+      color: var(--quote-text);
+      border-left: 4px solid var(--quote-border);
+      padding: 0.65rem 0.95rem;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+    }
+
+    .notice-strip a {
+      color: var(--emerald-bright);
+      font-weight: 900;
+      text-decoration: underline;
+      white-space: nowrap;
+    }
+
+    .faq-heading {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: var(--emerald-bright);
+      text-align: center;
+    }
+
     .pill-composer {
       background: var(--bg-surface);
       border: 2px solid var(--emerald-accent);
@@ -724,18 +820,9 @@
     <div class="topbar-inner">
       <div class="brand">
         <span class="brand-icon" aria-hidden="true">⛳</span>
-        <span>파크골프 AI 홈페이지</span>
-        <span class="badge-pill">용인특례시 파크골프 안내</span>
-        <span class="badge-pill">규칙 기반 안내</span>
+        <span>용인 파크골프 안내</span>
       </div>
       <div class="top-tools">
-        <label for="topScaleSelect" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">글자 크기</label>
-        <select id="topScaleSelect" class="tool-pill" onchange="setScale(this.value)" aria-label="글자 크기 선택">
-          <option value="100">🔍 글자 100%</option>
-          <option value="130">🔍 글자 130%</option>
-          <option value="160">🔍 글자 160%</option>
-        </select>
-        <button type="button" class="tool-pill" id="themeBtn" onclick="toggleTheme()">☀️ 밝은 화면</button>
         <button type="button" class="tool-pill" onclick="openModal('display')">Aa 글자·화면</button>
         <button type="button" class="tool-pill" onclick="openModal('help')">❓ 도움말</button>
       </div>
@@ -743,32 +830,47 @@
   </header>
 
   <main class="stage">
-    <section class="ask-center-zone" aria-label="파크골프 물어보기 영역">
-      <div class="hero-head">
-        <h1 class="greeting">반갑습니다! 무엇을 도와드릴까요?</h1>
-        <p class="core-quote">
-          “도대체 무엇부터 해야 해?”라고 생각하시면 바로 “무엇부터 해야 해?”라고 입력하시거나 말씀하세요.
-        </p>
-      </div>
+    <div class="hero-head">
+      <h1 class="greeting">용인 파크골프 안내</h1>
+      <p class="hero-subtitle">수지·포곡·기흥 구장의 운영시간, 휴장 안내, 예약 방법을 확인하세요.</p>
+    </div>
 
+    <div class="primary-cta-wrap" aria-label="핵심 바로가기">
+      <a id="primary-course-check-btn" class="primary-cta-btn" href="portal.html#course-section">
+        <span>🚩</span>
+        <span>구장·휴장 확인</span>
+      </a>
+      <div class="secondary-cta-row">
+        <a class="secondary-cta-btn" href="portal.html#academy-section">🔰 처음 방문 안내</a>
+        <a class="secondary-cta-btn" href="score.html?v=15">📋 스코어카드</a>
+      </div>
+    </div>
+
+    <div class="notice-strip" role="region" aria-label="임시휴장 및 운영 변경 공지">
+      <span>📢 <strong>동절기 운영 안내 (10월~2월):</strong> 결빙 시 개장 지연·임시휴장 가능 (방문 전 전화 확인)</span>
+      <a href="portal.html#notice-section">공지 자세히 보기 →</a>
+    </div>
+
+    <section class="ask-center-zone" aria-label="자주 묻는 질문 영역">
+      <h2 class="faq-heading">자주 묻는 질문</h2>
       <form class="pill-composer" onsubmit="handleAsk(event)">
         <input
           id="askInput"
           class="ask-input"
           type="text"
-          placeholder="궁금한 것을 입력하거나 오른쪽 마이크를 눌러보세요"
+          placeholder="운영시간·예약·입문 안내 검색"
           aria-label="질문 입력창"
         />
         <button type="submit" class="send-mini">물어보기</button>
         <button type="button" id="micBtn" class="mic-circle" onclick="simulateVoice()" aria-label="말로 물어보기" title="말로 물어보기 (안내 데모)">🎤</button>
       </form>
-      <p class="demo-note">안내: 마이크·질문 기능은 사전 검증 자료 기반 규칙 안내입니다 (실제 AI 미연동)</p>
+      <p class="demo-note">안내: 사전 검증 자료 기반 규칙 안내입니다 (실제 AI 미연동)</p>
 
       <div class="chips" aria-label="자주 사용하는 질문 예시">
+        <button type="button" class="chip-btn" onclick="runSample('suji')">"수지 구장 운영시간은?"</button>
+        <button type="button" class="chip-btn" onclick="runSample('giheung_reserve')">"기흥 구장 예약 방법은?"</button>
         <button type="button" class="chip-btn" onclick="runSample('start')">"무엇부터 해야 해?"</button>
-        <button type="button" class="chip-btn" onclick="runSample('suji')">"오늘 수지 구장 열었어?"</button>
         <button type="button" class="chip-btn" onclick="runSample('license')">"자격증 학습은 뭐야?"</button>
-        <button type="button" class="chip-btn" onclick="runSample('score')">"스코어카드 열어줘"</button>
       </div>
 
       <section id="replyCard" class="reply-card" aria-live="polite">
@@ -782,7 +884,7 @@
     </section>
 
     <!-- 2행 3열 6대 카드 -->
-    <nav class="cards-grid-6" aria-label="파크골프 6대 핵심 메뉴">
+    <nav class="cards-grid-6" aria-label="파크골프 핵심 메뉴">
       <a class="menu-card" href="portal.html#academy-section">
         <div class="menu-card-head">
           <span class="menu-icon">🔰</span>
@@ -801,14 +903,14 @@
         <div class="menu-desc">수지·포곡·기흥·실내 구장 안내와 휴장 정보를 조회합니다.</div>
       </a>
 
-      <button type="button" class="menu-card" onclick="openModal('coach')">
+      <a class="menu-card" href="portal.html#market-section">
         <div class="menu-card-head">
-          <span class="menu-icon">🤖</span>
-          <span class="menu-tag soon">준비 중</span>
+          <span class="menu-icon">👥</span>
+          <span class="menu-tag">함께하기</span>
         </div>
-        <div class="menu-title">AI 파크골프 코치</div>
-        <div class="menu-desc">단계별 연습 피드백 안내 (현재 준비 중 · 실제 AI 미연결).</div>
-      </button>
+        <div class="menu-title">함께 운동하기</div>
+        <div class="menu-desc">라운딩 조인·동호회·장비 직거래 장터 안내를 확인합니다.</div>
+      </a>
 
       <a class="menu-card" href="score.html?v=15">
         <div class="menu-card-head">
@@ -840,7 +942,7 @@
 
     <div class="bottom-bar">
       <div class="bottom-actions">
-        <a class="legacy-link" href="portal.html">🌐 기존 홈페이지 보기 →</a>
+        <a class="legacy-link" href="portal.html">🌐 전체 안내 포털 보기 (구장·공지·문의) →</a>
         <a class="sub-link" href="portal.html#faq-section">❓ 자주하는 질문</a>
         <a class="sub-link" href="portal.html#market-section">👥 함께 운동하기</a>
       </div>
@@ -922,17 +1024,18 @@
         ]
       },
       suji: {
-        badge: '규칙 기반 안내 (실시간 연동 미구현)',
-        title: '🚩 수지 아르피아 파크골프장 안내',
-        body: '• 위치: 용인시 수지구 포은대로 499 (9홀)\n• 휴장: 매주 화요일 정기 휴장\n• 동절기 운영: 07:00 ~ 17:00 (기상·결빙 시 변동 가능)\n• 문의: 070-5175-3928',
-        source: '출처: 기존 홈페이지 구장 안내 (확인일 2026.09.01 · 2026-12-12 기준 실시간 운영 최신성 미확인 · 기존 안내 기준)',
+        badge: '규칙 기반 안내 (당일 개장 미확인)',
+        title: '🚩 수지 아르피아 파크골프장 운영 안내',
+        body: '• 당일 개장 확인: 미확인 (방문 전 전화 확인 필수)\n• 문의처: 070-5175-3928\n• 정기 운영시간: 동절기 07:00 ~ 17:00 / 하절기 06:00 ~ 20:00\n• 정기 휴장일: 매주 화요일 (결빙·우천 시 임시휴장 가능)\n• 이용 조건: 용인시민 현장 선착순 접수 (신분증 지참)',
+        source: '출처: 구장 안내 기준(확인일 2026.09.01 · 당일 실시간 개장 여부는 구장 전화 확인 필요)',
         actions: [
-          { label: '🚩 수지 구장 상세 보기', href: 'suji.html', style: 'primary' },
-          { label: '🚩 전체 구장 안내 보기', href: 'portal.html#course-section', style: 'outline' }
+          { label: '📞 수지 구장 전화하기', href: 'tel:070-5175-3928', style: 'primary' },
+          { label: '🚩 수지 구장 상세 보기', href: 'suji.html', style: 'outline' },
+          { label: '🚩 구장·휴장 확인', href: 'portal.html#course-suji', style: 'outline' }
         ],
         followups: [
-          { label: '무엇부터 해야 해?', key: 'start' },
-          { label: '스코어카드 열어줘', key: 'score' }
+          { label: '기흥 구장 예약 방법은?', key: 'giheung_reserve' },
+          { label: '무엇부터 해야 해?', key: 'start' }
         ]
       },
       beginner: {
@@ -992,17 +1095,33 @@
         ]
       },
       giheung: {
-        badge: '규칙 기반 안내 (실시간 연동 미구현)',
+        badge: '규칙 기반 안내 (당일 개장 미확인)',
         title: '🚩 용인 기흥 호수공원 파크골프장 안내',
-        body: '• 휴장: 매주 화요일 정기 휴장 (잔디보호기간 3~4월 휴장)\n• 문의: 031-6193-6047 (동절기·결빙 등 실시간 운영 여부는 출발 전 유선 확인 권장)',
-        source: '출처: 기존 홈페이지 기흥 구장 가이드(giheung.html · 실시간 운영 상태는 유선/공식 안내 확인 필요)',
+        body: '• 당일 개장 확인: 미확인 (방문 전 전화 확인 필수)\n• 문의처: 031-6193-6047\n• 정기 운영시간: 동절기 07:00 ~ 18:00 (접수 마감 16:30)\n• 정기 휴장일: 매주 화요일 (잔디보호기간 3~4월 휴장)\n• 이용 조건: 용인시민 현장 선착순 / 관외 이용자 온라인 사전 예약',
+        source: '출처: 구장 안내 기준(확인일 2026.09.01 · 당일 실시간 개장 여부는 구장 전화 확인 필요)',
         actions: [
-          { label: '🚩 기흥 구장 상세 보기', href: 'giheung.html', style: 'primary' },
-          { label: '🚩 전체 구장 안내 보기', href: 'portal.html#course-section', style: 'outline' }
+          { label: '📞 기흥 구장 전화하기', href: 'tel:031-6193-6047', style: 'primary' },
+          { label: '📅 공식 통합예약 ↗', href: 'https://publicsports.yongin.go.kr', style: 'outline', external: true },
+          { label: '🚩 기흥 구장 상세 보기', href: 'giheung.html', style: 'outline' }
         ],
         followups: [
-          { label: '포곡 구장도 알려줘', key: 'pogok' },
-          { label: '실내 스크린 구장 알려줘', key: 'screen' }
+          { label: '기흥 구장 예약 방법은?', key: 'giheung_reserve' },
+          { label: '수지 구장 운영시간은?', key: 'suji' }
+        ]
+      },
+      giheung_reserve: {
+        badge: '규칙 기반 안내 (예약·이용 조건)',
+        title: '📅 기흥 호수공원 파크골프장 예약·이용 안내',
+        body: '• 용인시민: 별도 온라인 예약 없이 현장 선착순 접수 (신분증 등 거주 확인 서류 지참 권장)\n• 관외 이용자(외지인): 용인시 공공체육시설 통합예약 시스템에서 온라인 사전 예약\n• 정기 운영: 동절기 07:00 ~ 18:00 (접수 마감 16:30) / 매주 화요일 정기 휴장\n• 당일 개장 확인: 미확인 · 주말·오후 방문 전 031-6193-6047로 운영 및 마감 여부 확인 권장',
+        source: '출처: 구장 안내 및 용인시 공공체육시설 통합예약(publicsports.yongin.go.kr)',
+        actions: [
+          { label: '📅 용인시 공식 통합예약 ↗', href: 'https://publicsports.yongin.go.kr', style: 'primary', external: true },
+          { label: '📞 기흥 구장 전화하기', href: 'tel:031-6193-6047', style: 'outline' },
+          { label: '🚩 기흥 구장 상세 보기', href: 'giheung.html', style: 'outline' }
+        ],
+        followups: [
+          { label: '수지 구장 운영시간은?', key: 'suji' },
+          { label: '무엇부터 해야 해?', key: 'start' }
         ]
       },
       screen: {
@@ -1159,9 +1278,11 @@
       if (!q || compact.includes('무엇부터') || compact.includes('뭐부터') || compact.includes('어디서부터') || compact.includes('시작')) return runSample('start');
       if (compact.includes('자격증') || compact.includes('지도사') || compact.includes('심판')) return runSample('license');
       if (compact.includes('실내') || compact.includes('스크린')) return runSample('screen');
+      if (compact.includes('예약') && compact.includes('기흥')) return runSample('giheung_reserve');
       if (compact.includes('포곡')) return runSample('pogok');
       if (compact.includes('기흥')) return runSample('giheung');
       if (compact.includes('수지')) return runSample('suji');
+      if (compact.includes('예약')) return runSample('giheung_reserve');
       if (compact.includes('구장') || compact.includes('열었') || compact.includes('휴장')) return runSample('courses');
       if (compact.includes('규칙') || compact.includes('에티켓') || compact.includes('매너') || compact.includes('벌타') || compact.includes('ob') || compact.includes('신발') || compact.includes('복장')) return runSample('rules');
       if (compact.includes('소식') || compact.includes('공지') || compact.includes('대회')) return runSample('notice');
