@@ -366,16 +366,16 @@
       </div>
     </header>
 
-    <!-- 📱 화면 우측 하단 고정 [🤖 AI 첫 화면] + [📱 스코어카드 이용 ➔] 플로팅 스택 (본문·하단 바 가림 최소화) -->
-    <div id="mobile-floating-stack" style="bottom: calc(68px + env(safe-area-inset-bottom, 0px));" class="fixed right-3 z-40 pointer-events-auto flex flex-col items-end gap-1.5">
-      <a href="index.html" class="flex items-center gap-1.5 bg-gradient-to-r from-emerald-800 to-teal-900 hover:from-emerald-700 hover:to-teal-800 text-white font-black text-xs px-3 py-2 min-h-[40px] rounded-full shadow-xl border-2 border-amber-400 active:scale-95 transition whitespace-nowrap">
-        <span class="text-sm" aria-hidden="true">🤖</span>
+    <!-- 📱 화면 우측 하단 고정 [🤖 AI 첫 화면] + [📱 스코어카드 이용 ➔] 플로팅 스택 (고시인성) -->
+    <div id="mobile-floating-stack" style="bottom: calc(70px + env(safe-area-inset-bottom, 0px));" class="fixed right-3 z-50 pointer-events-auto flex flex-col items-end gap-2">
+      <a href="index.html" class="flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white font-black text-sm px-4 py-2.5 min-h-[44px] rounded-full shadow-2xl border-2 border-amber-400 ring-2 ring-white/80 active:scale-95 transition whitespace-nowrap">
+        <span class="text-base" aria-hidden="true">🤖</span>
         <span>AI 첫 화면</span>
       </a>
-      <a href="score.html?v=15" class="bg-gradient-to-r from-emerald-800 via-teal-900 to-slate-950 hover:from-emerald-700 hover:to-slate-900 text-white font-black px-3 py-2 min-h-[40px] rounded-xl shadow-xl border-2 border-amber-400 flex items-center gap-1.5 active:scale-95 transition cursor-pointer">
-        <span class="text-sm">📱</span>
+      <a href="score.html?v=15" class="bg-emerald-700 hover:bg-emerald-600 text-white font-black px-3.5 py-2 min-h-[44px] rounded-xl shadow-2xl border-2 border-amber-400 ring-2 ring-white/80 flex items-center gap-1.5 active:scale-95 transition cursor-pointer">
+        <span class="text-base">📱</span>
         <span class="flex flex-col text-left">
-          <span class="text-[9px] text-amber-300 font-bold leading-none">모바일 전용</span>
+          <span class="text-[10px] text-amber-300 font-bold leading-none">모바일 전용</span>
           <span class="text-xs font-black text-white leading-tight mt-0.5">스코어카드 <strong class="text-amber-300 text-xs">➔</strong></span>
         </span>
       </a>
@@ -2035,14 +2035,14 @@
 
   </main>
 
-  <!-- 🌟 [버튼 2] 데스크톱/전체메뉴 우측 하단 고정 퀵버튼 가로 바 (본문·통합예약 버튼 가림 최소화) -->
-  <div id="pc-floating-actions" class="fixed bottom-3 right-3 z-40 hidden lg:flex flex-row gap-2 items-center">
-    <a href="index.html" class="flex items-center gap-1.5 bg-gradient-to-r from-emerald-800 to-teal-900 hover:from-emerald-700 hover:to-teal-800 text-white font-black text-xs px-3.5 py-2 min-h-[40px] rounded-full shadow-xl border-2 border-amber-400 active:scale-95 transition whitespace-nowrap">
-      <span class="text-sm" aria-hidden="true">🤖</span>
+  <!-- 🌟 [버튼 2] 데스크톱/전체메뉴 우측 하단 고정 퀵버튼 가로 바 (고시인성) -->
+  <div id="pc-floating-actions" class="fixed bottom-5 right-5 z-50 hidden lg:flex flex-row gap-2.5 items-center">
+    <a href="index.html" class="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-black text-sm px-4 py-2.5 min-h-[46px] rounded-full shadow-2xl border-2 border-amber-400 ring-2 ring-white/80 active:scale-95 transition whitespace-nowrap">
+      <span class="text-base" aria-hidden="true">🤖</span>
       <span>AI 첫 화면</span>
     </a>
-    <button onclick="openCourseReportModal()" class="flex items-center gap-1.5 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-black text-xs px-3.5 py-2 min-h-[40px] rounded-full shadow-xl border-2 border-amber-300 hover:from-amber-300 hover:to-amber-400 active:scale-95 transition whitespace-nowrap cursor-pointer">
-      <span class="text-sm">📢</span>
+    <button onclick="openCourseReportModal()" class="flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm px-4 py-2.5 min-h-[46px] rounded-full shadow-2xl border-2 border-slate-900 ring-2 ring-white/80 active:scale-95 transition whitespace-nowrap cursor-pointer">
+      <span class="text-base">📢</span>
       <span>구장 현황 제보</span>
     </button>
   </div>

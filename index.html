@@ -824,6 +824,7 @@
       </div>
       <div class="top-tools">
         <button type="button" class="tool-pill" onclick="openModal('display')">Aa 글자·화면</button>
+        <button type="button" class="tool-pill" id="themeBtn" onclick="toggleTheme()">☀️ 밝은 화면</button>
         <button type="button" class="tool-pill" onclick="openModal('help')">❓ 도움말</button>
       </div>
     </div>
@@ -841,7 +842,7 @@
         <span>구장·휴장 확인</span>
       </a>
       <div class="secondary-cta-row">
-        <a class="secondary-cta-btn" href="portal.html#academy-section">🔰 처음 방문 안내</a>
+        <button type="button" class="secondary-cta-btn" onclick="openModal('first_visit')" style="cursor:pointer;font-family:inherit;">🔰 처음 방문 안내</button>
         <a class="secondary-cta-btn" href="score.html?v=15">📋 스코어카드</a>
       </div>
     </div>
@@ -1339,6 +1340,17 @@
               </div>
             </div>
           </div>
+        `;
+      } else if (key === 'first_visit') {
+        titleEl.textContent = '🔰 처음 방문 안내 · 홈페이지 활용법';
+        bodyEl.innerHTML = `
+          <ul class="modal-list">
+            <li><strong>1. 출발 전 [구장·휴장 확인]:</strong> 수지·포곡·기흥 구장의 정기 운영시간과 화요일 휴장일을 확인하세요. 당일 개장이 미확인인 날은 구장 카드의 <strong>[📞 전화하기]</strong>로 바로 확인할 수 있습니다.</li>
+            <li><strong>2. 입문자는 [기초부터 배우기]:</strong> 복장·장비 준비부터 경기 규칙·에티켓까지 입문 8단계 로드맵을 순서대로 살펴보세요.</li>
+            <li><strong>3. 라운딩 중 [스코어카드]:</strong> 9홀(수지·포곡), 14홀(기흥), 18홀 타수를 간편하게 기록하며 새로고침해도 기록이 유지됩니다.</li>
+            <li><strong>4. 궁금한 점은 [자주 묻는 질문]:</strong> 운영시간, 예약 방법, 자격증 안내를 검색하거나 예시 질문을 눌러 바로 답을 확인하세요.</li>
+          </ul>
+          <a class="modal-cta" href="portal.html#course-section">🚩 구장·휴장 확인하러 가기 →</a>
         `;
       } else if (key === 'help') {
         titleEl.textContent = '❓ 이용 도움말';
