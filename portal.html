@@ -366,19 +366,16 @@
       </div>
     </header>
 
-    <!-- 📱 화면 우측 하단 고정 [🤖 AI 첫 화면] + [📱 스코어카드 이용 ➔] 플로팅 스택 (고시인성) -->
-    <div id="mobile-floating-stack" style="bottom: calc(70px + env(safe-area-inset-bottom, 0px));" class="fixed right-3 z-50 pointer-events-auto flex flex-col items-end gap-2">
-      <a href="index.html" class="flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white font-black text-sm px-4 py-2.5 min-h-[44px] rounded-full shadow-2xl border-2 border-amber-400 ring-2 ring-white/80 active:scale-95 transition whitespace-nowrap">
-        <span class="text-base" aria-hidden="true">🤖</span>
-        <span>AI 첫 화면</span>
+    <!-- 📱 화면 우측 하단 고정 [🏠 첫 화면으로] + [📢 구장 현황 제보] 위아래 플로팅 스택 (고시인성 대형) -->
+    <div id="mobile-floating-stack" style="bottom: calc(74px + env(safe-area-inset-bottom, 0px));" class="fixed right-3 z-50 pointer-events-auto flex flex-col items-end gap-2.5">
+      <a href="index.html" class="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-black text-base px-5 py-3 min-h-[48px] rounded-full shadow-2xl border-2 border-amber-400 ring-2 ring-white active:scale-95 transition whitespace-nowrap">
+        <span class="text-lg" aria-hidden="true">🏠</span>
+        <span>첫 화면으로</span>
       </a>
-      <a href="score.html?v=15" class="bg-emerald-700 hover:bg-emerald-600 text-white font-black px-3.5 py-2 min-h-[44px] rounded-xl shadow-2xl border-2 border-amber-400 ring-2 ring-white/80 flex items-center gap-1.5 active:scale-95 transition cursor-pointer">
-        <span class="text-base">📱</span>
-        <span class="flex flex-col text-left">
-          <span class="text-[10px] text-amber-300 font-bold leading-none">모바일 전용</span>
-          <span class="text-xs font-black text-white leading-tight mt-0.5">스코어카드 <strong class="text-amber-300 text-xs">➔</strong></span>
-        </span>
-      </a>
+      <button type="button" onclick="openCourseReportModal()" class="flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-base px-5 py-3 min-h-[48px] rounded-full shadow-2xl border-2 border-slate-900 ring-2 ring-white active:scale-95 transition whitespace-nowrap cursor-pointer">
+        <span class="text-lg" aria-hidden="true">📢</span>
+        <span>구장 현황 제보</span>
+      </button>
     </div>
 
     <!-- 2. 모바일 실시간 기상/미세먼지 요약 배너 (클릭 버튼과 구분되는 배지 색상) -->
@@ -2035,14 +2032,14 @@
 
   </main>
 
-  <!-- 🌟 [버튼 2] 데스크톱/전체메뉴 우측 하단 고정 퀵버튼 가로 바 (고시인성) -->
-  <div id="pc-floating-actions" class="fixed bottom-5 right-5 z-50 hidden lg:flex flex-row gap-2.5 items-center">
-    <a href="index.html" class="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-black text-sm px-4 py-2.5 min-h-[46px] rounded-full shadow-2xl border-2 border-amber-400 ring-2 ring-white/80 active:scale-95 transition whitespace-nowrap">
-      <span class="text-base" aria-hidden="true">🤖</span>
-      <span>AI 첫 화면</span>
+  <!-- 🌟 [버튼 2] 데스크톱/전체메뉴 우측 하단 고정 퀵버튼 위아래 스택 (고시인성 대형) -->
+  <div id="pc-floating-actions" class="fixed bottom-5 right-5 z-50 hidden lg:flex flex-col items-end gap-2.5">
+    <a href="index.html" class="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-black text-base px-5 py-3 min-h-[48px] rounded-full shadow-2xl border-2 border-amber-400 ring-2 ring-white active:scale-95 transition whitespace-nowrap">
+      <span class="text-lg" aria-hidden="true">🏠</span>
+      <span>첫 화면으로</span>
     </a>
-    <button onclick="openCourseReportModal()" class="flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm px-4 py-2.5 min-h-[46px] rounded-full shadow-2xl border-2 border-slate-900 ring-2 ring-white/80 active:scale-95 transition whitespace-nowrap cursor-pointer">
-      <span class="text-base">📢</span>
+    <button type="button" onclick="openCourseReportModal()" class="flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-base px-5 py-3 min-h-[48px] rounded-full shadow-2xl border-2 border-slate-900 ring-2 ring-white active:scale-95 transition whitespace-nowrap cursor-pointer">
+      <span class="text-lg" aria-hidden="true">📢</span>
       <span>구장 현황 제보</span>
     </button>
   </div>
