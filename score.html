@@ -29,7 +29,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 
   <!-- Tailwind CSS CDN -->
-  <link rel="stylesheet" href="local_tailwind_fallback.css" />
+  <link rel="stylesheet" href="local_tailwind_fallback.css?v=2" />
   
   <!-- html2canvas for scorecard image export -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -374,18 +374,18 @@
   </main>
 
   <!-- 🎯 [신규] 화면 좌측 하단 고정 [📊 1~9홀 표로 보기] 플로팅 버튼 -->
-  <div class="fixed bottom-3 left-3 z-50">
+  <div class="fixed bottom-3 left-3 z-50" style="position:fixed;bottom:12px;left:12px;z-index:9999;">
     <button type="button" onclick="openTableViewModal()" class="bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-slate-950 font-black px-3.5 py-2.5 min-h-[44px] rounded-full shadow-2xl border-2 border-amber-300 flex items-center gap-1.5 active:scale-95 transition cursor-pointer text-xs sm:text-sm whitespace-nowrap">
       <span class="text-base animate-bounce">📊</span>
       <span id="floating-btn-text">1~9홀 표로 보기</span>
     </button>
   </div>
 
-  <!-- 🎯 우측 하단 고정 [🤖 AI 첫 화면] 복귀 버튼 -->
-  <div class="fixed bottom-3 right-3 z-50">
-    <a href="index.html" class="flex items-center gap-1.5 bg-gradient-to-r from-emerald-800 to-teal-900 hover:from-emerald-700 hover:to-teal-800 text-white font-black text-xs sm:text-sm px-3.5 py-2.5 min-h-[44px] rounded-full shadow-2xl border-2 border-amber-400 active:scale-95 transition whitespace-nowrap">
-      <span class="text-base" aria-hidden="true">🤖</span>
-      <span>AI 첫 화면</span>
+  <!-- 🎯 우측 하단 고정 [🏠 첫 화면으로] 복귀 버튼 -->
+  <div class="fixed bottom-3 right-3 z-50" style="position:fixed;bottom:12px;right:12px;z-index:9999;">
+    <a href="index.html" class="flex items-center gap-1.5 bg-gradient-to-r from-emerald-800 to-teal-900 hover:from-emerald-700 hover:to-teal-800 text-white font-black text-xs sm:text-sm px-3.5 py-2.5 min-h-[44px] rounded-full shadow-2xl border-2 border-amber-400 active:scale-95 transition whitespace-nowrap" style="display:inline-flex;align-items:center;gap:6px;background:#0f172a;color:#ffffff;font-weight:900;padding:10px 16px;min-height:44px;border-radius:9999px;border:2px solid #fbbf24;box-shadow:0 10px 25px rgba(0,0,0,0.4);text-decoration:none;white-space:nowrap;">
+      <span class="text-base" aria-hidden="true">🏠</span>
+      <span>첫 화면으로</span>
     </a>
   </div>
 

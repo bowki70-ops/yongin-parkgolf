@@ -281,16 +281,43 @@
     }
 
     .hero-head {
+      position: relative;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 0.55rem;
+      min-height: 112px;
+      padding: 1.2rem 1rem 0.4rem;
+    }
+
+    .hero-bg-logo {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -58%);
+      width: 116px;
+      height: 116px;
+      border-radius: 28px;
+      object-fit: cover;
+      opacity: 0.16;
+      pointer-events: none;
+      user-select: none;
+      filter: saturate(0.85);
+      -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,1) 48%, rgba(0,0,0,0) 100%);
+      mask-image: radial-gradient(circle, rgba(0,0,0,1) 48%, rgba(0,0,0,0) 100%);
+    }
+
+    html[data-theme="light"] .hero-bg-logo {
+      opacity: 0.14;
     }
 
     .greeting {
+      position: relative;
+      z-index: 1;
       margin: 0;
-      font-size: 1.45rem;
+      font-size: 1.65rem;
       font-weight: 900;
       letter-spacing: -0.02em;
       color: var(--text-main);
@@ -502,6 +529,14 @@
 
     .reply-card.show { display: block; }
 
+    .reply-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+
     .reply-badge {
       display: inline-block;
       font-size: 0.74rem;
@@ -511,8 +546,22 @@
       background: var(--emerald-dark);
       color: var(--emerald-bright);
       border: 1px solid var(--emerald-accent);
-      margin-bottom: 0.4rem;
     }
+
+    .reply-close {
+      min-height: 34px;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .reply-close:hover { border-color: var(--emerald-accent); }
 
     .reply-title {
       margin: 0 0 0.4rem;
@@ -823,7 +872,8 @@
         <span>용인 파크골프 안내</span>
       </div>
       <div class="top-tools">
-        <button type="button" class="tool-pill" onclick="openModal('display')">Aa 글자·화면</button>
+        <button type="button" class="tool-pill" onclick="openModal('display')">Aa 글자크기</button>
+        <button type="button" class="tool-pill" onclick="openModal('first_visit')">🔰 처음 방문 안내</button>
         <button type="button" class="tool-pill" id="themeBtn" onclick="toggleTheme()">☀️ 밝은 화면</button>
         <button type="button" class="tool-pill" onclick="openModal('help')">❓ 도움말</button>
       </div>
@@ -832,28 +882,11 @@
 
   <main class="stage">
     <div class="hero-head">
-      <h1 class="greeting">용인 파크골프 안내</h1>
-      <p class="hero-subtitle">수지·포곡·기흥 구장의 운영시간, 휴장 안내, 예약 방법을 확인하세요.</p>
-    </div>
-
-    <div class="primary-cta-wrap" aria-label="핵심 바로가기">
-      <a id="primary-course-check-btn" class="primary-cta-btn" href="portal.html#course-section">
-        <span>🚩</span>
-        <span>구장·휴장 확인</span>
-      </a>
-      <div class="secondary-cta-row">
-        <button type="button" class="secondary-cta-btn" onclick="openModal('first_visit')" style="cursor:pointer;font-family:inherit;">🔰 처음 방문 안내</button>
-        <a class="secondary-cta-btn" href="score.html?v=15">📋 스코어카드</a>
-      </div>
-    </div>
-
-    <div class="notice-strip" role="region" aria-label="임시휴장 및 운영 변경 공지">
-      <span>📢 <strong>동절기 운영 안내 (10월~2월):</strong> 결빙 시 개장 지연·임시휴장 가능 (방문 전 전화 확인)</span>
-      <a href="portal.html#notice-section">공지 자세히 보기 →</a>
+      <img src="icon-192.png" alt="" aria-hidden="true" class="hero-bg-logo" />
+      <h1 class="greeting">어서오세요.</h1>
     </div>
 
     <section class="ask-center-zone" aria-label="자주 묻는 질문 영역">
-      <h2 class="faq-heading">자주 묻는 질문</h2>
       <form class="pill-composer" onsubmit="handleAsk(event)">
         <input
           id="askInput"
@@ -875,7 +908,10 @@
       </div>
 
       <section id="replyCard" class="reply-card" aria-live="polite">
-        <span class="reply-badge" id="replyBadge">규칙 기반 안내</span>
+        <div class="reply-head">
+          <span class="reply-badge" id="replyBadge">규칙 기반 안내</span>
+          <button type="button" class="reply-close" onclick="closeReplyCard()" aria-label="안내 닫기">✕ 닫기</button>
+        </div>
         <h2 class="reply-title" id="replyTitle"></h2>
         <p class="reply-body" id="replyBody"></p>
         <div id="replyActions" class="reply-actions"></div>
@@ -945,7 +981,6 @@
       <div class="bottom-actions">
         <a class="legacy-link" href="portal.html">🌐 전체 안내 포털 보기 (구장·공지·문의) →</a>
         <a class="sub-link" href="portal.html#faq-section">❓ 자주하는 질문</a>
-        <a class="sub-link" href="portal.html#market-section">👥 함께 운동하기</a>
       </div>
       <p class="tagline">🌱 기준 지역: 용인특례시 · 공익 정보 안내 (실제 AI/학습관 미연결)</p>
     </div>
@@ -1253,6 +1288,11 @@
       const card = document.getElementById('replyCard');
       card.classList.add('show');
       card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function closeReplyCard() {
+      const card = document.getElementById('replyCard');
+      if (card) card.classList.remove('show');
     }
 
     function runSample(key) {
