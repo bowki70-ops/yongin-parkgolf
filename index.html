@@ -456,6 +456,21 @@
 
     .ask-input::placeholder { color: var(--text-sub); opacity: 0.85; }
 
+    .ai-status-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      opacity: 0.85;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 520px) {
+      .ai-status-tag {
+        font-size: 0.66rem;
+      }
+    }
+
     .send-mini {
       min-height: 44px;
       padding: 0 1rem;
@@ -676,34 +691,20 @@
     .menu-card-head {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
+      gap: 0.55rem;
       width: 100%;
     }
 
     .menu-icon {
-      font-size: 1.55rem;
+      font-size: 1.7rem;
       line-height: 1;
     }
 
-    .menu-tag {
-      font-size: 0.7rem;
-      font-weight: 800;
-      padding: 0.14rem 0.48rem;
-      border-radius: 999px;
-      background: var(--emerald-dark);
-      color: var(--emerald-bright);
-      border: 1px solid var(--emerald-accent);
-    }
-
-    .menu-tag.soon {
-      background: #3b2f13;
-      color: #fde68a;
-      border-color: #f59e0b;
-    }
-
     .menu-title {
-      font-size: 1.02rem;
+      font-size: 1.32rem;
       font-weight: 900;
+      letter-spacing: -0.02em;
       color: var(--text-main);
     }
 
@@ -895,10 +896,10 @@
           placeholder="운영시간·예약·입문 안내 검색"
           aria-label="질문 입력창"
         />
+        <span class="ai-status-tag">(실제 AI 미연동)</span>
         <button type="submit" class="send-mini">물어보기</button>
         <button type="button" id="micBtn" class="mic-circle" onclick="simulateVoice()" aria-label="말로 물어보기" title="말로 물어보기 (안내 데모)">🎤</button>
       </form>
-      <p class="demo-note">안내: 사전 검증 자료 기반 규칙 안내입니다 (실제 AI 미연동)</p>
 
       <div class="chips" aria-label="자주 사용하는 질문 예시">
         <button type="button" class="chip-btn" onclick="runSample('suji')">"수지 구장 운영시간은?"</button>
@@ -925,54 +926,48 @@
       <a class="menu-card" href="portal.html#academy-section">
         <div class="menu-card-head">
           <span class="menu-icon">🔰</span>
-          <span class="menu-tag">입문 8단계</span>
+          <div class="menu-title">입문 8단계</div>
         </div>
-        <div class="menu-title">기초부터 배우기</div>
         <div class="menu-desc">복장·장비 준비부터 첫 라운딩까지 입문 8단계 로드맵을 확인합니다.</div>
       </a>
 
       <a class="menu-card" href="portal.html#course-section">
         <div class="menu-card-head">
           <span class="menu-icon">🚩</span>
-          <span class="menu-tag">구장 조회</span>
+          <div class="menu-title">구장 조회</div>
         </div>
-        <div class="menu-title">구장 현황 알아보기</div>
         <div class="menu-desc">수지·포곡·기흥·실내 구장 안내와 휴장 정보를 조회합니다.</div>
       </a>
 
       <a class="menu-card" href="portal.html#market-section">
         <div class="menu-card-head">
           <span class="menu-icon">👥</span>
-          <span class="menu-tag">함께하기</span>
+          <div class="menu-title">함께하기</div>
         </div>
-        <div class="menu-title">함께 운동하기</div>
         <div class="menu-desc">라운딩 조인·동호회·장비 직거래 장터 안내를 확인합니다.</div>
       </a>
 
       <a class="menu-card" href="score.html?v=15">
         <div class="menu-card-head">
           <span class="menu-icon">📋</span>
-          <span class="menu-tag">스코어카드</span>
+          <div class="menu-title">스코어카드</div>
         </div>
-        <div class="menu-title">모바일 스코어카드</div>
         <div class="menu-desc">1~18홀 타수를 간편하게 기록하고 합계를 확인합니다.</div>
       </a>
 
       <a class="menu-card" href="license.html">
         <div class="menu-card-head">
           <span class="menu-icon">🎓</span>
-          <span class="menu-tag">자격증 가이드</span>
+          <div class="menu-title">자격증 가이드</div>
         </div>
-        <div class="menu-title">자격증 학습</div>
         <div class="menu-desc">생활스포츠지도사 2급·협회 자격증 안내 페이지로 이동합니다.</div>
       </a>
 
       <a class="menu-card" href="portal.html#notice-section">
         <div class="menu-card-head">
           <span class="menu-icon">📢</span>
-          <span class="menu-tag">공지·문의</span>
+          <div class="menu-title">공지·문의</div>
         </div>
-        <div class="menu-title">파크골프 소식 및 이용문의</div>
         <div class="menu-desc">대회 요강·안전 안내 등 공지사항과 1:1 이용문의를 확인합니다.</div>
       </a>
     </nav>
