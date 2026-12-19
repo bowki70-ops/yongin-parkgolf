@@ -201,10 +201,8 @@
     .ask-form-btns { display: flex; gap: .3rem; flex: 0 0 auto; }
     .ask-submit { min-height: 44px; padding: .42rem .75rem; border: 0; border-radius: 8px; background: var(--lime); color: var(--dark); font-size: .92rem; font-weight: 800; white-space: nowrap; }
     .ask-submit:hover { background: var(--yellow); }
-    .ask-voice-demo { min-height: 44px; padding: .42rem .65rem; border: 1px solid #cdd8c6; border-radius: 8px; background: #f2f5eb; color: var(--ink); font-size: .84rem; font-weight: 800; white-space: nowrap; display: inline-flex; align-items: center; gap: .25rem; }
-    .ask-voice-demo:hover { background: #e1edb1; }
-    .ask-voice-demo.listening { background: #fde68a; border-color: #d97706; }
-    .suggestions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .suggestions-label { margin-top: 10px; font-size: .78rem; font-weight: 700; color: #deeadc; line-height: 1.4; }
+    .suggestions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .suggestions button { min-height: 44px; padding: .35rem .65rem; text-align: left; border: 1px solid #8ba591; border-radius: 8px; background: #264c39; color: var(--paper); font-size: .84rem; font-weight: 700; }
     .suggestions button:hover { background: #3b634f; }
     .ask-note { font-size: .8rem; margin-top: 8px; color: #deeadc; line-height: 1.45; }
@@ -232,6 +230,9 @@
     .course-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; list-style: none; padding: 0; margin-top: 12px; }
     .course-list a { display: flex; align-items: center; min-height: 60px; gap: .5rem; padding: .56rem .72rem; border-radius: 12px; border: 1px solid var(--rule); background: var(--paper); font-weight: 700; font-size: .94rem; }
     .course-list a > svg { width: 20px; height: 20px; }
+    .course-list .course-text { display: flex; flex-direction: column; gap: .1rem; min-width: 0; line-height: 1.3; }
+    .course-list .course-text strong { font-weight: 800; letter-spacing: -.03em; }
+    .course-list .course-text small { font-size: .77rem; font-weight: 600; color: var(--muted); line-height: 1.36; }
 
     .site-footer { padding-block: 16px; border-top: 1px solid var(--rule); color: var(--muted); background: var(--paper); }
     .footer-inner { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.15rem; font-size: .86rem; }
@@ -281,6 +282,7 @@
       .ask-panel { padding: 16px 14px; }
       .ask-form-btns { width: 100%; justify-content: flex-end; }
       .course-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .course-list .forward { display: none; }
       .courses { margin-block: 22px; }
       .footer-inner p { width: 100%; }
     }
@@ -327,7 +329,7 @@
           <b aria-hidden="true">가</b> <span id="largeTextLabel">글자 크기: 보통</span>
         </button>
         <button type="button" id="helpBtn" onclick="openModal('help', this)">❓ 도움말</button>
-        <a class="portal-link" href="portal.html">전체 포털 →</a>
+        <a class="tool-link" href="score.html?v=15">📋 스코어카드</a>
       </div>
     </div>
   </header>
@@ -375,7 +377,7 @@
           </a>
           <button type="button" class="quick-card" onclick="openModal('coach', this)">
             <span class="tile-icon sand"><svg class="icon-svg" aria-hidden="true"><use href="#spark"/></svg></span>
-            <span><strong>AI 파크골프 코치 <span class="badge-soon">준비 중</span></strong><small>규칙 기반 입문 안내</small></span>
+            <span><strong>AI 파크골프 코치 <span class="badge-soon">준비 중</span></strong><small>입문 단계별 안내</small></span>
             <svg class="icon-svg forward" aria-hidden="true"><use href="#arrow"/></svg>
           </button>
           <a class="quick-card" href="portal.html#notice-section">
@@ -387,17 +389,17 @@
       </section>
 
       <section id="ask" class="ask-panel" aria-labelledby="ask-title" tabindex="-1">
-        <p class="ask-label"><svg class="icon-svg" aria-hidden="true"><use href="#chat"/></svg> 파크골프 질문 안내 (규칙 기반)</p>
+        <p class="ask-label"><svg class="icon-svg" aria-hidden="true"><use href="#chat"/></svg> 파크골프 질문 안내</p>
         <h2 id="ask-title">무엇이 궁금하세요?</h2>
         <form id="question-form" onsubmit="handleAsk(event)">
           <label for="askInput" class="sr-only">파크골프 질문 입력</label>
           <input id="askInput" type="search" maxlength="120" placeholder="예: 처음엔 무엇을 준비하나요?" aria-describedby="ask-note">
           <div class="ask-form-btns">
             <button type="submit" class="ask-submit">물어보기</button>
-            <button type="button" id="micBtn" class="ask-voice-demo" onclick="simulateVoice(this)" aria-label="음성 입력 예시 실행" title="실제 마이크 인식 대신 예시 질문 자동 입력">🎙️ 음성 예시</button>
           </div>
         </form>
-        <div class="suggestions" aria-label="자주 사용하는 질문 예시">
+        <p class="suggestions-label" id="suggestions-label">자주 묻는 질문 예시 · 누르면 바로 답을 보여드려요</p>
+        <div class="suggestions" aria-labelledby="suggestions-label">
           <button type="button" onclick="runSample('start', this)">"무엇부터 해야 해?"</button>
           <button type="button" onclick="runSample('suji', this)">"오늘 수지 구장 열었어?"</button>
           <button type="button" onclick="runSample('giheung', this)">"기흥 예약은 어떻게?"</button>
@@ -407,7 +409,7 @@
         <div class="answer" id="replyCard" aria-live="polite" hidden>
           <div class="answer-head">
             <div>
-              <span class="answer-badge" id="replyBadge">규칙 기반 안내</span>
+              <span class="answer-badge" id="replyBadge">사전 검증 안내</span>
               <h3 id="replyTitle" tabindex="-1"></h3>
             </div>
             <button type="button" class="answer-close" onclick="closeReply()">닫기 ✕</button>
@@ -418,7 +420,7 @@
           <p id="replySource" class="answer-source"></p>
         </div>
         <p class="ask-note" id="ask-note">
-          사전 검증 자료 기반 규칙 안내 (실제 AI·음성인식 미연동) · <a href="portal.html#faq-section">자주 묻는 질문 보기 →</a>
+          사전 검증된 안내 자료를 기준으로 정리한 질문 안내입니다 · <a href="portal.html#faq-section">자주 묻는 질문 보기 →</a>
         </p>
       </section>
     </div>
@@ -432,17 +434,17 @@
         <a href="portal.html#course-section">전체 구장 현황 <svg class="icon-svg" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
       <ul class="course-list">
-        <li><a href="suji.html"><svg class="icon-svg" aria-hidden="true"><use href="#map"/></svg><span>수지 아르피아</span><svg class="icon-svg forward" aria-hidden="true"><use href="#arrow"/></svg></a></li>
-        <li><a href="pogok.html"><svg class="icon-svg" aria-hidden="true"><use href="#map"/></svg><span>포곡 유운리</span><svg class="icon-svg forward" aria-hidden="true"><use href="#arrow"/></svg></a></li>
-        <li><a href="giheung.html"><svg class="icon-svg" aria-hidden="true"><use href="#map"/></svg><span>기흥 호수공원</span><svg class="icon-svg forward" aria-hidden="true"><use href="#arrow"/></svg></a></li>
-        <li><a href="portal.html#course-section"><svg class="icon-svg" aria-hidden="true"><use href="#map"/></svg><span>실내 스크린 연습장</span><svg class="icon-svg forward" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+        <li><a href="suji.html"><svg class="icon-svg" aria-hidden="true"><use href="#map"/></svg><span class="course-text"><strong>수지 아르피아</strong><small>매주 화요일 휴장 · 동절기 07:30~17:30</small></span><svg class="icon-svg forward" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+        <li><a href="pogok.html"><svg class="icon-svg" aria-hidden="true"><use href="#map"/></svg><span class="course-text"><strong>포곡 유운리</strong><small>매주 화요일 휴장 · 동절기 07:00~18:00</small></span><svg class="icon-svg forward" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+        <li><a href="giheung.html"><svg class="icon-svg" aria-hidden="true"><use href="#map"/></svg><span class="course-text"><strong>기흥 호수공원</strong><small>매주 화요일 휴장 · 3~4월 잔디보호 휴장</small></span><svg class="icon-svg forward" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+        <li><a href="portal.html#course-section"><svg class="icon-svg" aria-hidden="true"><use href="#map"/></svg><span class="course-text"><strong>실내 스크린 연습장</strong><small>매주 일요일·공휴일 휴장</small></span><svg class="icon-svg forward" aria-hidden="true"><use href="#arrow"/></svg></a></li>
       </ul>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p><strong>용인 파크골프</strong><span>기준 지역: 용인특례시 · 공익 정보 안내 (실제 AI/학습관 미연결)</span></p>
+      <p><strong>용인 파크골프</strong><span>기준 지역: 용인특례시 · 공익 정보 안내</span></p>
       <a href="portal.html#market-section">함께 운동하기</a>
       <a href="portal.html#faq-section">자주 묻는 질문</a>
       <a href="portal.html#contact-section">1:1 이용문의</a>
@@ -495,10 +497,10 @@
 
     const SAMPLES = {
       start: {
-        badge: '규칙 기반 안내 (입문 시작)',
+        badge: '사전 검증 안내 (입문 시작)',
         title: '😊 처음 이용하시나요? 이렇게 시작해 보세요',
         body: '1) 기초가 궁금하면 [기초부터 배우기]를 눌러 입문 8단계를 확인하세요.\n2) 구장 휴장·위치가 궁금하면 [구장 현황 알아보기]를 눌러보세요.\n3) 라운딩 중에는 [스코어카드 열기]로 타수를 기록할 수 있습니다.',
-        source: '안내: 실제 생성형 AI가 아닌 사전 작성 규칙 기반 안내 응답입니다.',
+        source: '안내: 사전 검증된 안내 자료를 바탕으로 정리한 답변입니다.',
         actions: [
           { label: '🔰 기초부터 배우기', href: 'portal.html#academy-section', style: 'primary' },
           { label: '🚩 구장 현황 알아보기', href: 'portal.html#course-section', style: 'outline' },
@@ -510,7 +512,7 @@
         ]
       },
       suji: {
-        badge: '규칙 기반 안내 (실시간 연동 미구현)',
+        badge: '사전 검증 안내 (구장 운영)',
         title: '🚩 수지 아르피아 파크골프장 안내',
         body: '• 위치: 용인시 수지구 포은대로 499 (9홀)\n• 휴장: 매주 화요일 정기 휴장\n• 동절기 운영: 07:30 ~ 17:30 (기상·결빙 시 변동 가능)\n• 문의: 070-5175-3928',
         source: '출처: 기존 홈페이지 구장 안내 (공고 기준일 2026.09.01 · 당일 실시간 개장 여부는 유선 확인 권장)',
@@ -525,7 +527,7 @@
         ]
       },
       beginner: {
-        badge: '규칙 기반 안내 (입문 8단계 연결)',
+        badge: '사전 검증 안내 (입문 8단계)',
         title: '🔰 파크골프 입문 1단계: 기본 준비',
         body: '• 파크골프 클럽 1개, 전용 공 1개, 밑창이 평평한 운동화만 있으면 바로 시작할 수 있습니다.\n• 구두·슬리퍼는 잔디 보호와 안전을 위해 입장이 제한될 수 있습니다.',
         source: '출처: 기존 홈페이지 입문 8단계 (공고 기준일 2026.09.01)',
@@ -539,7 +541,7 @@
         ]
       },
       score: {
-        badge: '규칙 기반 안내 (스코어카드 연결)',
+        badge: '사전 검증 안내 (스코어카드)',
         title: '📋 디지털 스코어카드 바로 열기',
         body: '• 동반자 최대 4명의 9홀/18홀/36홀 타수를 터치로 간편하게 기록할 수 있습니다.\n• 상단 복귀 버튼으로 언제든 첫 화면으로 돌아올 수 있습니다.',
         source: '안내: 브라우저 내 스코어카드 페이지로 이동합니다.',
@@ -553,10 +555,10 @@
         ]
       },
       license: {
-        badge: '규칙 기반 안내 (자격증 가이드)',
+        badge: '사전 검증 안내 (자격증 가이드)',
         title: '🎓 파크골프 자격증 안내 코너',
         body: '• [자격증 학습]은 국가자격 생활스포츠지도사 2급(파크골프), 대한파크골프협회 민간자격 지도자 2·1급 및 심판 3·2급의 취득 방법과 시험 안내 페이지로 연결됩니다.\n• 별도 학습 서비스(모두의 학습관)와는 독립된 홈페이지 내 안내 코너입니다.',
-        source: '출처: 기존 홈페이지 자격증 가이드(license.html · 실시간 AI 미연결)',
+        source: '출처: 기존 홈페이지 자격증 가이드(license.html)',
         actions: [
           { label: '🎓 자격증 가이드 보기', href: 'license.html', style: 'primary' },
           { label: '🔰 기초부터 배우기', href: 'portal.html#academy-section', style: 'outline' }
@@ -567,7 +569,7 @@
         ]
       },
       pogok: {
-        badge: '규칙 기반 안내 (실시간 연동 미구현)',
+        badge: '사전 검증 안내 (구장 운영)',
         title: '🚩 용인 포곡 파크골프장 안내',
         body: '• 코스/휴장: 9홀 코스 · 매주 화요일 정기 휴장(우천·동절기 결빙 시 임시 휴장 가능)\n• 예약·이용: 현장 선착순 또는 구장 운영 안내 기준\n• 문의: 031-6193-5052 (출발 전 유선 확인 권장)',
         source: '출처: 기존 홈페이지 포곡 구장 가이드(pogok.html · 실시간 운영 확인 필요)',
@@ -581,7 +583,7 @@
         ]
       },
       giheung: {
-        badge: '규칙 기반 안내 (당일 개장 미확인)',
+        badge: '사전 검증 안내 (구장 운영)',
         title: '🚩 용인 기흥 호수공원 파크골프장 안내',
         body: '• 휴장: 매주 화요일 정기 휴장 (잔디보호기간 3~4월 휴장)\n• 예약: 용인시 통합예약 시스템 또는 구장 상세 안내 확인\n• 문의: 031-6193-6047 (동절기·결빙 등 운영 여부는 유선 확인 권장)',
         source: '출처: 기존 홈페이지 기흥 구장 가이드(giheung.html)',
@@ -595,7 +597,7 @@
         ]
       },
       giheung_reserve: {
-        badge: '규칙 기반 안내 (예약·이용 조건)',
+        badge: '사전 검증 안내 (예약·이용 조건)',
         title: '📅 기흥 호수공원 파크골프장 예약·이용 안내',
         body: '• 용인시민: 별도 온라인 예약 없이 현장 선착순 접수 (신분증 등 거주 확인 서류 지참 권장)\n• 관외 이용자(외지인): 용인시 공공체육시설 통합예약 시스템에서 온라인 사전 예약\n• 정기 운영: 동절기 07:00 ~ 18:00 (접수 마감 16:30) / 매주 화요일 정기 휴장\n• 당일 개장 확인: 미확인 · 주말·오후 방문 전 031-6193-6047로 운영 및 마감 여부 확인 권장',
         source: '출처: 구장 안내 및 용인시 공공체육시설 통합예약(publicsports.yongin.go.kr)',
@@ -610,7 +612,7 @@
         ]
       },
       screen: {
-        badge: '규칙 기반 안내 (실내·스크린 구장)',
+        badge: '사전 검증 안내 (실내·스크린 구장)',
         title: '🖥️ 용인실내체육관 파크골프 스크린 연습장',
         body: '• 위치: 처인구 경안천로 76 (마평동, 용인실내체육관 내 · 실내 4타석)\n• 운영: 평일 09:00~22:00 / 토 09:00~18:00 (매주 일요일·공휴일 휴장)\n• 문의: 031-323-5212 (실시간 대기·운영 여부는 유선 확인 권장)',
         source: '출처: 기존 홈페이지 구장 안내(portal.html#course-section)',
@@ -624,10 +626,10 @@
         ]
       },
       courses: {
-        badge: '규칙 기반 안내 (구장 선택 · 예약)',
+        badge: '사전 검증 안내 (구장 선택 · 예약)',
         title: '🚩 어느 구장을 확인하고 싶으신가요?',
         body: '• 용인 관내 주요 구장(수지 아르피아·포곡·기흥 호수공원·용인실내체육관 스크린) 중 궁금한 곳을 선택하세요.\n• 예약·운영 여부는 구장별로 다르므로 상세 페이지 또는 용인시 공식 통합예약 시스템을 확인해 주세요.',
-        source: '안내: 실시간 운영 상태 미연동 — 구장별 상세 페이지 및 공식 예약 연결',
+        source: '안내: 구장별 상세 페이지 및 용인시 공식 통합예약에서 최신 운영 정보를 확인하세요.',
         actions: [
           { label: '🚩 수지 아르피아', href: 'suji.html', style: 'primary' },
           { label: '🚩 포곡 구장', href: 'pogok.html', style: 'outline' },
@@ -640,10 +642,10 @@
         ]
       },
       rules: {
-        badge: '규칙 기반 안내 (경기 규칙)',
+        badge: '사전 검증 안내 (경기 규칙)',
         title: '📘 파크골프 필수 경기 규칙·에티켓',
         body: '• 복장·신발: 잔디 보호와 안전을 위해 밑창이 평평한 운동화/파크골프화를 착용합니다.\n• 안전 확인: 앞 팀이 홀아웃하고 충분히 이동한 뒤 타구합니다.\n• OB 벌타: 공이 코스 경계선(OB) 밖으로 나가면 2벌타 후 지정 위치에서 진행합니다.',
-        source: '출처: 기존 홈페이지 입문 8단계·규칙 요약 (실시간 AI 미연결)',
+        source: '출처: 기존 홈페이지 입문 8단계·규칙 요약',
         actions: [
           { label: '🔰 입문 8단계에서 자세히 보기', href: 'portal.html#academy-section', style: 'primary' },
           { label: '📋 스코어카드 열기', href: 'score.html?v=15', style: 'outline' }
@@ -654,7 +656,7 @@
         ]
       },
       notice: {
-        badge: '규칙 기반 안내 (공지·문의)',
+        badge: '사전 검증 안내 (공지·문의)',
         title: '📢 파크골프 소식 및 이용문의',
         body: '• 용인 파크골프 대회 요강, 구장 안전 안내, 시즌 운영 공지 및 1:1 이용문의를 확인하실 수 있습니다.',
         source: '출처: 기존 홈페이지 공지사항·이용문의(portal.html#notice-section, #contact-section)',
@@ -668,7 +670,7 @@
         ]
       },
       together: {
-        badge: '규칙 기반 안내 (함께하기)',
+        badge: '사전 검증 안내 (함께하기)',
         title: '👥 함께 운동하기',
         body: '• 기존 홈페이지의 [함께 운동하기] 영역에서 라운딩 동반자·지역 교류 안내를 확인하실 수 있습니다.',
         source: '출처: 기존 홈페이지(portal.html#market-section)',
@@ -682,10 +684,10 @@
         ]
       },
       coach: {
-        badge: '규칙 기반 안내 (준비 중)',
+        badge: '사전 검증 안내 (준비 중)',
         title: '🤖 AI 파크골프 코치 (준비 중)',
-        body: '• 현재 홈페이지는 사전 검증 자료 기반의 규칙 안내로 운영 중이며, 실시간 생성형 AI 코치는 추후 연결 예정입니다.\n• 먼저 아래 [입문 8단계]에서 기본 자세와 라운딩 순서를 확인해 보세요.',
-        source: '안내: 실시간 AI 미연결 (규칙 기반 안내)',
+        body: '• 현재 홈페이지는 사전 검증 자료를 바탕으로 입문 안내를 제공하고 있으며, 단계별 연습 가이드 코치는 추후 선보일 예정입니다.\n• 먼저 아래 [입문 8단계]에서 기본 자세와 라운딩 순서를 확인해 보세요.',
+        source: '안내: 사전 검증된 안내 자료 기준',
         actions: [
           { label: '🔰 입문 8단계 바로가기', href: 'portal.html#academy-section', style: 'primary' },
           { label: '📘 경기 규칙·에티켓 보기', href: 'portal.html#academy-section', style: 'outline' }
@@ -757,18 +759,6 @@
       if (item) showReply(item.badge, item.title, item.body, item.actions, item.followups, item.source, triggerEl);
     }
 
-    function simulateVoice(triggerEl) {
-      const btn = document.getElementById('micBtn');
-      btn.classList.add('listening');
-      btn.textContent = '🎙️ 예시 입력 중...';
-      setTimeout(() => {
-        btn.classList.remove('listening');
-        btn.textContent = '🎙️ 음성 예시';
-        document.getElementById('askInput').value = '무엇부터 해야 해?';
-        runSample('start', triggerEl || btn);
-      }, 450);
-    }
-
     function handleAsk(e) {
       e.preventDefault();
       const inputEl = document.getElementById('askInput');
@@ -789,9 +779,9 @@
       if (compact.includes('초보') || compact.includes('1단계') || compact.includes('입문') || compact.includes('준비물') || compact.includes('장비')) return runSample('beginner', inputEl);
 
       showReply(
-        '규칙 기반 안내 (실시간 AI 미연결)',
+        '사전 검증 안내',
         '💬 "' + q + '" 관련 기본 안내를 확인해 보세요',
-        '현재 홈페이지는 실시간 생성형 AI 대신 사전 검증 자료 기반의 규칙 안내로 운영되고 있습니다.\n원하시는 목적에 맞는 아래 메뉴로 바로 이동하시거나 자주 묻는 질문을 선택해 주세요.',
+        '원하시는 목적에 맞는 아래 메뉴로 바로 이동하시거나 자주 묻는 질문을 선택해 주세요.\n자주 찾는 질문은 질문 상자 아래 예시 질문에서도 바로 확인하실 수 있습니다.',
         [
           { label: '🔰 기초부터 배우기', href: 'portal.html#academy-section', style: 'primary' },
           { label: '🚩 구장 현황 알아보기', href: 'portal.html#course-section', style: 'outline' },
@@ -803,7 +793,7 @@
           { label: '자격증 학습은 뭐야?', key: 'license' },
           { label: '실내 스크린 구장 알려줘', key: 'screen' }
         ],
-        '안내: 기존 검증 자료 기반 메뉴 연결 (실시간 AI 미연결)',
+        '안내: 기존 검증 자료 기반 메뉴 연결',
         inputEl
       );
     }
@@ -820,7 +810,7 @@
         bodyEl.innerHTML = `
           <ul class="modal-list">
             <li><strong>글자 크기 조절:</strong> 상단 <strong>[글자 크기]</strong> 버튼을 누르면 보통 → 크게(130%) → 최대(160%) 순으로 바뀝니다.</li>
-            <li><strong>질문 안내·음성 예시:</strong> 궁금한 내용을 입력하거나 <strong>[🎙️ 음성 예시]</strong>를 누르면 규칙 기반 안내가 표시됩니다 (실제 음성인식·AI 미연동).</li>
+            <li><strong>질문 안내:</strong> 궁금한 내용을 입력하고 <strong>[물어보기]</strong>를 누르거나, 질문 상자 아래 <strong>예시 질문</strong>을 누르면 사전 검증된 안내가 바로 표시됩니다.</li>
             <li><strong>주요 메뉴:</strong> 원하는 카드를 누르면 해당 페이지로 이동하며, 모든 페이지에서 첫 화면으로 돌아올 수 있습니다.</li>
           </ul>
         `;
@@ -828,7 +818,7 @@
         titleEl.textContent = '🤖 AI 파크골프 코치 (준비 중)';
         bodyEl.innerHTML = `
           <ul class="modal-list">
-            <li><strong>상태:</strong> 현재 홈페이지는 <strong>준비 중 · 실시간 AI 미연결</strong> 상태입니다.</li>
+            <li><strong>현재 안내:</strong> 지금은 사전 검증된 안내 자료를 바탕으로 입문·구장 정보를 제공하고 있습니다.</li>
             <li><strong>향후 역할:</strong> 입문자에게 단계별 연습 가이드와 자세 안내를 제공할 예정입니다.</li>
             <li><strong>지금 이용 가능한 안내:</strong> 아래 버튼을 눌러 기존 입문 8단계 로드맵을 바로 보실 수 있습니다.</li>
           </ul>
