@@ -13,15 +13,15 @@
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.getRegistrations().then(function(registrations) {
         for (let reg of registrations) {
-          if (reg.active && !reg.active.scriptURL.includes('v=40')) {
+          if (reg.active && !reg.active.scriptURL.includes('v=41')) {
             reg.unregister().then(function() {
               if (window.caches && caches.keys) {
                 caches.keys().then(function(keys) {
                   return Promise.all(keys.map(function(k) { return caches.delete(k); }));
                 }).finally(function() {
                   try {
-                    if (!sessionStorage.getItem('ypg_sw_reloaded_v40')) {
-                      sessionStorage.setItem('ypg_sw_reloaded_v40', '1');
+                    if (!sessionStorage.getItem('ypg_sw_reloaded_v41')) {
+                      sessionStorage.setItem('ypg_sw_reloaded_v41', '1');
                       window.location.reload();
                     }
                   } catch (e) {}
