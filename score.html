@@ -36,7 +36,7 @@
 
   <style>
     /* 🌿 시니어 맞춤 힐링 크림 톤 & 왕대형 폰트 스타일 */
-    html { font-size: 18px; }
+    html { font-size: 18px; max-width: 100%; overflow-x: hidden; }
     body {
       font-family: 'Malgun Gothic', '맑은 고딕', AppleSDGothicNeo-Regular, sans-serif;
       word-break: keep-all;
@@ -44,6 +44,8 @@
       color: #1e293b !important;
       line-height: 1.7 !important;
       -webkit-tap-highlight-color: transparent;
+      max-width: 100%;
+      overflow-x: hidden;
     }
     
     /* 언더파 (-): 강렬하고 또렷한 빨간색 배지 & 글씨 */
@@ -385,7 +387,7 @@
   <div class="fixed bottom-3 right-3 z-50">
     <a href="index.html" class="flex items-center gap-1.5 bg-gradient-to-r from-emerald-800 to-teal-900 hover:from-emerald-700 hover:to-teal-800 text-white font-black text-xs sm:text-sm px-3.5 py-2.5 min-h-[44px] rounded-full shadow-2xl border-2 border-amber-400 active:scale-95 transition whitespace-nowrap">
       <span class="text-base" aria-hidden="true">🤖</span>
-      <span>AI 첫 화면</span>
+      <span>첫 화면</span>
     </a>
   </div>
 
@@ -795,22 +797,22 @@
           }
 
           playersHtml += `
-            <div class="flex items-center justify-between bg-slate-50/90 p-2 rounded-xl border border-slate-200 gap-2">
-              <span class="font-black text-slate-800 text-xs sm:text-sm shrink-0 w-24 truncate">
+            <div class="flex flex-wrap items-center justify-between bg-slate-50/90 p-2 rounded-xl border border-slate-200 gap-1.5">
+              <span class="font-black text-slate-800 text-xs sm:text-sm min-w-0 flex-1 truncate">
                 ${pName}
               </span>
               
               <!-- 왕대형 + / - 타수 조절 버튼 -->
-              <div class="flex items-center gap-2">
-                <button type="button" onclick="adjustScore(${holeIdx}, ${p}, -1)" class="w-10 h-10 bg-white hover:bg-slate-100 border-2 border-slate-300 text-slate-900 font-black text-lg rounded-lg shadow-2xs active:scale-90 transition flex items-center justify-center">
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="adjustScore(${holeIdx}, ${p}, -1)" aria-label="${holeNumber}번 홀 ${pName} 타수 줄이기" style="min-width:44px;min-height:44px;" class="shrink-0 bg-white hover:bg-slate-100 border-2 border-slate-300 text-slate-900 font-black text-lg rounded-lg shadow-2xs active:scale-90 transition flex items-center justify-center">
                   -
                 </button>
                 
-                <button type="button" onclick="toggleHolePlayed(${holeIdx}, ${p})" class="text-lg sm:text-xl font-black min-w-[2.2rem] text-center ${strokeDisplayClass} hover:opacity-80">
+                <button type="button" onclick="toggleHolePlayed(${holeIdx}, ${p})" aria-label="${holeNumber}번 홀 ${pName} 기록 상태 전환" style="min-width:44px;min-height:44px;" class="shrink-0 text-lg sm:text-xl font-black text-center ${strokeDisplayClass} hover:opacity-80">
                   ${stroke}타
                 </button>
                 
-                <button type="button" onclick="adjustScore(${holeIdx}, ${p}, 1)" class="w-10 h-10 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-lg rounded-lg shadow-2xs active:scale-90 transition flex items-center justify-center">
+                <button type="button" onclick="adjustScore(${holeIdx}, ${p}, 1)" aria-label="${holeNumber}번 홀 ${pName} 타수 늘리기" style="min-width:44px;min-height:44px;" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-lg rounded-lg shadow-2xs active:scale-90 transition flex items-center justify-center">
                   +
                 </button>
               </div>
@@ -1224,27 +1226,134 @@
       }
     }
 
-    // 14. 스코어카드 이미지 캡처/저장
+    // 14. 스코어카드 이미지 캡처/저장 (외부 CDN 실패 시 내장 Canvas 폴백)
+    function renderScorecardToCanvasFallback() {
+      const holesPerCourse = 9;
+      const totalCourses = (state.holesMode || 18) / holesPerCourse;
+      const pCount = state.playerCount || 1;
+      const colW = 54;
+      const labelW = 110;
+      const totalW = Math.max(640, labelW + holesPerCourse * colW + 76);
+      const rowH = 34;
+      const blockH = (pCount + 2) * rowH + 36;
+      const headerH = 82;
+      const totalH = headerH + totalCourses * blockH + 40;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = totalW * 2;
+      canvas.height = totalH * 2;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(2, 2);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, totalW, totalH);
+
+      ctx.fillStyle = '#153b2b';
+      ctx.fillRect(0, 0, totalW, 66);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 20px "Malgun Gothic", sans-serif';
+      ctx.fillText(`용인 파크골프 스코어카드 · ${state.courseName || '구장'}`, 20, 32);
+      ctx.fillStyle = '#e1edb1';
+      ctx.font = '13px "Malgun Gothic", sans-serif';
+      ctx.fillText(`기록일: ${new Date().toISOString().slice(0, 10)} · ${state.holesMode || 18}홀`, 20, 54);
+
+      let y = headerH;
+      for (let c = 0; c < totalCourses; c++) {
+        const startHole = c * holesPerCourse;
+        ctx.fillStyle = '#153b2b';
+        ctx.font = 'bold 14px "Malgun Gothic", sans-serif';
+        ctx.fillText(`${c + 1}코스 (${startHole + 1}~${startHole + holesPerCourse}홀)`, 20, y);
+        y += 12;
+
+        ctx.fillStyle = '#f0f4e5';
+        ctx.fillRect(20, y, totalW - 40, rowH);
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.strokeRect(20, y, totalW - 40, rowH);
+        ctx.fillStyle = '#1a392c';
+        ctx.font = 'bold 12px "Malgun Gothic", sans-serif';
+        ctx.fillText('홀 / 선수', 28, y + 21);
+        for (let h = 0; h < holesPerCourse; h++) {
+          ctx.fillText(`${startHole + h + 1}H`, 20 + labelW + h * colW + 14, y + 21);
+        }
+        ctx.fillText('합계', 20 + labelW + holesPerCourse * colW + 10, y + 21);
+        y += rowH;
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(20, y, totalW - 40, rowH);
+        ctx.strokeRect(20, y, totalW - 40, rowH);
+        ctx.fillStyle = '#475569';
+        ctx.fillText('기준타(Par)', 28, y + 21);
+        let parSum = 0;
+        for (let h = 0; h < holesPerCourse; h++) {
+          const parVal = (state.pars && state.pars[startHole + h]) ? state.pars[startHole + h] : 4;
+          parSum += parVal;
+          ctx.fillText(String(parVal), 20 + labelW + h * colW + 18, y + 21);
+        }
+        ctx.fillText(String(parSum), 20 + labelW + holesPerCourse * colW + 14, y + 21);
+        y += rowH;
+
+        for (let p = 0; p < pCount; p++) {
+          ctx.fillStyle = p % 2 === 0 ? '#ffffff' : '#f9fafb';
+          ctx.fillRect(20, y, totalW - 40, rowH);
+          ctx.strokeRect(20, y, totalW - 40, rowH);
+          ctx.fillStyle = '#0f172a';
+          const pName = (state.playerNames && state.playerNames[p]) ? state.playerNames[p] : `선수 ${p + 1}`;
+          ctx.fillText(pName.slice(0, 8), 28, y + 21);
+          let pSum = 0;
+          for (let h = 0; h < holesPerCourse; h++) {
+            const val = (state.scores && state.scores[p] && state.scores[p][startHole + h] != null)
+              ? state.scores[p][startHole + h]
+              : ((state.pars && state.pars[startHole + h]) || 4);
+            pSum += val;
+            ctx.fillText(String(val), 20 + labelW + h * colW + 18, y + 21);
+          }
+          ctx.font = 'bold 12px "Malgun Gothic", sans-serif';
+          ctx.fillText(String(pSum), 20 + labelW + holesPerCourse * colW + 14, y + 21);
+          ctx.font = '12px "Malgun Gothic", sans-serif';
+          y += rowH;
+        }
+        y += 22;
+      }
+
+      return canvas;
+    }
+
+    function downloadCanvasPng(canvas) {
+      const link = document.createElement('a');
+      const nameSave = state.courseName || '전국파크골프장';
+      link.download = `파크골프스코어_${nameSave}_${new Date().toISOString().slice(0,10)}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
     function captureScorecardImage() {
       const target = document.getElementById('scorecard-capture-area');
       if (!target) return;
 
-      alert('스코어카드 이미지를 생성합니다. 잠시만 기다려주세요...');
-
-      html2canvas(target, {
-        scale: 2,
-        useCORS: true,
-        backgroundColor: '#ffffff'
-      }).then(canvas => {
-        const link = document.createElement('a');
-        const nameSave = state.courseName || '전국파크골프장';
-        link.download = `파크골프스코어_${nameSave}_${new Date().toISOString().slice(0,10)}.png`;
-        link.href = canvas.toDataURL('image/png');
-        link.click();
-      }).catch(err => {
-        console.error('이미지 캡처 실패:', err);
-        alert('이미지 저장 중 오류가 발생했습니다.');
-      });
+      if (typeof html2canvas === 'function') {
+        html2canvas(target, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: '#ffffff'
+        }).then(canvas => {
+          downloadCanvasPng(canvas);
+        }).catch(err => {
+          console.warn('html2canvas 실패, 내장 Canvas 폴백 실행:', err);
+          try {
+            downloadCanvasPng(renderScorecardToCanvasFallback());
+          } catch (fallbackErr) {
+            console.error('이미지 저장 실패:', fallbackErr);
+            alert('이미지 저장 중 오류가 발생했습니다.');
+          }
+        });
+      } else {
+        try {
+          downloadCanvasPng(renderScorecardToCanvasFallback());
+        } catch (fallbackErr) {
+          console.error('이미지 저장 실패:', fallbackErr);
+          alert('오프라인 또는 라이브러리 미로드 상태에서 이미지 저장에 실패했습니다.');
+        }
+      }
     }
 
     // 15. 🎯 1~9홀 한눈에 표로 보기 모달 엔진
