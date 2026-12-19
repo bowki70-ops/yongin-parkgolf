@@ -182,12 +182,39 @@
       line-height: inherit !important;
     }
     html.font-scale-130 #mobile-floating-stack a, html.font-scale-160 #mobile-floating-stack a,
+    html.font-scale-130 #mobile-floating-stack button, html.font-scale-160 #mobile-floating-stack button,
     html.font-scale-130 #pc-floating-actions a, html.font-scale-160 #pc-floating-actions a,
     html.font-scale-130 #pc-floating-actions button, html.font-scale-160 #pc-floating-actions button {
       font-size: 12px !important;
       line-height: 1.2 !important;
       min-height: 38px !important;
       padding: 7px 12px !important;
+    }
+    /* 🌟 우측 하단 플로팅 버튼 규격 통일: [🤖 첫 화면]·[📢 구장 현황 제보] 같은 크기로 세로 쌓기 (첫 화면 위 · 제보 아래) */
+    #mobile-floating-stack, #pc-floating-actions {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+    }
+    #mobile-floating-stack > a, #mobile-floating-stack > button,
+    #pc-floating-actions > a, #pc-floating-actions > button {
+      justify-content: center;
+      text-decoration: none;
+      box-sizing: border-box;
+    }
+    #mobile-floating-stack > .floating-btn-main, #pc-floating-actions > .floating-btn-main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 900;
+      line-height: normal;
+      padding: 0.75rem 1.25rem;
+      min-height: 52px;
+      border-radius: 9999px;
+      white-space: nowrap;
     }
     html.font-scale-130 #pc-full-content-container > header button, html.font-scale-130 #pc-full-content-container > header a, html.font-scale-130 #pc-full-content-container > header select,
     html.font-scale-160 #pc-full-content-container > header button, html.font-scale-160 #pc-full-content-container > header a, html.font-scale-160 #pc-full-content-container > header select {
@@ -366,10 +393,10 @@
       </div>
     </header>
 
-    <!-- 📱 화면 우측 하단 고정 [🤖 AI 첫 화면] + [📱 스코어카드 이용 ➔] 플로팅 스택 (본문·하단 바 가림 최소화) -->
+    <!-- 📱 화면 우측 하단 고정 [🤖 AI 첫 화면] + [📱 스코어카드 이용 ➔] + [📢 구장 현황 제보] 플로팅 스택 (본문·하단 바 가림 최소화) -->
     <div id="mobile-floating-stack" style="bottom: calc(68px + env(safe-area-inset-bottom, 0px));" class="fixed right-3 z-40 pointer-events-auto flex flex-col items-end gap-1.5">
-      <a href="index.html" class="flex items-center gap-1.5 bg-gradient-to-r from-emerald-800 to-teal-900 hover:from-emerald-700 hover:to-teal-800 text-white font-black text-xs px-3 py-2 min-h-[40px] rounded-full shadow-xl border-2 border-amber-400 active:scale-95 transition whitespace-nowrap">
-        <span class="text-sm" aria-hidden="true">🤖</span>
+      <a href="index.html" class="floating-btn-main flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-800 to-teal-900 hover:from-emerald-700 hover:to-teal-800 text-white font-black text-base px-5 py-3 rounded-full shadow-2xl border-2 border-amber-400 ring-2 ring-white active:scale-95 transition whitespace-nowrap">
+        <span class="text-lg" aria-hidden="true">🤖</span>
         <span>첫 화면</span>
       </a>
       <a href="score.html?v=15" class="bg-gradient-to-r from-emerald-800 via-teal-900 to-slate-950 hover:from-emerald-700 hover:to-slate-900 text-white font-black px-3 py-2 min-h-[40px] rounded-xl shadow-xl border-2 border-amber-400 flex items-center gap-1.5 active:scale-95 transition cursor-pointer">
@@ -379,7 +406,7 @@
           <span class="text-xs font-black text-white leading-tight mt-0.5">스코어카드 <strong class="text-amber-300 text-xs">➔</strong></span>
         </span>
       </a>
-      <button type="button" onclick="openCourseReportModal()" class="flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-base px-5 py-3 min-h-[48px] rounded-full shadow-2xl border-2 border-slate-900 ring-2 ring-white active:scale-95 transition whitespace-nowrap cursor-pointer">
+      <button type="button" onclick="openCourseReportModal()" class="floating-btn-main flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-base px-5 py-3 rounded-full shadow-2xl border-2 border-slate-900 ring-2 ring-white active:scale-95 transition whitespace-nowrap cursor-pointer">
         <span class="text-lg" aria-hidden="true">📢</span>
         <span>구장 현황 제보</span>
       </button>
@@ -2035,13 +2062,13 @@
 
   </main>
 
-  <!-- 🌟 [버튼 2] 데스크톱/전체메뉴 우측 하단 고정 퀵버튼 가로 바 (본문·통합예약 버튼 가림 최소화) -->
-  <div id="pc-floating-actions" class="fixed bottom-3 right-3 z-40 hidden lg:flex flex-row gap-2 items-center">
-    <a href="index.html" class="flex items-center gap-1.5 bg-gradient-to-r from-emerald-800 to-teal-900 hover:from-emerald-700 hover:to-teal-800 text-white font-black text-xs px-3.5 py-2 min-h-[40px] rounded-full shadow-xl border-2 border-amber-400 active:scale-95 transition whitespace-nowrap">
-      <span class="text-sm" aria-hidden="true">🤖</span>
+  <!-- 🌟 [버튼 2] 데스크톱/전체메뉴 우측 하단 고정 퀵버튼 세로 스택 ([🤖 첫 화면] 위 · [📢 구장 현황 제보] 아래, 본문·통합예약 버튼 가림 최소화) -->
+  <div id="pc-floating-actions" class="fixed bottom-3 right-3 z-40 hidden lg:flex flex-col items-stretch gap-3">
+    <a href="index.html" class="floating-btn-main flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-800 to-teal-900 hover:from-emerald-700 hover:to-teal-800 text-white font-black text-base px-5 py-3 rounded-full shadow-2xl border-2 border-amber-400 ring-2 ring-white active:scale-95 transition whitespace-nowrap">
+      <span class="text-lg" aria-hidden="true">🤖</span>
       <span>첫 화면</span>
     </a>
-    <button type="button" onclick="openCourseReportModal()" class="flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-base px-5 py-3 min-h-[48px] rounded-full shadow-2xl border-2 border-slate-900 ring-2 ring-white active:scale-95 transition whitespace-nowrap cursor-pointer">
+    <button type="button" onclick="openCourseReportModal()" class="floating-btn-main flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-base px-5 py-3 rounded-full shadow-2xl border-2 border-slate-900 ring-2 ring-white active:scale-95 transition whitespace-nowrap cursor-pointer">
       <span class="text-lg" aria-hidden="true">📢</span>
       <span>구장 현황 제보</span>
     </button>
