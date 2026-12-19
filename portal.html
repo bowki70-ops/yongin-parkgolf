@@ -122,7 +122,7 @@
   <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" onerror="window.__KAKAO_SDK_FAILED=true;"></script>
   <script src="https://static.nid.naver.com/js/naveridlogin_js_sdk_2.0.2.js" charset="utf-8" onerror="window.__NAVER_SDK_FAILED=true;"></script>
 
-  <link rel="stylesheet" href="local_tailwind_fallback.css" />
+  <link rel="stylesheet" href="local_tailwind_fallback.css?v=2" />
   <style>
     /* 🌿 6080 시니어 눈 피로 제로 (Soft Eye-Care) 힐링 폰트 & 와이드 간격 파워 CSS */
     html { font-size: 18px; }
@@ -379,6 +379,10 @@
           <span class="text-xs font-black text-white leading-tight mt-0.5">스코어카드 <strong class="text-amber-300 text-xs">➔</strong></span>
         </span>
       </a>
+      <button type="button" onclick="openCourseReportModal()" class="flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-base px-5 py-3 min-h-[48px] rounded-full shadow-2xl border-2 border-slate-900 ring-2 ring-white active:scale-95 transition whitespace-nowrap cursor-pointer">
+        <span class="text-lg" aria-hidden="true">📢</span>
+        <span>구장 현황 제보</span>
+      </button>
     </div>
 
     <!-- 2. 모바일 실시간 기상/미세먼지 요약 배너 (클릭 버튼과 구분되는 배지 색상) -->
@@ -422,11 +426,9 @@
             </span>
             <span id="banner-notice-date" class="text-slate-500 text-[11px]">2026-11-08</span>
           </div>
-          <p id="banner-notice-body" class="text-slate-700 font-medium text-xs sm:text-sm leading-snug">
-            ❄️ <strong>동절기(10월~2월)</strong>에는 일조시간 단축 및 서리·결빙 방지를 위해 운영시간이 단축됩니다. 기상 및 결빙에 따라 개장이 지연되거나 임시 휴장될 수 있으니 <strong>출발 전 꼭 전화로 확인해 주세요!</strong><br>
-            • <strong>포곡 유운리 (07:00~18:00, 마감 17:00):</strong> ☎ <a href="tel:031-6193-5052" class="underline font-bold text-emerald-800">031-6193-5052</a><br>
-            • <strong>수지 아르피아 (07:00~17:00):</strong> ☎ <a href="tel:070-5175-3928" class="underline font-bold text-emerald-800">070-5175-3928</a><br>
-            • <strong>기흥 호수공원 (07:00~18:00, 마감 16:30):</strong> ☎ <a href="tel:031-6193-6047" class="underline font-bold text-emerald-800">031-6193-6047</a>
+          <p id="banner-notice-body" class="text-slate-700 font-medium text-xs sm:text-sm leading-snug line-clamp-2">
+            ❄️ <strong>[진행 중 · 2026.10~2027.02]</strong> 동절기 일조시간 단축 및 서리·결빙 시 개장이 지연되거나 임시 휴장될 수 있습니다.<br>
+            📞 당일 개장 여부는 출발 전 각 구장 카드의 <strong>전화하기</strong>로 꼭 확인하세요.
           </p>
         </div>
       </div>
@@ -450,29 +452,33 @@
             <div class="mt-1.5 inline-flex items-center gap-1 bg-amber-100 text-amber-950 px-2 py-0.5 rounded-md text-xs font-black border border-amber-300 shadow-2xs">
               <span class="text-sm">⏱️</span>
               <span>최신 제보시간 :</span>
-              <span id="m-suji-time" class="text-amber-900 font-black">55분 전 제보</span>
+              <span id="m-suji-time" class="text-amber-900 font-black">⚪ 오늘 현장 제보 없음</span>
             </div>
           </div>
-          <span id="m-suji-rest-badge" class="bg-red-600 text-white font-black text-xs px-2 py-1 rounded-md shadow-2xs shrink-0">화요일 휴장</span>
+          <span id="m-suji-rest-badge" class="bg-amber-600 text-white font-black text-xs px-2 py-1 rounded-md shadow-2xs shrink-0">개장 미확인</span>
         </div>
 
         <!-- 대기 현황 & 잔디 상태 & 운영시간 -->
         <div class="bg-emerald-50/90 p-2.5 rounded-xl border border-emerald-200 space-y-2 text-xs sm:text-sm">
+          <div class="flex items-center justify-between gap-2 bg-amber-50 px-2.5 py-1.5 rounded-lg border border-amber-300">
+            <span id="m-suji-open-status" class="font-bold text-amber-950 text-xs">⚪ 오늘 개장 여부 미확인 · 방문 전 전화 확인</span>
+            <a href="tel:070-5175-3928" class="shrink-0 bg-amber-400 hover:bg-amber-500 text-slate-950 font-black text-xs px-2.5 py-1 rounded-md border border-amber-300">📞 전화하기</a>
+          </div>
           <div class="flex items-center gap-2">
             <span class="text-gray-800 font-black shrink-0 w-20 text-xs sm:text-sm">👥 현장 대기 :</span>
-            <span id="m-suji-crowd" class="font-black text-emerald-950 bg-white px-2.5 py-1 rounded-lg border border-emerald-300 text-xs sm:text-sm shadow-2xs">
-              🟢 여유 (대기없음)
+            <span id="m-suji-crowd" class="font-black text-slate-700 bg-white px-2.5 py-1 rounded-lg border border-gray-300 text-xs sm:text-sm shadow-2xs">
+              ⚪ 현장 제보 필요
             </span>
           </div>
           <div class="flex items-center gap-2 border-t border-emerald-200/60 pt-2">
             <span class="text-gray-800 font-black shrink-0 w-20 text-xs sm:text-sm">🌱 잔디 상태 :</span>
-            <span id="m-suji-grass" class="font-black text-emerald-950 bg-white px-2.5 py-1 rounded-lg border border-emerald-300 text-xs sm:text-sm shadow-2xs">
-              🟢 쾌적/양호
+            <span id="m-suji-grass" class="font-black text-slate-700 bg-white px-2.5 py-1 rounded-lg border border-gray-300 text-xs sm:text-sm shadow-2xs">
+              ⚪ 제보 확인 필요
             </span>
           </div>
           <div class="space-y-0.5 text-xs sm:text-xs text-gray-800 pt-2 border-t border-emerald-200/70">
-            <p class="font-bold text-slate-900">🕒 <strong>운영:</strong> 동절기 07:00 ~ 17:00 (하절기 06:00~20:00)</p>
-            <p id="m-suji-card-rest" class="font-bold text-red-700">🚫 <strong>휴장:</strong> 매주 화요일 정기 휴장 (오늘 정상개장)</p>
+            <p class="font-bold text-slate-900">🕒 <strong>정기 운영:</strong> 동절기 07:00 ~ 17:00 (하절기 06:00~20:00)</p>
+            <p id="m-suji-card-rest" class="font-bold text-red-700">🚫 <strong>정기 휴장:</strong> 매주 화요일 정기 휴장</p>
             <p class="font-bold text-amber-900 text-[11px] bg-amber-50 px-2 py-0.5 rounded border border-amber-200 mt-1">⚠️ 서리·결빙 시 개장 지연 가능 (방문 전 유선 확인 권장)</p>
           </div>
         </div>
@@ -512,6 +518,10 @@
 
         <!-- 대기 현황 & 잔디 상태 (붙여서 직관적 동일 크기 배치) -->
         <div class="bg-emerald-50/90 p-2.5 rounded-xl border border-emerald-200 space-y-2 text-xs sm:text-sm">
+          <div class="flex items-center justify-between gap-2 bg-amber-50 px-2.5 py-1.5 rounded-lg border border-amber-300">
+            <span id="m-pogok-open-status" class="font-bold text-amber-950 text-xs">⚪ 오늘 개장 여부 미확인 · 방문 전 전화 확인</span>
+            <a href="tel:031-6193-5052" class="shrink-0 bg-amber-400 hover:bg-amber-500 text-slate-950 font-black text-xs px-2.5 py-1 rounded-md border border-amber-300">📞 전화하기</a>
+          </div>
           <div class="flex items-center gap-2">
             <span class="text-gray-800 font-black shrink-0 w-20 text-xs sm:text-sm">👥 현장 대기 :</span>
             <span id="m-pogok-crowd" class="font-black text-slate-700 bg-white px-2.5 py-1 rounded-lg border border-gray-300 text-xs sm:text-sm shadow-2xs">
@@ -525,8 +535,8 @@
             </span>
           </div>
           <div class="space-y-0.5 text-xs sm:text-xs text-gray-800 pt-2 border-t border-emerald-200/70">
-            <p class="font-bold text-slate-900">🕒 <strong>운영:</strong> 동절기 07:00 ~ 18:00 (입장 마감 17:00)</p>
-            <p id="m-pogok-card-rest" class="font-bold text-red-700">🚫 <strong>휴장:</strong> 매주 화요일 정기 휴장 (오늘 정상개장)</p>
+            <p class="font-bold text-slate-900">🕒 <strong>정기 운영:</strong> 동절기 07:00 ~ 18:00 (입장 마감 17:00)</p>
+            <p id="m-pogok-card-rest" class="font-bold text-red-700">🚫 <strong>정기 휴장:</strong> 매주 화요일 정기 휴장</p>
             <p class="font-bold text-amber-900 text-[11px] bg-amber-50 px-2 py-0.5 rounded border border-amber-200 mt-1">⚠️ 서리·결빙 시 개장 지연 가능 (방문 전 유선 확인 권장)</p>
           </div>
         </div>
@@ -566,6 +576,10 @@
 
         <!-- 대기 현황 & 잔디 상태 (붙여서 직관적 동일 크기 배치) -->
         <div class="bg-emerald-50/90 p-2.5 rounded-xl border border-emerald-200 space-y-2 text-xs sm:text-sm">
+          <div class="flex items-center justify-between gap-2 bg-amber-50 px-2.5 py-1.5 rounded-lg border border-amber-300">
+            <span id="m-giheung-open-status" class="font-bold text-amber-950 text-xs">⚪ 오늘 개장 여부 미확인 · 방문 전 전화 확인</span>
+            <a href="tel:031-6193-6047" class="shrink-0 bg-amber-400 hover:bg-amber-500 text-slate-950 font-black text-xs px-2.5 py-1 rounded-md border border-amber-300">📞 전화하기</a>
+          </div>
           <div class="flex items-center gap-2">
             <span class="text-gray-800 font-black shrink-0 w-20 text-xs sm:text-sm">👥 현장 대기 :</span>
             <span id="m-giheung-crowd" class="font-black text-slate-700 bg-white px-2.5 py-1 rounded-lg border border-gray-300 text-xs sm:text-sm shadow-2xs">
@@ -579,8 +593,8 @@
             </span>
           </div>
           <div class="space-y-0.5 text-xs sm:text-xs text-gray-800 pt-2 border-t border-emerald-200/70">
-            <p class="font-bold text-slate-900">🕒 <strong>운영:</strong> 동절기 07:00 ~ 18:00 (접수 마감 16:30)</p>
-            <p id="m-giheung-card-rest" class="font-bold text-red-700">🚫 <strong>휴장:</strong> 매주 화요일 정기 휴장 (오늘 정상개장)</p>
+            <p class="font-bold text-slate-900">🕒 <strong>정기 운영:</strong> 동절기 07:00 ~ 18:00 (접수 마감 16:30)</p>
+            <p id="m-giheung-card-rest" class="font-bold text-red-700">🚫 <strong>정기 휴장:</strong> 매주 화요일 정기 휴장</p>
             <p class="font-bold text-amber-900 text-[11px] bg-amber-50 px-2 py-0.5 rounded border border-amber-200 mt-1">⚠️ 서리·결빙 시 개장 지연 가능 (방문 전 유선 확인 권장)</p>
           </div>
         </div>
@@ -737,8 +751,8 @@
   <div class="bg-slate-900 text-slate-300 text-xs sm:text-xs py-1.5 px-3 border-b border-slate-800">
     <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-1.5">
       <div class="flex items-center gap-2 flex-wrap min-w-0">
-        <span class="bg-emerald-600 text-white font-bold px-1.5 py-0.5 rounded text-[9px] animate-pulse shrink-0">LIVE</span>
-        <span class="truncate">⛳ <strong id="header-status-summary">포곡·수지·기흥: 개장 현황 확인 중...</strong></span>
+        <span id="desktop-live-badge" class="bg-slate-700 text-amber-300 font-bold px-1.5 py-0.5 rounded text-[9px] shrink-0">안내</span>
+        <span class="truncate">⛳ <strong id="header-status-summary">당일 개장 여부 미확인 (방문 전 전화 확인 권장)</strong></span>
         <span class="text-slate-700 hidden sm:inline">|</span>
         <span class="bg-slate-800 text-amber-300 px-2 py-0.5 rounded-full border border-slate-700 flex items-center gap-1 font-semibold text-xs sm:text-xs shrink-0">
           <span id="weather-temp">🌤️ 용인시 확인 중...</span>
@@ -812,75 +826,25 @@
     <nav class="bg-emerald-900 text-white border-t border-emerald-950 sticky top-0 z-40 shadow-md overflow-x-auto scrollbar-none">
       <div class="max-w-6xl mx-auto px-2 sm:px-4 flex justify-between md:justify-start gap-1 sm:gap-2 md:gap-4 text-xs md:text-sm font-bold py-0 min-w-max md:min-w-0">
         
-        <!-- 1. 구장 (⛳ 수지·포곡·기흥·실내) -->
+        <!-- 1. 구장 안내 (⛳ 수지·포곡·기흥·실내) -->
         <div class="relative group py-2.5 sm:py-3 cursor-pointer px-1.5 sm:px-2 hover:bg-emerald-800 transition rounded-t-lg shrink-0">
           <a href="#course-section" class="flex items-center gap-0.5 sm:gap-1 hover:text-amber-300 whitespace-nowrap">
-            <span>⛳ 구장</span>
+            <span>⛳ 구장 안내</span>
             <span class="text-[9px] sm:text-xs text-emerald-300 group-hover:rotate-180 transition-transform duration-200">▼</span>
           </a>
           <div class="absolute left-0 top-full hidden group-hover:block group-focus-within:block bg-white text-gray-800 shadow-2xl rounded-b-xl rounded-r-xl border border-emerald-100 min-w-[220px] z-50 py-2 text-xs divide-y divide-gray-100 animate-fadeIn">
-            <button type="button" onclick="openCourseModal('suji')" class="w-full text-left px-4 py-2.5 hover:bg-emerald-50 hover:text-emerald-900 font-bold transition flex items-center justify-between">
-              <span>수지 아르피아 (9홀) 🔍</span>
-              <span class="text-xs text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded">상세안내</span>
-            </button>
-            <button type="button" onclick="openCourseModal('pogok')" class="w-full text-left px-4 py-2.5 hover:bg-emerald-50 hover:text-emerald-900 font-bold transition flex items-center justify-between">
-              <span>포곡 유운리 (9홀) 🔍</span>
-              <span class="text-xs text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded">상세안내</span>
-            </button>
-            <button type="button" onclick="openCourseModal('giheung')" class="w-full text-left px-4 py-2.5 hover:bg-emerald-50 hover:text-emerald-900 font-bold transition flex items-center justify-between">
-              <span>기흥 호수공원 (14홀) 🔍</span>
-              <span class="text-xs text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded">상세안내</span>
-            </button>
-            <button type="button" onclick="openCourseModal('screen')" class="w-full text-left px-4 py-2.5 hover:bg-amber-50 hover:text-amber-900 font-bold transition flex items-center justify-between">
-              <span>용인실내체육관 스크린 (4타석) 🔍</span>
-              <span class="text-xs text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">실내</span>
-            </button>
+            <a href="#course-suji" class="block px-4 py-2.5 hover:bg-emerald-50 hover:text-emerald-900 font-bold transition">수지 아르피아 (9홀)</a>
+            <a href="#course-pogok" class="block px-4 py-2.5 hover:bg-emerald-50 hover:text-emerald-900 font-bold transition">포곡 유운리 (9홀)</a>
+            <a href="#course-giheung" class="block px-4 py-2.5 hover:bg-emerald-50 hover:text-emerald-900 font-bold transition">기흥 호수공원 (14홀)</a>
+            <a href="#course-screen" class="block px-4 py-2.5 hover:bg-amber-50 hover:text-amber-900 font-bold transition">용인실내체육관 스크린 (4타석)</a>
+            <button type="button" onclick="openCourseReportModal()" class="w-full text-left px-4 py-2.5 hover:bg-amber-50 text-amber-900 font-bold transition">📢 현장 대기·상태 제보하기</button>
           </div>
         </div>
 
-        <!-- 2. 오늘 현황 (🟢 대기·운영·날씨) -->
-        <div class="relative group py-2.5 sm:py-3 cursor-pointer px-1.5 sm:px-2 hover:bg-emerald-800 transition rounded-t-lg shrink-0">
-          <a href="#course-section" class="flex items-center gap-0.5 sm:gap-1 hover:text-amber-300 whitespace-nowrap">
-            <span>🟢 오늘 현황</span>
-            <span class="text-[9px] sm:text-xs text-emerald-300 group-hover:rotate-180 transition-transform duration-200">▼</span>
-          </a>
-          <div class="absolute left-0 top-full hidden group-hover:block group-focus-within:block bg-white text-gray-800 shadow-2xl rounded-b-xl rounded-r-xl border border-emerald-100 min-w-[210px] z-50 py-2 text-xs divide-y divide-gray-100 animate-fadeIn">
-            <button type="button" onclick="openCourseReportModal()" class="w-full text-left px-4 py-2.5 hover:bg-amber-50 text-amber-900 font-bold transition flex items-center gap-1.5">
-              <span>📢</span>
-              <span>야외 구장 현황 제보</span>
-            </button>
-            <button type="button" onclick="openScreenReportModal()" class="w-full text-left px-4 py-2.5 hover:bg-teal-50 text-teal-900 font-bold transition flex items-center gap-1.5">
-              <span>🖥️</span>
-              <span>스크린연습장 현황 제보</span>
-            </button>
-            <a href="#course-section" class="block px-4 py-2.5 hover:bg-emerald-50 hover:text-emerald-900 font-bold transition">
-              🟢 수지·포곡·기흥 대기현황
-            </a>
-          </div>
-        </div>
-
-        <!-- 3. 함께하기 (🤝 조인·동호회·장터) -->
-        <div class="relative group py-2.5 sm:py-3 cursor-pointer px-1.5 sm:px-2 hover:bg-emerald-800 transition rounded-t-lg shrink-0">
-          <a href="#market-section" class="flex items-center gap-0.5 sm:gap-1 hover:text-amber-300 whitespace-nowrap">
-            <span>🤝 함께하기</span>
-            <span class="text-[9px] sm:text-xs text-emerald-300 group-hover:rotate-180 transition-transform duration-200">▼</span>
-          </a>
-          <div class="absolute left-0 top-full hidden group-hover:block group-focus-within:block bg-white text-gray-800 shadow-2xl rounded-b-xl rounded-r-xl border border-emerald-100 min-w-[210px] z-50 py-2 text-xs divide-y divide-gray-100 animate-fadeIn">
-            <button type="button" onclick="openMarketModal('join')" class="w-full text-left px-4 py-2.5 hover:bg-emerald-50 text-emerald-900 font-bold transition flex items-center justify-between">
-              <span>⛳ 동반자 라운딩 조인</span>
-              <span class="text-xs bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded">조인</span>
-            </button>
-            <button type="button" onclick="openMarketModal('sell')" class="w-full text-left px-4 py-2.5 hover:bg-amber-50 text-amber-900 font-bold transition flex items-center justify-between">
-              <span>🛍️ 장비 직거래 장터</span>
-              <span class="text-xs bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded">중고장터</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 4. 배우기 (📚 초보·규칙·영상) -->
+        <!-- 2. 처음 방문 (🔰 입문·자격증·규칙) -->
         <div class="relative group py-2.5 sm:py-3 cursor-pointer px-1.5 sm:px-2 hover:bg-emerald-800 transition rounded-t-lg shrink-0">
           <a href="#academy-section" class="flex items-center gap-0.5 sm:gap-1 text-amber-200 hover:text-amber-300 whitespace-nowrap">
-            <span>📚 배우기</span>
+            <span>🔰 처음 방문</span>
             <span class="text-[9px] sm:text-xs text-amber-300 group-hover:rotate-180 transition-transform duration-200">▼</span>
           </a>
           <div class="absolute left-0 top-full hidden group-hover:block group-focus-within:block bg-white text-gray-800 shadow-2xl rounded-b-xl rounded-r-xl border border-emerald-100 min-w-[230px] z-50 py-2 text-xs divide-y divide-gray-100 animate-fadeIn">
@@ -890,50 +854,64 @@
             </a>
             <a href="license.html" class="w-full text-left px-4 py-2.5 hover:bg-amber-50 text-amber-950 font-bold transition flex items-center justify-between">
               <span>🏅 국가자격·협회 자격증 가이드</span>
-              <span class="text-xs bg-amber-400 text-slate-950 px-1.5 py-0.5 rounded font-black">NEW</span>
+              <span class="text-xs bg-amber-400 text-slate-950 px-1.5 py-0.5 rounded font-black">가이드</span>
             </a>
-            <a href="#academy-section" class="block px-4 py-2.5 hover:bg-red-50 text-red-900 font-bold transition flex items-center justify-between">
-              <span>📺 대한파크골프협회 규칙 & 레슨</span>
-              <span class="text-xs bg-red-100 text-red-700 px-1.5 py-0.5 rounded">공인강좌</span>
-            </a>
+            <a href="#academy-section" class="block px-4 py-2.5 hover:bg-red-50 text-red-900 font-bold transition">📺 대한파크골프협회 규칙 & 레슨</a>
           </div>
         </div>
 
-        <!-- 5. 소식 (📢 공지·대회·예약) -->
+        <!-- 3. 스코어카드 -->
+        <div class="relative py-2.5 sm:py-3 px-1.5 sm:px-2 hover:bg-emerald-800 transition rounded-t-lg shrink-0">
+          <a href="score.html?v=15" class="flex items-center gap-1 hover:text-amber-300 whitespace-nowrap">
+            <span>📋 스코어카드</span>
+          </a>
+        </div>
+
+        <!-- 4. 공지 (📢 운영공지·예약·FAQ) -->
         <div class="relative group py-2.5 sm:py-3 cursor-pointer px-1.5 sm:px-2 hover:bg-emerald-800 transition rounded-t-lg shrink-0">
-          <a href="#info-section" class="flex items-center gap-0.5 sm:gap-1 hover:text-amber-300 whitespace-nowrap">
-            <span>📢 소식</span>
+          <a href="#notice-section" class="flex items-center gap-0.5 sm:gap-1 hover:text-amber-300 whitespace-nowrap">
+            <span>📢 공지</span>
             <span class="text-[9px] sm:text-xs text-emerald-300 group-hover:rotate-180 transition-transform duration-200">▼</span>
           </a>
           <div class="absolute right-0 sm:left-0 top-full hidden group-hover:block group-focus-within:block bg-white text-gray-800 shadow-2xl rounded-b-xl rounded-l-xl sm:rounded-l-none sm:rounded-r-xl border border-emerald-100 min-w-[210px] z-50 py-2 text-xs divide-y divide-gray-100 animate-fadeIn">
-            <a href="#notice-section" class="block px-4 py-2.5 hover:bg-emerald-50 hover:text-emerald-900 font-bold transition">
-              📢 용인 파크골프 공지 & 소식
-            </a>
+            <a href="#notice-section" class="block px-4 py-2.5 hover:bg-emerald-50 hover:text-emerald-900 font-bold transition">📢 용인 파크골프 공지 & 소식</a>
             <a href="https://publicsports.yongin.go.kr" target="_blank" rel="noopener noreferrer" class="block px-4 py-2.5 hover:bg-blue-50 text-blue-900 font-bold transition flex items-center justify-between">
               <span>📅 용인시 공식 통합예약 ↗</span>
               <span class="text-xs bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded">공식</span>
             </a>
-            <a href="#faq-section" class="block px-4 py-2.5 hover:bg-amber-50 text-amber-900 font-bold transition">
-              ❓ 자주 묻는 질문 (FAQ)
-            </a>
+            <a href="#faq-section" class="block px-4 py-2.5 hover:bg-amber-50 text-amber-900 font-bold transition">❓ 자주 묻는 질문 (FAQ)</a>
           </div>
         </div>
 
-        <!-- 6. 문의·제휴 (💬 1:1 카톡·이메일 제휴) -->
+        <!-- 5. 문의 (💬 1:1 카톡·이메일 제휴) -->
         <div class="relative group py-2.5 sm:py-3 cursor-pointer px-1.5 sm:px-2 hover:bg-emerald-800 transition rounded-t-lg shrink-0">
           <a href="#contact-section" class="flex items-center gap-0.5 sm:gap-1 text-amber-300 font-bold hover:text-amber-200 whitespace-nowrap">
-            <span>💬 문의·제휴</span>
+            <span>💬 문의</span>
             <span class="text-[9px] sm:text-xs text-amber-300 group-hover:rotate-180 transition-transform duration-200">▼</span>
           </a>
           <div class="absolute right-0 top-full hidden group-hover:block group-focus-within:block bg-white text-gray-800 shadow-2xl rounded-b-xl rounded-l-xl sm:rounded-l-none sm:rounded-r-xl border border-emerald-100 min-w-[240px] z-50 py-2 text-xs divide-y divide-gray-100 animate-fadeIn">
-            <a href="https://open.kakao.com/o/sxosTuNi" target="_blank" rel="noopener noreferrer" class="block px-4 py-3 hover:bg-yellow-50 text-slate-950 font-bold transition flex items-center justify-between min-h-[48px]">
+            <a href="#contact-section" class="block px-4 py-2.5 hover:bg-emerald-50 text-emerald-900 font-bold transition">💬 이용문의·정보수정 안내로 이동</a>
+            <a href="https://open.kakao.com/o/sxosTuNi" target="_blank" rel="noopener noreferrer" class="block px-4 py-3 hover:bg-yellow-50 text-slate-950 font-bold transition flex items-center justify-between min-h-[44px]">
               <span class="flex items-center gap-1.5"><span class="text-base">💬</span> 카카오톡 1:1 문의 ↗</span>
               <span class="text-xs bg-[#FEE500] text-slate-950 px-2 py-0.5 rounded font-black border border-amber-300">오픈채팅</span>
             </a>
-            <button type="button" onclick="copyContactEmail()" class="w-full text-left px-4 py-3 hover:bg-emerald-50 text-emerald-900 font-bold transition flex items-center justify-between min-h-[48px]">
+            <button type="button" onclick="copyContactEmail()" class="w-full text-left px-4 py-3 hover:bg-emerald-50 text-emerald-900 font-bold transition flex items-center justify-between min-h-[44px]">
               <span class="flex items-center gap-1.5"><span class="text-base">✉️</span> 제휴 이메일 복사</span>
               <span class="text-xs bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-bold">복사</span>
             </button>
+          </div>
+        </div>
+
+        <!-- 6. 함께하기 (🤝 조인·장터·맛집·동호회) -->
+        <div class="relative group py-2.5 sm:py-3 cursor-pointer px-1.5 sm:px-2 hover:bg-emerald-800 transition rounded-t-lg shrink-0">
+          <a href="#market-section" class="flex items-center gap-0.5 sm:gap-1 hover:text-amber-300 whitespace-nowrap">
+            <span>🤝 함께하기</span>
+            <span class="text-[9px] sm:text-xs text-emerald-300 group-hover:rotate-180 transition-transform duration-200">▼</span>
+          </a>
+          <div class="absolute right-0 top-full hidden group-hover:block group-focus-within:block bg-white text-gray-800 shadow-2xl rounded-b-xl rounded-l-xl sm:rounded-l-none sm:rounded-r-xl border border-emerald-100 min-w-[220px] z-50 py-2 text-xs divide-y divide-gray-100 animate-fadeIn">
+            <a href="#market-section" class="block px-4 py-2.5 hover:bg-emerald-50 text-emerald-900 font-bold transition">⛳ 조인·장터·동호회·맛집 모아보기</a>
+            <button type="button" onclick="openMarketModal('join')" class="w-full text-left px-4 py-2.5 hover:bg-emerald-50 text-emerald-900 font-bold transition">⛳ 동반자 라운딩 조인 등록</button>
+            <button type="button" onclick="openMarketModal('sell')" class="w-full text-left px-4 py-2.5 hover:bg-amber-50 text-amber-900 font-bold transition">🛍️ 장비 직거래 장터 등록</button>
           </div>
         </div>
 
@@ -947,7 +925,7 @@
       <div class="md:col-span-2 space-y-3">
         <div class="flex flex-wrap items-center gap-2">
           <span class="bg-emerald-700/80 text-amber-300 text-xs font-bold px-3 py-1 rounded-full border border-emerald-600 flex items-center gap-1.5">
-            <span>🟢 오늘의 현장 상황</span>
+            <span>ℹ️ 구장 안내 기준</span>
             <span class="text-slate-300">|</span>
             <span id="live-update-date">오늘 날짜 확인 중...</span>
           </span>
@@ -1024,11 +1002,17 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
         
         <!-- 1. 수지 아르피아 -->
-        <div class="p-5 bg-emerald-50/60 rounded-2xl border border-emerald-200 flex flex-col justify-between shadow-2xs h-full">
+        <div id="course-suji" class="p-5 bg-emerald-50/60 rounded-2xl border border-emerald-200 flex flex-col justify-between shadow-2xs h-full scroll-mt-16">
           <div class="space-y-3">
             <div class="flex justify-between items-center border-b border-emerald-200/80 pb-2.5">
               <h4 class="font-bold text-base text-slate-900">수지 아르피아 파크골프장</h4>
               <span class="bg-emerald-800 text-white text-xs px-2.5 py-0.5 rounded-md font-bold">수지구 9홀</span>
+            </div>
+
+            <!-- 당일 개장 확인 여부 + 전화하기 -->
+            <div class="flex items-center justify-between gap-2 bg-amber-50 p-2.5 rounded-xl border border-amber-300 text-xs">
+              <span id="suji-open-status" class="font-bold text-amber-950 leading-snug">⚪ 오늘 개장 여부 미확인 · 방문 전 전화 확인</span>
+              <a href="tel:070-5175-3928" class="shrink-0 bg-amber-400 hover:bg-amber-500 text-slate-950 font-black px-2.5 py-1.5 rounded-lg border border-amber-300 whitespace-nowrap">📞 전화하기</a>
             </div>
             
             <!-- 실시간 회원 제보 현황 전용 영역 -->
@@ -1077,11 +1061,17 @@
         </div>
 
         <!-- 2. 포곡 유운리 -->
-        <div class="p-5 bg-emerald-50/60 rounded-2xl border border-emerald-200 flex flex-col justify-between shadow-2xs h-full">
+        <div id="course-pogok" class="p-5 bg-emerald-50/60 rounded-2xl border border-emerald-200 flex flex-col justify-between shadow-2xs h-full scroll-mt-16">
           <div class="space-y-3">
             <div class="flex justify-between items-center border-b border-emerald-200/80 pb-2.5">
               <h4 class="font-bold text-base text-slate-900">포곡(유운리) 파크골프장</h4>
               <span class="bg-emerald-800 text-white text-xs px-2.5 py-0.5 rounded-md font-bold">처인구 9홀</span>
+            </div>
+
+            <!-- 당일 개장 확인 여부 + 전화하기 -->
+            <div class="flex items-center justify-between gap-2 bg-amber-50 p-2.5 rounded-xl border border-amber-300 text-xs">
+              <span id="pogok-open-status" class="font-bold text-amber-950 leading-snug">⚪ 오늘 개장 여부 미확인 · 방문 전 전화 확인</span>
+              <a href="tel:031-6193-5052" class="shrink-0 bg-amber-400 hover:bg-amber-500 text-slate-950 font-black px-2.5 py-1.5 rounded-lg border border-amber-300 whitespace-nowrap">📞 전화하기</a>
             </div>
 
             <!-- 실시간 회원 제보 현황 전용 영역 -->
@@ -1130,11 +1120,17 @@
         </div>
 
         <!-- 3. 기흥호수공원 -->
-        <div class="p-5 bg-emerald-50/60 rounded-2xl border border-emerald-200 flex flex-col justify-between shadow-2xs h-full">
+        <div id="course-giheung" class="p-5 bg-emerald-50/60 rounded-2xl border border-emerald-200 flex flex-col justify-between shadow-2xs h-full scroll-mt-16">
           <div class="space-y-3">
             <div class="flex justify-between items-center border-b border-emerald-200/80 pb-2.5">
               <h4 class="font-bold text-base text-slate-900">기흥호수공원 파크골프장</h4>
               <span class="bg-emerald-800 text-white text-xs px-2.5 py-0.5 rounded-md font-bold">기흥구 14홀</span>
+            </div>
+
+            <!-- 당일 개장 확인 여부 + 전화하기 -->
+            <div class="flex items-center justify-between gap-2 bg-amber-50 p-2.5 rounded-xl border border-amber-300 text-xs">
+              <span id="giheung-open-status" class="font-bold text-amber-950 leading-snug">⚪ 오늘 개장 여부 미확인 · 방문 전 전화 확인</span>
+              <a href="tel:031-6193-6047" class="shrink-0 bg-amber-400 hover:bg-amber-500 text-slate-950 font-black px-2.5 py-1.5 rounded-lg border border-amber-300 whitespace-nowrap">📞 전화하기</a>
             </div>
 
             <!-- 실시간 회원 제보 현황 전용 영역 -->
@@ -1183,11 +1179,17 @@
         </div>
 
         <!-- 4. 용인실내체육관 파크골프 스크린 -->
-        <div class="p-5 bg-amber-50/60 rounded-2xl border border-amber-300 flex flex-col justify-between shadow-2xs h-full">
+        <div id="course-screen" class="p-5 bg-amber-50/60 rounded-2xl border border-amber-300 flex flex-col justify-between shadow-2xs h-full scroll-mt-16">
           <div class="space-y-3">
             <div class="flex justify-between items-center border-b border-amber-200 pb-2.5">
               <h4 class="font-bold text-base text-slate-900">용인실내체육관 파크골프 스크린</h4>
               <span class="bg-amber-600 text-white text-xs px-2.5 py-0.5 rounded-md font-bold">처인구 실내 4타석</span>
+            </div>
+
+            <!-- 당일 개장 확인 여부 + 전화하기 -->
+            <div class="flex items-center justify-between gap-2 bg-amber-50 p-2.5 rounded-xl border border-amber-300 text-xs">
+              <span id="screen-open-status" class="font-bold text-amber-950 leading-snug">⚪ 오늘 개장 여부 미확인 · 방문 전 전화 확인</span>
+              <a href="tel:031-323-5212" class="shrink-0 bg-amber-400 hover:bg-amber-500 text-slate-950 font-black px-2.5 py-1.5 rounded-lg border border-amber-300 whitespace-nowrap">📞 전화하기</a>
             </div>
 
             <!-- 실시간 대기 현황 영역 -->
@@ -1986,19 +1988,38 @@
       </div>
 
       <div id="notice-list-container" class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-5 text-xs">
-        <div class="notice-item p-3 bg-red-50/50 rounded-xl border border-red-100 flex justify-between items-center cursor-pointer hover:border-red-300 transition" onclick="openNoticeDetailModal(1)">
-          <div>
-            <span class="text-red-700 font-bold">[대회 공지 · 출처: 용인특례시파크골프협회]</span>
-            <p class="font-bold text-gray-900 mt-0.5 text-sm">용인특례시 대표선수 선발대회 요강</p>
+        <div class="notice-item p-3.5 bg-amber-50/80 rounded-xl border-2 border-amber-300 flex justify-between items-center gap-3 cursor-pointer hover:border-amber-500 transition md:col-span-2" onclick="openNoticeBoardModal()">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="bg-emerald-700 text-white font-black px-2 py-0.5 rounded text-[11px]">진행 중</span>
+              <span class="text-amber-900 font-bold">[운영 안내]</span>
+              <span class="text-gray-500">작성일: 2026.11.08 · 적용 기간: 2026.10.01 ~ 2027.02.28</span>
+            </div>
+            <p class="font-bold text-gray-900 text-sm">❄️ [동절기] 구장별 운영시간 단축 및 결빙 시 개장 지연 안내</p>
           </div>
-          <button type="button" onclick="openNoticeDetailModal(1); event.stopPropagation();" class="bg-white border px-3 py-1.5 rounded-lg text-emerald-900 font-bold hover:bg-emerald-50 transition shadow-2xs">내용보기 🔍</button>
+          <button type="button" onclick="openNoticeBoardModal(); event.stopPropagation();" class="shrink-0 bg-white border border-amber-300 px-3 py-1.5 rounded-lg text-emerald-900 font-bold hover:bg-emerald-50 transition shadow-2xs">자세히 보기</button>
         </div>
-        <div class="notice-item p-3 bg-emerald-50/50 rounded-xl border border-emerald-100 flex justify-between items-center cursor-pointer hover:border-emerald-300 transition" onclick="openNoticeDetailModal(2)">
-          <div>
-            <span class="text-emerald-700 font-bold">[인력 모집 · 출처: 용인특례시체육회]</span>
-            <p class="font-bold text-gray-900 mt-0.5 text-sm">대회 공인 심판(기록원) 양성 모집</p>
+        <div class="notice-item p-3 bg-slate-50 rounded-xl border border-slate-200 flex justify-between items-center gap-2 cursor-pointer hover:border-slate-300 transition" onclick="openNoticeDetailModal(1)">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="bg-slate-500 text-white font-bold px-2 py-0.5 rounded text-[11px]">종료</span>
+              <span class="text-slate-700 font-bold">[대회 공지 · 용인특례시파크골프협회]</span>
+            </div>
+            <p class="font-bold text-gray-900 text-sm">용인특례시 대표선수 선발대회 요강</p>
+            <p class="text-[11px] text-gray-500">작성일: 2026.09.01 · 적용(행사)일: 2026.09.15 (종료)</p>
           </div>
-          <button type="button" onclick="openNoticeDetailModal(2); event.stopPropagation();" class="bg-white border px-3 py-1.5 rounded-lg text-emerald-900 font-bold hover:bg-emerald-50 transition shadow-2xs">내용보기 🔍</button>
+          <button type="button" onclick="openNoticeDetailModal(1); event.stopPropagation();" class="shrink-0 bg-white border px-3 py-1.5 rounded-lg text-emerald-900 font-bold hover:bg-emerald-50 transition shadow-2xs">내용보기 🔍</button>
+        </div>
+        <div class="notice-item p-3 bg-slate-50 rounded-xl border border-slate-200 flex justify-between items-center gap-2 cursor-pointer hover:border-slate-300 transition" onclick="openNoticeDetailModal(2)">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="bg-slate-500 text-white font-bold px-2 py-0.5 rounded text-[11px]">종료</span>
+              <span class="text-slate-700 font-bold">[인력 모집 · 용인특례시체육회]</span>
+            </div>
+            <p class="font-bold text-gray-900 text-sm">대회 공인 심판(기록원) 양성 모집</p>
+            <p class="text-[11px] text-gray-500">작성일: 2026.09.01 · 모집 기간: 2026.09.01 ~ 09.30 (종료)</p>
+          </div>
+          <button type="button" onclick="openNoticeDetailModal(2); event.stopPropagation();" class="shrink-0 bg-white border px-3 py-1.5 rounded-lg text-emerald-900 font-bold hover:bg-emerald-50 transition shadow-2xs">내용보기 🔍</button>
         </div>
       </div>
 
@@ -2024,8 +2045,8 @@
       <span class="text-sm" aria-hidden="true">🤖</span>
       <span>첫 화면</span>
     </a>
-    <button onclick="openCourseReportModal()" class="flex items-center gap-1.5 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-black text-xs px-3.5 py-2 min-h-[40px] rounded-full shadow-xl border-2 border-amber-300 hover:from-amber-300 hover:to-amber-400 active:scale-95 transition whitespace-nowrap cursor-pointer">
-      <span class="text-sm">📢</span>
+    <button type="button" onclick="openCourseReportModal()" class="flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-base px-5 py-3 min-h-[48px] rounded-full shadow-2xl border-2 border-slate-900 ring-2 ring-white active:scale-95 transition whitespace-nowrap cursor-pointer">
+      <span class="text-lg" aria-hidden="true">📢</span>
       <span>구장 현황 제보</span>
     </button>
   </div>
@@ -3782,128 +3803,54 @@
       const mScreenRestBadge = document.getElementById('m-screen-rest-badge');
       const mScreenCardRest = document.getElementById('m-screen-card-rest');
 
+      const sujiOpenStatus = document.getElementById('suji-open-status');
+      const pogokOpenStatus = document.getElementById('pogok-open-status');
+      const giheungOpenStatus = document.getElementById('giheung-open-status');
+      const screenOpenStatus = document.getElementById('screen-open-status');
+
+      const mSujiOpenStatus = document.getElementById('m-suji-open-status');
+      const mPogokOpenStatus = document.getElementById('m-pogok-open-status');
+      const mGiheungOpenStatus = document.getElementById('m-giheung-open-status');
+
       const fullDateKey = `${year}-${month}-${date}`;
+      const unconfirmedMsg = `⚪ 오늘 개장 여부 미확인 · 방문 전 전화 확인`;
+      const tueClosedMsg = `🔴 오늘(화) 정기 휴장일 · 방문 전 확인`;
 
-      // 추석 연휴 (2026.09.24 ~ 2026.09.26) 자동 연동 판별 엔진
-      if (fullDateKey >= '2026-09-24' && fullDateKey <= '2026-09-26') {
+      if (currentDay === 2) { // 화요일 (수지 & 포곡 & 기흥 전 구장 정기휴장)
         if (headerStatus) {
-          headerStatus.innerHTML = `🌾 <strong>추석 연휴:</strong> 수지(정상개장) | 기흥·스크린(24~26일 휴장) | 포곡(25일 휴장)`;
+          headerStatus.innerHTML = `<span class="text-amber-300 font-bold">⚠️ 오늘 화요일 정기휴장:</span> <span class="text-red-400 font-bold">수지·포곡·기흥 정기휴장 (방문 전 확인 권장)</span>`;
         }
-
-        // 1. 수지 아르피아 (휴장 없이 정기 개장)
-        if (sujiRestBadge) { sujiRestBadge.innerHTML = `🟢 추석 정상개장`; sujiRestBadge.className = `text-emerald-300 font-bold bg-emerald-950/90 px-2.5 py-1 rounded-lg border border-emerald-500 text-xs`; }
-        if (mSujiRestBadge) { mSujiRestBadge.innerHTML = '🟢 추석 정상개장'; mSujiRestBadge.className = 'bg-emerald-600 text-white font-black text-xs px-2 py-1 rounded-md shadow-2xs shrink-0'; }
-        const sujiChuseokHtml = `🚫 <strong>휴장:</strong> <span class="text-emerald-700 font-bold">추석 연휴 기간 휴장 없이 정상 개장</span> (☎ 070-5175-3928)`;
-        if (sujiCardRest) sujiCardRest.innerHTML = sujiChuseokHtml;
-        if (mSujiCardRest) mSujiCardRest.innerHTML = sujiChuseokHtml;
-
-        // 2. 기흥 호수공원 (24~26일 휴장)
-        if (giheungRestBadge) { giheungRestBadge.innerHTML = `🔴 24~26일 휴장`; giheungRestBadge.className = `text-red-300 font-bold bg-red-950/90 px-2.5 py-1 rounded-lg border border-red-500 text-xs`; }
-        if (mGiheungRestBadge) { mGiheungRestBadge.innerHTML = '🔴 24~26일 휴장'; mGiheungRestBadge.className = 'bg-red-600 text-white font-black text-xs px-2 py-1 rounded-md shadow-2xs shrink-0 animate-pulse'; }
-        const giheungChuseokHtml = `🚫 <strong>휴장:</strong> <span class="text-red-600 font-bold">추석 연휴 기간(24~26일) 휴장</span> (☎ 031-6193-6047)`;
-        if (giheungCardRest) giheungCardRest.innerHTML = giheungChuseokHtml;
-        if (mGiheungCardRest) mGiheungCardRest.innerHTML = giheungChuseokHtml;
-
-        // 3. 포곡 유운리 (25일 추석 당일만 휴장)
-        if (fullDateKey === '2026-09-25') {
-          if (pogokRestBadge) { pogokRestBadge.innerHTML = `🔴 오늘(25일) 추석휴장`; pogokRestBadge.className = `text-red-300 font-bold bg-red-950/90 px-2.5 py-1 rounded-lg border border-red-500 text-xs`; }
-          if (mPogokRestBadge) { mPogokRestBadge.innerHTML = '🔴 25일(추석) 휴장'; mPogokRestBadge.className = 'bg-red-600 text-white font-black text-xs px-2 py-1 rounded-md shadow-2xs shrink-0 animate-pulse'; }
-          const pogokClosedHtml = `🚫 <strong>휴장:</strong> <span class="text-red-600 font-bold">오늘 25일(추석 당일) 휴장</span> (☎ 031-6193-5052)`;
-          if (pogokCardRest) pogokCardRest.innerHTML = pogokClosedHtml;
-          if (mPogokCardRest) mPogokCardRest.innerHTML = pogokClosedHtml;
-        } else {
-          if (pogokRestBadge) { pogokRestBadge.innerHTML = `🟢 오늘 정상개장`; pogokRestBadge.className = `text-emerald-300 font-bold bg-emerald-950/90 px-2.5 py-1 rounded-lg border border-emerald-500 text-xs`; }
-          if (mPogokRestBadge) { mPogokRestBadge.innerHTML = '🟢 오늘 정상개장'; mPogokRestBadge.className = 'bg-emerald-600 text-white font-black text-xs px-2 py-1 rounded-md shadow-2xs shrink-0'; }
-          const pogokOpenHtml = `🚫 <strong>휴장:</strong> <span class="text-emerald-700 font-bold">오늘 정상 개장 중</span> (25일 추석 당일만 휴장 / ☎ 031-6193-5052)`;
-          if (pogokCardRest) pogokCardRest.innerHTML = pogokOpenHtml;
-          if (mPogokCardRest) mPogokCardRest.innerHTML = pogokOpenHtml;
-        }
-
-        // 4. 용인실내체육관 파크골프 스크린 연습장 (24~26일 휴장)
-        if (mScreenRestBadge) { mScreenRestBadge.innerHTML = '🔴 24~26일 휴장'; mScreenRestBadge.className = 'bg-red-600 text-white font-black text-xs px-2 py-1 rounded-md shadow-2xs shrink-0 animate-pulse'; }
-        const screenChuseokHtml = `🚫 <strong>휴장:</strong> <span class="text-red-600 font-bold">추석 연휴 기간(24~26일) 휴장</span> (☎ 031-323-5212)`;
-        if (mScreenCardRest) mScreenCardRest.innerHTML = screenChuseokHtml;
-
-      } else if (currentDay === 1) { // 월요일 (전 구장 정상개장)
+        [sujiRestBadge, giheungRestBadge, pogokRestBadge].forEach(el => {
+          if (el) { el.innerHTML = `🔴 오늘(화) 정기휴장`; el.className = `text-red-300 font-bold bg-red-950/90 px-2.5 py-1 rounded-lg border border-red-500 text-xs`; }
+        });
+        [mSujiRestBadge, mPogokRestBadge, mGiheungRestBadge].forEach(el => {
+          if (el) { el.innerHTML = '🔴 오늘(화) 정기휴장'; el.className = 'bg-red-600 text-white font-black text-xs px-2 py-1 rounded-md shadow-2xs shrink-0'; }
+        });
+        const closedTueHtml = `🚫 <strong>정기 휴장:</strong> <span class="text-red-600 font-bold">오늘 화요일 정기 휴장일입니다</span>`;
+        [sujiCardRest, giheungCardRest, pogokCardRest, mSujiCardRest, mGiheungCardRest, mPogokCardRest].forEach(el => {
+          if (el) el.innerHTML = closedTueHtml;
+        });
+        [sujiOpenStatus, pogokOpenStatus, giheungOpenStatus, mSujiOpenStatus, mPogokOpenStatus, mGiheungOpenStatus].forEach(el => {
+          if (el) el.innerText = tueClosedMsg;
+        });
+      } else { // 월, 수, 목, 금, 토, 일요일 (공식 당일 개장 미확인 — 방문 전 전화 확인 필수)
         if (headerStatus) {
-          headerStatus.innerHTML = `⛳ <strong>포곡·수지·기흥: 전 구장 정상 개장 중</strong> (월요일)`;
+          headerStatus.innerHTML = `⚠️ <strong>당일 개장 여부 미확인</strong> (${dayNames[currentDay]}요일 정기 운영일 · 결빙/우천 휴장 가능 — 방문 전 전화 확인)`;
         }
-        if (pogokRestBadge) {
-          pogokRestBadge.innerHTML = `🟢 오늘(월) 정상개장`;
-          pogokRestBadge.className = `text-emerald-300 font-bold bg-emerald-950/90 px-2.5 py-1 rounded-lg border border-emerald-500 text-xs`;
-        }
-        if (giheungRestBadge) {
-          giheungRestBadge.innerHTML = `🟢 오늘(월) 정상개장`;
-          giheungRestBadge.className = `text-emerald-300 font-bold bg-emerald-950/90 px-2.5 py-1 rounded-lg border border-emerald-500 text-xs`;
-        }
-        if (sujiRestBadge) {
-          sujiRestBadge.innerHTML = `🟢 오늘(월) 정상개장`;
-          sujiRestBadge.className = `text-emerald-300 font-bold bg-emerald-950/90 px-2.5 py-1 rounded-lg border border-emerald-500 text-xs`;
-        }
+        if (sujiRestBadge) sujiRestBadge.innerHTML = `매주 화요일 휴장 (당일 미확인)`;
+        if (pogokRestBadge) pogokRestBadge.innerHTML = `매주 화요일 휴장 (당일 미확인)`;
+        if (giheungRestBadge) giheungRestBadge.innerHTML = `매주 화요일 휴장 (당일 미확인)`;
 
-        const openMonHtml = `🚫 <strong>휴장:</strong> <span class="text-emerald-700 font-bold">오늘 월요일 정상 개장 중</span> (매주 화요일 휴장)`;
-        if (pogokCardRest) pogokCardRest.innerHTML = openMonHtml;
-        if (giheungCardRest) giheungCardRest.innerHTML = openMonHtml;
-        if (sujiCardRest) sujiCardRest.innerHTML = openMonHtml;
-
-        if (mPogokCardRest) mPogokCardRest.innerHTML = openMonHtml;
-        if (mGiheungCardRest) mGiheungCardRest.innerHTML = openMonHtml;
-        if (mSujiCardRest) mSujiCardRest.innerHTML = openMonHtml;
-
-        if (mSujiRestBadge) { mSujiRestBadge.innerHTML = '🟢 오늘(월) 정상개장'; mSujiRestBadge.className = 'bg-emerald-600 text-white font-black text-xs px-2 py-1 rounded-md shadow-2xs shrink-0'; }
-        if (mPogokRestBadge) { mPogokRestBadge.innerHTML = '🟢 오늘(월) 정상개장'; mPogokRestBadge.className = 'bg-emerald-600 text-white font-black text-xs px-2 py-1 rounded-md shadow-2xs shrink-0'; }
-        if (mGiheungRestBadge) { mGiheungRestBadge.innerHTML = '🟢 오늘(월) 정상개장'; mGiheungRestBadge.className = 'bg-emerald-600 text-white font-black text-xs px-2 py-1 rounded-md shadow-2xs shrink-0'; }
-
-      } else if (currentDay === 2) { // 화요일 (수지 & 포곡 & 기흥 전 구장 정기휴장)
-        if (headerStatus) {
-          headerStatus.innerHTML = `<span class="text-amber-300 font-bold">⚠️ 오늘 화요일 정기휴장:</span> <span class="text-red-400 font-bold">수지·포곡·기흥 전 구장 휴장</span>`;
-        }
-        if (sujiRestBadge) {
-          sujiRestBadge.innerHTML = `🔴 오늘(화) 정기휴장`;
-          sujiRestBadge.className = `text-red-300 font-bold bg-red-950/90 px-2.5 py-1 rounded-lg border border-red-500 text-xs`;
-        }
-        if (giheungRestBadge) {
-          giheungRestBadge.innerHTML = `🔴 오늘(화) 정기휴장`;
-          giheungRestBadge.className = `text-red-300 font-bold bg-red-950/90 px-2.5 py-1 rounded-lg border border-red-500 text-xs`;
-        }
-        if (pogokRestBadge) {
-          pogokRestBadge.innerHTML = `🔴 오늘(화) 정기휴장`;
-          pogokRestBadge.className = `text-red-300 font-bold bg-red-950/90 px-2.5 py-1 rounded-lg border border-red-500 text-xs`;
-        }
-
-        const closedTueHtml = `🚫 <strong>휴장:</strong> <span class="text-red-600 font-bold">오늘 화요일 정기 휴장일입니다</span>`;
-        if (sujiCardRest) sujiCardRest.innerHTML = closedTueHtml;
-        if (giheungCardRest) giheungCardRest.innerHTML = closedTueHtml;
-        if (pogokCardRest) pogokCardRest.innerHTML = closedTueHtml;
-
-        if (mSujiCardRest) mSujiCardRest.innerHTML = closedTueHtml;
-        if (mGiheungCardRest) mGiheungCardRest.innerHTML = closedTueHtml;
-        if (mPogokCardRest) mPogokCardRest.innerHTML = closedTueHtml;
-
-        if (mSujiRestBadge) { mSujiRestBadge.innerHTML = '🔴 오늘(화) 정기휴장'; mSujiRestBadge.className = 'bg-red-600 text-white font-black text-xs px-2 py-1 rounded-md shadow-2xs shrink-0 animate-pulse'; }
-        if (mPogokRestBadge) { mPogokRestBadge.innerHTML = '🔴 오늘(화) 정기휴장'; mPogokRestBadge.className = 'bg-red-600 text-white font-black text-xs px-2 py-1 rounded-md shadow-2xs shrink-0 animate-pulse'; }
-        if (mGiheungRestBadge) { mGiheungRestBadge.innerHTML = '🔴 오늘(화) 정기휴장'; mGiheungRestBadge.className = 'bg-red-600 text-white font-black text-xs px-2 py-1 rounded-md shadow-2xs shrink-0 animate-pulse'; }
-
-      } else { // 수, 목, 금, 토, 일요일 (전 구장 정상 개장)
-        if (headerStatus) {
-          headerStatus.innerHTML = `⛳ <strong>포곡·수지·기흥: 전 구장 정상 개장 중</strong> (${dayNames[currentDay]}요일)`;
-        }
-        if (sujiRestBadge) sujiRestBadge.innerHTML = `매주 화요일 휴장`;
-        if (pogokRestBadge) pogokRestBadge.innerHTML = `매주 화요일 휴장`;
-        if (giheungRestBadge) giheungRestBadge.innerHTML = `매주 화요일 휴장`;
-
-        const openNormalHtml = `🚫 <strong>휴장:</strong> 매주 화요일 정기 휴장 (오늘 정상개장)`;
-        if (sujiCardRest) sujiCardRest.innerHTML = openNormalHtml;
-        if (pogokCardRest) pogokCardRest.innerHTML = openNormalHtml;
-        if (giheungCardRest) giheungCardRest.innerHTML = openNormalHtml;
-
-        if (mSujiCardRest) mSujiCardRest.innerHTML = openNormalHtml;
-        if (mPogokCardRest) mPogokCardRest.innerHTML = openNormalHtml;
-        if (mGiheungCardRest) mGiheungCardRest.innerHTML = openNormalHtml;
-
-        if (mSujiRestBadge) { mSujiRestBadge.innerHTML = '화요일 휴장'; mSujiRestBadge.className = 'bg-red-600 text-white font-black text-xs px-2 py-1 rounded-md shadow-2xs shrink-0'; }
-        if (mPogokRestBadge) { mPogokRestBadge.innerHTML = '화요일 휴장'; mPogokRestBadge.className = 'bg-red-600 text-white font-black text-xs px-2 py-1 rounded-md shadow-2xs shrink-0'; }
-        if (mGiheungRestBadge) { mGiheungRestBadge.innerHTML = '화요일 휴장'; mGiheungRestBadge.className = 'bg-red-600 text-white font-black text-xs px-2 py-1 rounded-md shadow-2xs shrink-0'; }
+        const regularRestHtml = `🚫 <strong>정기 휴장:</strong> 매주 화요일 정기 휴장 (결빙·우천 시 임시휴장 가능)`;
+        [sujiCardRest, pogokCardRest, giheungCardRest, mSujiCardRest, mPogokCardRest, mGiheungCardRest].forEach(el => {
+          if (el) el.innerHTML = regularRestHtml;
+        });
+        [sujiOpenStatus, pogokOpenStatus, giheungOpenStatus, screenOpenStatus, mSujiOpenStatus, mPogokOpenStatus, mGiheungOpenStatus].forEach(el => {
+          if (el) el.innerText = unconfirmedMsg;
+        });
+        [mSujiRestBadge, mPogokRestBadge, mGiheungRestBadge].forEach(el => {
+          if (el) { el.innerHTML = '개장 미확인'; el.className = 'bg-amber-600 text-white font-black text-xs px-2 py-1 rounded-md shadow-2xs shrink-0'; }
+        });
       }
 
       // 3. 실시간 날씨 & 미세먼지 API 연동 (Open-Meteo)

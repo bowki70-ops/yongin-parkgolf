@@ -29,7 +29,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 
   <!-- Tailwind CSS CDN -->
-  <link rel="stylesheet" href="local_tailwind_fallback.css" />
+  <link rel="stylesheet" href="local_tailwind_fallback.css?v=2" />
   
   <!-- html2canvas for scorecard image export -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -376,7 +376,7 @@
   </main>
 
   <!-- 🎯 [신규] 화면 좌측 하단 고정 [📊 1~9홀 표로 보기] 플로팅 버튼 -->
-  <div class="fixed bottom-3 left-3 z-50">
+  <div class="fixed bottom-3 left-3 z-50" style="position:fixed;bottom:12px;left:12px;z-index:9999;">
     <button type="button" onclick="openTableViewModal()" class="bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-slate-950 font-black px-3.5 py-2.5 min-h-[44px] rounded-full shadow-2xl border-2 border-amber-300 flex items-center gap-1.5 active:scale-95 transition cursor-pointer text-xs sm:text-sm whitespace-nowrap">
       <span class="text-base animate-bounce">📊</span>
       <span id="floating-btn-text">1~9홀 표로 보기</span>
@@ -573,6 +573,13 @@
       ]
     };
 
+    const COURSE_HOLE_COUNTS = {
+      '수지 아르피아': 9,
+      '포곡 유운리': 9,
+      '기흥 호수공원': 14,
+      'custom': 18
+    };
+
     // 스코어카드 기본 상태 구조
     let state = {
       coursePreset: 'custom',
@@ -595,11 +602,23 @@
     // 페이지 로드 초기화
     window.addEventListener('DOMContentLoaded', () => {
       loadSavedState();
+      syncPlayerCountButtons(state.playerCount);
       renderPlayerInputs();
       renderHoleCards();
       renderSummaryTable();
+      updateLeaderAndSummary();
       renderHistoryList();
     });
+
+    function syncPlayerCountButtons(cnt) {
+      document.querySelectorAll('.p-btn-cnt').forEach((btn, idx) => {
+        if (idx + 1 === cnt) {
+          btn.className = 'p-btn-cnt px-2 py-0.5 text-xs font-bold rounded-lg border border-emerald-500 bg-emerald-100 text-emerald-900';
+        } else {
+          btn.className = 'p-btn-cnt px-2 py-0.5 text-xs font-bold rounded-lg border border-slate-300 bg-white';
+        }
+      });
+    }
 
     // 1. 상태 저장 & 로드 (LocalStorage)
     function saveCurrentState() {
@@ -639,6 +658,9 @@
             });
           }
 
+          if (state.coursePreset && state.coursePreset !== 'custom' && !state.courseName) {
+            state.courseName = state.coursePreset + ' 파크골프장';
+          }
           document.getElementById('course-preset-select').value = state.coursePreset || 'custom';
           document.getElementById('custom-course-name').value = state.courseName || '';
           if (state.coursePreset && state.coursePreset !== 'custom') {
@@ -980,9 +1002,10 @@
         }
       }
 
+      const roundHoles = COURSE_HOLE_COUNTS[state.coursePreset] || 18;
       const courseTitle = maxPlayedCount > 0 
-        ? `${nameShow} • ${maxPlayedCount}홀 진행 중` 
-        : `${nameShow} • 18홀 라운딩`;
+        ? `${nameShow} • ${maxPlayedCount}/${roundHoles}홀 진행 중` 
+        : `${nameShow} • ${roundHoles}홀 라운딩`;
       document.getElementById('summary-course-title').textContent = courseTitle;
 
       const activePlayers = pTotals.filter(p => p.playedCount > 0);
