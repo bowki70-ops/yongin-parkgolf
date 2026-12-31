@@ -3836,6 +3836,20 @@
       } catch(e){}
     });
 
+    // 🌟 날짜별 구장 임시 휴장·개장 상태 오버라이드 (해당 날짜에만 자동 적용, 날짜가 지나면 자동 만료)
+    const TODAY_COURSE_OVERRIDES = {
+      '2027-01-01': {
+        pogok: {
+          status: 'closed',
+          badge: '🔴 오늘 휴장 (오후 개장 예정)',
+          mobileBadge: '오늘 휴장',
+          cardText: '🔴 오늘 휴장 (상황 봐가며 오후 개장 예정 · 한파 주의보)',
+          reason: '한파 주의보 발효(아침 -11℃, 체감 -18℃)로 임시 휴장, 기상 상황 봐가며 오후 개장 예정',
+          source: '밴드 공지 07:31'
+        }
+      }
+    };
+
     // 🌟 자동 날짜, 휴장 여부, 실시간 기상/미세먼지 업데이트 로직
     function updateLiveStatusAndWeather() {
       const kstNow = getKstParts();
@@ -3922,6 +3936,73 @@
         [mSujiRestBadge, mPogokRestBadge, mGiheungRestBadge].forEach(el => {
           if (el) { el.innerHTML = '개장 미확인'; el.className = 'bg-amber-600 text-white font-black text-xs px-2 py-1 rounded-md shadow-2xs shrink-0'; }
         });
+      }
+
+      // 2-1. 날짜별 구장 임시 휴장·개장 오버라이드 적용 (오늘 날짜 일치 시 상단 띠·히어로·PC/모바일 카드 일괄 반영)
+      const todayOverride = TODAY_COURSE_OVERRIDES[fullDateKey];
+      if (todayOverride) {
+        const courseMap = {
+          suji: { name: '수지 아르피아', rest: sujiRestBadge, mRest: mSujiRestBadge, open: sujiOpenStatus, mOpen: mSujiOpenStatus, cardRest: sujiCardRest, mCardRest: mSujiCardRest },
+          pogok: { name: '포곡구장', rest: pogokRestBadge, mRest: mPogokRestBadge, open: pogokOpenStatus, mOpen: mPogokOpenStatus, cardRest: pogokCardRest, mCardRest: mPogokCardRest },
+          giheung: { name: '기흥 호수공원', rest: giheungRestBadge, mRest: mGiheungRestBadge, open: giheungOpenStatus, mOpen: mGiheungOpenStatus, cardRest: giheungCardRest, mCardRest: mGiheungCardRest }
+        };
+        const liveBadge = document.getElementById('desktop-live-badge');
+        const closedParts = [];
+        const openParts = [];
+
+        Object.entries(todayOverride).forEach(([key, info]) => {
+          const refs = courseMap[key];
+          if (!refs || !info) return;
+          if (info.status === 'closed') {
+            closedParts.push(`${refs.name} 휴장(${info.source})`);
+            if (refs.rest) {
+              refs.rest.innerHTML = info.badge;
+              refs.rest.className = 'text-red-200 font-black bg-red-900/95 px-2.5 py-1 rounded-lg border-2 border-red-400 text-xs';
+            }
+            if (refs.mRest) {
+              refs.mRest.innerHTML = info.mobileBadge || '오늘 휴장';
+              refs.mRest.className = 'bg-red-600 text-white font-black text-xs px-2 py-1 rounded-md shadow-2xs shrink-0';
+            }
+            [refs.open, refs.mOpen].forEach(el => {
+              if (!el) return;
+              el.innerText = info.cardText;
+              el.className = 'font-black text-red-700 leading-snug';
+              if (el.parentElement) {
+                el.parentElement.className = el.parentElement.className
+                  .replace(/bg-amber-50/g, 'bg-red-50')
+                  .replace(/border-amber-300/g, 'border-red-400');
+              }
+            });
+            const overrideRestHtml = `🚫 <strong>오늘 현황:</strong> <span class="text-red-600 font-black">${info.reason}</span>`;
+            [refs.cardRest, refs.mCardRest].forEach(el => { if (el) el.innerHTML = overrideRestHtml; });
+          } else if (info.status === 'open') {
+            openParts.push(`${refs.name} 개장`);
+            if (refs.rest) {
+              refs.rest.innerHTML = info.badge || '🟢 오늘 개장';
+              refs.rest.className = 'text-emerald-200 font-black bg-emerald-900/95 px-2.5 py-1 rounded-lg border-2 border-emerald-400 text-xs';
+            }
+            if (refs.mRest) {
+              refs.mRest.innerHTML = info.mobileBadge || '오늘 개장';
+              refs.mRest.className = 'bg-emerald-600 text-white font-black text-xs px-2 py-1 rounded-md shadow-2xs shrink-0';
+            }
+            [refs.open, refs.mOpen].forEach(el => {
+              if (!el) return;
+              el.innerText = info.cardText || '🟢 오늘 정상 개장 확인됨';
+              el.className = 'font-black text-emerald-800 leading-snug';
+            });
+          }
+        });
+
+        if (headerStatus && (closedParts.length > 0 || openParts.length > 0)) {
+          if (closedParts.length > 0 && liveBadge) {
+            liveBadge.textContent = '긴급';
+            liveBadge.className = 'bg-red-600 text-white font-black px-2 py-0.5 rounded text-[10px] shrink-0';
+          }
+          const summary = [...closedParts, ...openParts].join(' · ');
+          headerStatus.innerHTML = closedParts.length > 0
+            ? `<span class="text-red-300 font-black">🚨 ${summary}</span> <span class="text-slate-300 font-semibold">— 방문 전 개장 여부 확인</span>`
+            : `<span class="text-emerald-300 font-black">🟢 ${summary}</span>`;
+        }
       }
 
       // 3. 실시간 날씨 & 미세먼지 API 연동 (Open-Meteo)
