@@ -2000,6 +2000,17 @@
       </div>
 
       <div id="notice-list-container" class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-5 text-xs">
+        <div class="notice-item p-3.5 bg-rose-50/90 rounded-xl border-2 border-rose-300 flex justify-between items-center gap-3 cursor-pointer hover:border-rose-500 transition md:col-span-2" onclick="openNoticeDetailModal(4)">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="bg-rose-600 text-white font-black px-2 py-0.5 rounded text-[11px]">오늘 휴장</span>
+              <span class="text-rose-900 font-bold">[긴급 휴장]</span>
+              <span class="text-gray-500">작성일: 2027.01.01 · 적용일: 2027.01.01(금)</span>
+            </div>
+            <p class="font-bold text-gray-900 text-sm">포곡 유운리 파크골프장(포곡구장) 금일 휴장 안내 (상황 봐가며 오후 개장 예정)</p>
+          </div>
+          <button type="button" onclick="openNoticeDetailModal(4); event.stopPropagation();" class="shrink-0 bg-white border border-rose-300 px-3 py-1.5 rounded-lg text-rose-900 font-bold hover:bg-rose-50 transition shadow-2xs">자세히 보기</button>
+        </div>
         <div class="notice-item p-3.5 bg-emerald-50/80 rounded-xl border-2 border-emerald-300 flex justify-between items-center gap-3 cursor-pointer hover:border-emerald-500 transition md:col-span-2" onclick="openNoticeDetailModal(3)">
           <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-1.5">
@@ -3679,6 +3690,12 @@
 
     // 🌟 공지사항 내용보기 & 글 올리기 팝업 함수 모음
     const defaultNoticeMap = {
+      4: {
+        category: '[긴급 휴장]',
+        title: '포곡 유운리 파크골프장(포곡구장) 금일 휴장 안내 (오후 개장 예정)',
+        date: '2027.01.01',
+        content: '🚨 포곡 유운리 파크골프장(포곡구장) 임시 휴장 안내\n\n• 구장명: 포곡 유운리 파크골프장(포곡구장)\n• 날짜: 2027년 1월 1일(금)\n• 상태: 휴장 (기상 상황을 봐가며 오후 개장 예정)\n• 사유: 한파 주의보 발효(아침 -11℃, 체감 -18℃)에 따른 안전 조치\n• 문의: 031-6193-5052\n\n※ 방문 전 반드시 오후 개장 여부를 확인하시기 바랍니다.'
+      },
       3: {
         category: '[운영 안내]',
         title: '수지 아르피아 파크골프장 운영시간 변경 안내 (12월 16일부터)',
@@ -4724,9 +4741,17 @@
 
   <script>
     // 공지사항 로컬스토리지 관리 및 실시간 동기화 엔진
-    const NOTICE_STORAGE_KEY = 'yongin_parkgolf_notices_v5';
+    const NOTICE_STORAGE_KEY = 'yongin_parkgolf_notices_v6';
 
     const DEFAULT_NOTICES = [
+      {
+        id: 102,
+        course: '포곡 유운리',
+        type: 'urgent',
+        title: '🚨 [오늘 휴장] 포곡 유운리 파크골프장(포곡구장) 금일 휴장 (오후 개장 예정)',
+        body: '• 날짜: 2027년 1월 1일(금)\n• 상태: 휴장 (상황 봐가며 오후 개장 예정)\n• 사유: 한파 주의보 발효에 따른 안전 조치\n• 문의: 031-6193-5052\n\n방문 전 반드시 오후 개장 여부를 확인하시기 바랍니다.',
+        date: '2027-01-01'
+      },
       {
         id: 101,
         course: '수지 아르피아',
