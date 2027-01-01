@@ -234,6 +234,26 @@
     .course-list .course-text strong { font-weight: 800; letter-spacing: -.03em; }
     .course-list .course-text small { font-size: .77rem; font-weight: 600; color: var(--muted); line-height: 1.36; }
 
+    /* 긴급 구장 공지 띠 (오늘 날짜 휴장·개장 소식이 있을 때만 hidden을 풀어 표시) */
+    .urgent-banner { margin-top: 22px; border: 2px solid #8f1d14; border-radius: 20px; background: #b3261e; color: #fff; box-shadow: 0 10px 24px rgba(143, 29, 20, .22); }
+    .urgent-banner__inner { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem; padding: .95rem 1.15rem; }
+    .urgent-banner__badge { display: inline-flex; align-items: center; flex: 0 0 auto; padding: .32rem .72rem; border-radius: 999px; background: #fff; color: #8f1d14; font-size: .92rem; font-weight: 900; letter-spacing: -.02em; white-space: nowrap; }
+    .urgent-banner__body { flex: 1 1 260px; min-width: 0; }
+    .urgent-banner__title { font-size: 1.16rem; font-weight: 900; letter-spacing: -.03em; line-height: 1.35; }
+    .urgent-banner__reason { margin-top: .2rem; font-size: .94rem; font-weight: 700; line-height: 1.5; color: #ffe9e6; }
+    .urgent-banner__source { color: #ffd2cc; font-weight: 800; white-space: nowrap; }
+    .urgent-banner__link { display: inline-flex; align-items: center; justify-content: center; gap: .25rem; flex: 0 0 auto; min-height: 46px; padding: .5rem 1rem; border-radius: 11px; background: #fff; color: #8f1d14; font-size: .96rem; font-weight: 900; white-space: nowrap; }
+    .urgent-banner__link:hover { background: #ffe9e6; }
+    .urgent-banner :focus-visible { outline-color: #fff; }
+    .urgent-banner:not([hidden]) + .hero { margin-top: 14px; }
+    .urgent-banner--open { border-color: #14532d; background: #166534; box-shadow: 0 10px 24px rgba(20, 83, 45, .2); }
+    .urgent-banner--open .urgent-banner__badge, .urgent-banner--open .urgent-banner__link { color: #14532d; }
+    .urgent-banner--open .urgent-banner__reason { color: #dcfce7; }
+    .urgent-banner--open .urgent-banner__source { color: #bbf7d0; }
+    .course-badge-closed, .course-badge-open { display: inline-block; margin-left: .3rem; padding: .06rem .42rem; border-radius: 999px; font-size: .7rem; font-weight: 800; letter-spacing: -.01em; vertical-align: middle; white-space: nowrap; }
+    .course-badge-closed { background: #b3261e; color: #fff; }
+    .course-badge-open { background: #166534; color: #fff; }
+
     .site-footer { padding-block: 16px; border-top: 1px solid var(--rule); color: var(--muted); background: var(--paper); }
     .footer-inner { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.15rem; font-size: .86rem; }
     .footer-inner a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--ink); }
@@ -283,6 +303,12 @@
       .ask-form-btns { width: 100%; justify-content: flex-end; }
       .course-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .course-list .forward { display: none; }
+      .urgent-banner { margin-top: 12px; border-radius: 16px; }
+      .urgent-banner__inner { padding: .8rem .85rem; gap: .55rem .7rem; }
+      .urgent-banner__title { font-size: 1.04rem; }
+      .urgent-banner__reason { font-size: .88rem; }
+      .urgent-banner__link { flex: 1 1 100%; }
+      .urgent-banner:not([hidden]) + .hero { margin-top: 10px; }
       .courses { margin-block: 22px; }
       .footer-inner p { width: 100%; }
     }
@@ -292,7 +318,7 @@
       .course-list .forward { display: none; }
     }
     @media (forced-colors: active) {
-      .hero, .ask-panel, .quick-card, .course-list a { border: 1px solid CanvasText; }
+      .hero, .ask-panel, .quick-card, .course-list a, .urgent-banner, .urgent-banner__link, .course-badge-closed, .course-badge-open { border: 1px solid CanvasText; }
     }
   </style>
   <link rel="stylesheet" href="promo-banner.css">
@@ -336,6 +362,7 @@
   </header>
 
   <main id="main" class="wrap" tabindex="-1">
+    <aside id="urgent-course-banner" class="urgent-banner" role="alert" aria-live="polite" hidden></aside>
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="hero-label"><svg class="icon-svg" aria-hidden="true"><use href="#map"/></svg> 용인특례시 파크골프 안내</p>
@@ -465,10 +492,10 @@
         <a href="portal.html#course-section">전체 구장 현황 <svg class="icon-svg" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
       <ul class="course-list">
-        <li><a href="suji.html"><svg class="icon-svg" aria-hidden="true"><use href="#map"/></svg><span class="course-text"><strong>수지 아르피아</strong><small>매주 화요일 휴장 · 동절기 07:30~17:30</small></span><svg class="icon-svg forward" aria-hidden="true"><use href="#arrow"/></svg></a></li>
-        <li><a href="pogok.html"><svg class="icon-svg" aria-hidden="true"><use href="#map"/></svg><span class="course-text"><strong>포곡 유운리</strong><small>매주 화요일 휴장 · 동절기 07:00~18:00</small></span><svg class="icon-svg forward" aria-hidden="true"><use href="#arrow"/></svg></a></li>
-        <li><a href="giheung.html"><svg class="icon-svg" aria-hidden="true"><use href="#map"/></svg><span class="course-text"><strong>기흥 호수공원</strong><small>매주 화요일 휴장 · 3~4월 잔디보호 휴장</small></span><svg class="icon-svg forward" aria-hidden="true"><use href="#arrow"/></svg></a></li>
-        <li><a href="portal.html#course-section"><svg class="icon-svg" aria-hidden="true"><use href="#map"/></svg><span class="course-text"><strong>실내 스크린 연습장</strong><small>매주 일요일·공휴일 휴장</small></span><svg class="icon-svg forward" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+        <li data-course="suji"><a href="suji.html"><svg class="icon-svg" aria-hidden="true"><use href="#map"/></svg><span class="course-text"><strong>수지 아르피아</strong><small>매주 화요일 휴장 · 동절기 07:30~17:30</small></span><svg class="icon-svg forward" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+        <li data-course="pogok"><a href="pogok.html"><svg class="icon-svg" aria-hidden="true"><use href="#map"/></svg><span class="course-text"><strong>포곡 유운리</strong><small>매주 화요일 휴장 · 동절기 07:00~18:00</small></span><svg class="icon-svg forward" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+        <li data-course="giheung"><a href="giheung.html"><svg class="icon-svg" aria-hidden="true"><use href="#map"/></svg><span class="course-text"><strong>기흥 호수공원</strong><small>매주 화요일 휴장 · 3~4월 잔디보호 휴장</small></span><svg class="icon-svg forward" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+        <li data-course="screen"><a href="portal.html#course-section"><svg class="icon-svg" aria-hidden="true"><use href="#map"/></svg><span class="course-text"><strong>실내 스크린 연습장</strong><small>매주 일요일·공휴일 휴장</small></span><svg class="icon-svg forward" aria-hidden="true"><use href="#arrow"/></svg></a></li>
       </ul>
     </section>
   </main>
@@ -493,6 +520,7 @@
     </div>
   </div>
 
+  <script src="course-status.js?v=1"></script>
   <script>
     const SCALE_ORDER = ['100', '130', '160'];
     const SCALE_LABELS = { '100': '글자 크기: 보통', '130': '글자 크기: 크게(130%)', '160': '글자 크기: 최대(160%)' };
@@ -876,6 +904,104 @@
         closeModal();
       }
     });
+
+    // 🌟 첫 화면 긴급 공지 띠 · 구장 목록 오늘 상태 배지 (course-status.js 의 TODAY_COURSE_OVERRIDES 기준 · 한국 날짜)
+    function renderUrgentCourseBanner() {
+      const banner = document.getElementById('urgent-course-banner');
+      if (!banner) return;
+      const overrides = window.TODAY_COURSE_OVERRIDES || {};
+      const todayKey = typeof window.getKstTodayKey === 'function'
+        ? window.getKstTodayKey()
+        : (function () {
+            const k = new Date(Date.now() + 9 * 60 * 60 * 1000);
+            return k.getUTCFullYear() + '-' + String(k.getUTCMonth() + 1).padStart(2, '0') + '-' + String(k.getUTCDate()).padStart(2, '0');
+          })();
+      const todayOverride = overrides[todayKey];
+
+      // 다시 그릴 때를 대비해 구장 목록의 기존 배지를 먼저 지운다
+      document.querySelectorAll('#courses .course-list li[data-course] .course-badge-closed, #courses .course-list li[data-course] .course-badge-open').forEach(function (old) { old.remove(); });
+
+      if (!todayOverride || typeof todayOverride !== 'object') {
+        banner.hidden = true;
+        banner.innerHTML = '';
+        banner.classList.remove('urgent-banner--open');
+        return;
+      }
+
+      const LABELS = window.COURSE_LABELS || { pogok: '포곡구장', suji: '수지구장', giheung: '기흥구장', screen: '실내 스크린' };
+      const ORDER = ['pogok', 'suji', 'giheung', 'screen'];
+      const keys = Object.keys(todayOverride).filter(function (k) {
+        return todayOverride[k] && typeof todayOverride[k] === 'object';
+      }).sort(function (a, b) {
+        const ia = ORDER.indexOf(a), ib = ORDER.indexOf(b);
+        return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+      });
+      const closed = keys.filter(function (k) { return todayOverride[k].status === 'closed'; });
+      const opened = keys.filter(function (k) { return todayOverride[k].status === 'open'; });
+
+      // 구장 안내 리스트의 오늘 상태 배지
+      keys.forEach(function (key) {
+        const info = todayOverride[key];
+        const strong = document.querySelector('#courses .course-list li[data-course="' + key + '"] .course-text strong');
+        if (!strong) return;
+        const badgeEl = document.createElement('span');
+        if (info.status === 'closed') {
+          badgeEl.className = 'course-badge-closed';
+          badgeEl.textContent = info.mobileBadge || '오늘 휴장';
+        } else if (info.status === 'open') {
+          badgeEl.className = 'course-badge-open';
+          badgeEl.textContent = info.mobileBadge || '오늘 개장';
+        } else {
+          return;
+        }
+        strong.appendChild(badgeEl);
+      });
+
+      if (closed.length === 0 && opened.length === 0) {
+        banner.hidden = true;
+        banner.innerHTML = '';
+        banner.classList.remove('urgent-banner--open');
+        return;
+      }
+
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+      function courseLabel(key) {
+        const info = todayOverride[key] || {};
+        return info.label || LABELS[key] || key;
+      }
+      function detailFromBadge(info) {
+        // badge 예: '🔴 오늘 휴장 (오후 개장 예정)' → ' (오후 개장 예정)'
+        const m = String(info.badge || '').match(/\(([^)]+)\)/);
+        return m ? ' (' + m[1] + ')' : '';
+      }
+
+      const isUrgent = closed.length > 0;
+      const shown = isUrgent ? closed : opened;
+      const titles = shown.map(function (key) {
+        const info = todayOverride[key];
+        return courseLabel(key) + (info.status === 'closed' ? ' 오늘 휴장' : ' 오늘 개장') + detailFromBadge(info);
+      });
+      const reasons = shown.map(function (key) { return todayOverride[key].reason; }).filter(Boolean);
+      const sources = shown.map(function (key) { return todayOverride[key].source; }).filter(Boolean);
+
+      banner.classList.toggle('urgent-banner--open', !isUrgent);
+      banner.innerHTML =
+        '<div class="urgent-banner__inner">' +
+          '<span class="urgent-banner__badge">' + (isUrgent ? '🚨 긴급 휴장' : '🟢 오늘 개장') + '</span>' +
+          '<div class="urgent-banner__body">' +
+            '<p class="urgent-banner__title">' + esc(titles.join(' · ')) + '</p>' +
+            (reasons.length ? '<p class="urgent-banner__reason">' + esc(reasons.join(' / ')) +
+              (sources.length ? ' <span class="urgent-banner__source">(' + esc(sources.join(' · ')) + ')</span>' : '') + '</p>' : '') +
+          '</div>' +
+          '<a class="urgent-banner__link" href="portal.html#notice-section">자세히 보기 →</a>' +
+        '</div>';
+      banner.hidden = false;
+    }
+    renderUrgentCourseBanner();
   </script>
 </body>
 </html>

@@ -2741,6 +2741,9 @@
   </div>
 
 
+  <!-- 날짜별 구장 상태 공통 데이터 (첫 화면 index.html 과 함께 사용) -->
+  <script src="course-status.js?v=1"></script>
+
   <!-- 인터랙티브 스크립트 -->
   <script>
     // 🌟 3대 구장 상세 소개 데이터
@@ -3836,19 +3839,8 @@
       } catch(e){}
     });
 
-    // 🌟 날짜별 구장 임시 휴장·개장 상태 오버라이드 (해당 날짜에만 자동 적용, 날짜가 지나면 자동 만료)
-    const TODAY_COURSE_OVERRIDES = {
-      '2027-01-01': {
-        pogok: {
-          status: 'closed',
-          badge: '🔴 오늘 휴장 (오후 개장 예정)',
-          mobileBadge: '오늘 휴장',
-          cardText: '🔴 오늘 휴장 (상황 봐가며 오후 개장 예정 · 한파 주의보)',
-          reason: '한파 주의보 발효(아침 -11℃, 체감 -18℃)로 임시 휴장, 기상 상황 봐가며 오후 개장 예정',
-          source: '밴드 공지 07:31'
-        }
-      }
-    };
+    // 🌟 날짜별 구장 임시 휴장·개장 상태 오버라이드 (공통 파일 course-status.js 에서 불러옴 · 해당 날짜에만 자동 적용, 날짜가 지나면 자동 만료)
+    const TODAY_COURSE_OVERRIDES = window.TODAY_COURSE_OVERRIDES || {};
 
     // 🌟 자동 날짜, 휴장 여부, 실시간 기상/미세먼지 업데이트 로직
     function updateLiveStatusAndWeather() {
