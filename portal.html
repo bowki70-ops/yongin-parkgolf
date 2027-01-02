@@ -2000,6 +2000,17 @@
       </div>
 
       <div id="notice-list-container" class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-5 text-xs">
+        <div class="notice-item p-3.5 bg-rose-50/90 rounded-xl border-2 border-rose-300 flex justify-between items-center gap-3 cursor-pointer hover:border-rose-500 transition md:col-span-2" onclick="openNoticeDetailModal(5)">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="bg-rose-600 text-white font-black px-2 py-0.5 rounded text-[11px]">오늘 휴장</span>
+              <span class="text-rose-900 font-bold">[긴급 휴장]</span>
+              <span class="text-gray-500">작성일: 2027.01.02 · 적용일: 2027.01.02(토)</span>
+            </div>
+            <p class="font-bold text-gray-900 text-sm">포곡 유운리 파크골프장(포곡구장) 오늘 휴장 안내 (오후 개장 여부 미정)</p>
+          </div>
+          <button type="button" onclick="openNoticeDetailModal(5); event.stopPropagation();" class="shrink-0 bg-white border border-rose-300 px-3 py-1.5 rounded-lg text-rose-900 font-bold hover:bg-rose-50 transition shadow-2xs">자세히 보기</button>
+        </div>
         <div class="notice-item p-3.5 bg-rose-50/90 rounded-xl border-2 border-rose-300 flex justify-between items-center gap-3 cursor-pointer hover:border-rose-500 transition md:col-span-2" onclick="openNoticeDetailModal(4)">
           <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-1.5">
@@ -2742,7 +2753,7 @@
 
 
   <!-- 날짜별 구장 상태 공통 데이터 (첫 화면 index.html 과 함께 사용) -->
-  <script src="course-status.js?v=1"></script>
+  <script src="course-status.js?v=2"></script>
 
   <!-- 인터랙티브 스크립트 -->
   <script>
@@ -3693,6 +3704,12 @@
 
     // 🌟 공지사항 내용보기 & 글 올리기 팝업 함수 모음
     const defaultNoticeMap = {
+      5: {
+        category: '[긴급 휴장]',
+        title: '포곡 유운리 파크골프장(포곡구장) 오늘 휴장 안내 (오후 개장 여부 미정)',
+        date: '2027.01.02',
+        content: '🚨 포곡 유운리 파크골프장(포곡구장) 임시 휴장 안내\n\n• 구장명: 포곡 유운리 파크골프장(포곡구장)\n• 날짜: 2027년 1월 2일(토)\n• 상태: 휴장 (상황을 봐가며 오후 개장 여부 결정 · 계속 결빙 시 오늘 개장 어려울 수 있음)\n• 사유: 구장 내 눈이 얼어 결빙\n• 문의: 031-6193-5052\n\n※ 방문 전 반드시 오후 개장 여부를 확인하시기 바랍니다.'
+      },
       4: {
         category: '[긴급 휴장]',
         title: '포곡 유운리 파크골프장(포곡구장) 금일 휴장 안내 (오후 개장 예정)',
@@ -4814,9 +4831,17 @@
 
   <script>
     // 공지사항 로컬스토리지 관리 및 실시간 동기화 엔진
-    const NOTICE_STORAGE_KEY = 'yongin_parkgolf_notices_v6';
+    const NOTICE_STORAGE_KEY = 'yongin_parkgolf_notices_v7';
 
     const DEFAULT_NOTICES = [
+      {
+        id: 103,
+        course: '포곡 유운리',
+        type: 'urgent',
+        title: '🚨 [오늘 휴장] 포곡 유운리 파크골프장(포곡구장) 금일 휴장 (오후 개장 여부 미정)',
+        body: '• 날짜: 2027년 1월 2일(토)\n• 상태: 휴장 (상황 봐가며 오후 개장 여부 결정)\n• 사유: 구장 내 눈이 얼어 결빙\n• 문의: 031-6193-5052\n\n방문 전 반드시 오후 개장 여부를 확인하시기 바랍니다.',
+        date: '2027-01-02'
+      },
       {
         id: 102,
         course: '포곡 유운리',
